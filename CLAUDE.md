@@ -53,7 +53,10 @@
 ## 기술 규칙
 - 박자 계산은 Web Audio의 currentTime 기준 (setTimeout으로 타이밍 맞추지 말 것)
 - 소리 파일은 sounds/ 폴더 (gung.wav, yeol.wav, deong.wav). 없으면 임시 비프음 사용
-- 판정 창: Perfect ±50ms, Good ±120ms. 덩은 양쪽 터치가 80ms 안에 들어와야 함 (js/judge.js)
+- 판정 창: Perfect ±50ms, Good ±120ms. 덩은 양쪽 터치 간격 120ms 이내 (js/judge.js)
+- 터치는 판정 창 안의 "가장 이른" 노트에 매칭 (가장 가까운 노트로 하면 (쿵)따에서 뒤 노트를 가로챔)
+- 터치 입력은 touchstart + preventDefault (멀티터치, 더블탭 확대 방지). 판정 시각은 이벤트 지연(e.timeStamp)만큼 보정
+- 디버그 표시: 시작 화면 체크 또는 ?debug=1. 터치마다 쪽·노트(마디-박-칸)·±ms·간격 표시 (js/debug.js)
 - JSON을 fetch로 읽으므로 파일을 바로 열지 말고 서버로 열 것 (로컬 서버 또는 GitHub Pages)
 - PC 시험용 키: D·F = 왼쪽, J·K = 오른쪽
 - 나중 단계: LLM이 구음 텍스트를 위 JSON으로 변환 (API 키는 프론트 코드에 넣지 않음)
@@ -61,5 +64,5 @@
 ## 파일 구조
 - index.html, css/style.css
 - js/main.js (흐름), audio.js (시계·소리), chart.js (JSON → 초), input.js (터치·키),
-  judge.js (판정·점수·콤보), render.js (canvas 그리기)
+  judge.js (판정·점수·콤보), render.js (canvas 그리기), debug.js (디버그 표시)
 - data/ (가락 JSON), sounds/ (소리 파일)

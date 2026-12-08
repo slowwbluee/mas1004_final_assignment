@@ -3,6 +3,7 @@ import { loadChart } from './chart.js';
 import { setupInput } from './input.js';
 import { createJudge } from './judge.js';
 import { createRenderer } from './render.js';
+import { createDebug } from './debug.js';
 
 const CHART_URL = 'data/test-garak.json';
 const LEAD_IN_SEC = 2;   // 시작 버튼 후 첫 노트까지 여유
@@ -21,6 +22,7 @@ const el = {
 };
 
 const renderer = createRenderer($('lane'));
+const debug = createDebug($('debug'), $('debug-toggle'));
 let chart = null;
 let judge = null;
 let startTime = 0; // 곡 시작 시각 (AudioContext currentTime 기준)
@@ -54,6 +56,7 @@ el.startBtn.addEventListener('click', async () => {
 
 function start() {
   judge = createJudge(chart.notes, showJudgement);
+  debug.reset(chart);
   startTime = now() + LEAD_IN_SEC;
   running = true;
   updateHud();
@@ -75,13 +78,16 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-setupInput((side) => {
+setupInput((side, delay, source) => {
   if (!running) return;
-  const sound = judge.hit(side, songTime());
-  if (sound) playSound(sound);
+  const t = songTime() - delay; // 손가락이 실제로 닿은 시각
+  const info = judge.hit(side, t);
+  if (info.sound) playSound(info.sound);
+  debug.touch(side, t, info, delay, source);
 });
 
-function showJudgement({ result, offset }) {
+function showJudgement({ note, result, offset, reason }) {
+  if (reason) debug.autoMiss(note, reason);
   const labels = { perfect: 'Perfect', good: 'Good', miss: 'Miss' };
   let sub = '';
   if (result === 'good' && offset !== null) sub = offset < 0 ? '빠름' : '느림';

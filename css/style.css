@@ -85,6 +85,7 @@ body {
 }
 .pad {
   flex: 1;
+  touch-action: none;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -162,3 +163,25 @@ body {
 .result-table { width: 100%; margin: 8px 0; border-collapse: collapse; font-size: 16px; }
 .result-table td { padding: 4px 0; }
 .result-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 디버그 표시 */
+.option { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.debug {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  font: 10.5px/1.35 ui-monospace, Menlo, Consolas, monospace;
+  color: #d6d3d1;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 6px;
+  padding: 3px 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.debug .perfect { color: #fde047; }
+.debug .good { color: #4ade80; }
+.debug .miss { color: #f87171; }
+.debug .none { color: #fb923c; }
+.debug .dim { color: #a8a29e; }
