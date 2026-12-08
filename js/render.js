@@ -131,18 +131,17 @@ export function createRenderer(canvas) {
   return { draw, resize, showMiss, reset };
 }
 
-// 꾸밈음 꼬리: 원래 노트 오른쪽 가장자리에 겹쳐 붙는 작은 동그라미.
-// 꾸밈음은 거의 붙여 치는 소리라, 꼬리를 멀리 떨어뜨리면 (화면상 0.12초 뒤) 늦게 치라는 뜻으로 보인다.
-// 그래서 중심을 원래 노트 반지름의 0.3배 지점(화면상 약 0.03초 뒤)에 둔다.
+// 꾸밈음 꼬리: 원래 노트 오른쪽(시간상 뒤)에 일반 노트와 같은 크기로 겹쳐, 원래 노트 위에 그린다.
+// 너무 멀리 떨어뜨리면 화면상 늦게 치라는 뜻으로 보여 박자가 늘어지므로,
+// 중심을 원래 노트 반지름의 0.85배 지점(화면상 약 0.08초 뒤)에 둔다.
 function drawGrace(g, note, x, y, r, color) {
   const main = note.lane === 'both' ? r * 1.45 : r;
-  const gr = r * 0.6;
-  const gx = x + main * 0.3;
+  const gx = x + main * 0.85;
   g.fillStyle = color;
   g.strokeStyle = 'rgba(255,255,255,0.85)';
-  g.lineWidth = 1.5;
+  g.lineWidth = 2;
   g.beginPath();
-  g.arc(gx, y, gr, 0, Math.PI * 2);
+  g.arc(gx, y, r, 0, Math.PI * 2);
   g.fill();
   g.stroke();
 }

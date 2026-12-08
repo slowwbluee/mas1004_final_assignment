@@ -43,3 +43,25 @@ export async function loadChart(url, instrument = 'janggu') {
     notes,
   };
 }
+
+// 속도 적용: 박(beat)은 그대로 두고 BPM 에 비율을 곱해 시각(초)만 다시 계산한다.
+// 판정 범위(ms), 덩 간격, 꾸밈음 시간은 속도와 상관없이 같다.
+export const SPEEDS = {
+  slow: { label: '느리게', factor: 0.7 },
+  normal: { label: '보통', factor: 1 },
+};
+
+export function atSpeed(chart, speedKey) {
+  const speed = SPEEDS[speedKey] || SPEEDS.normal;
+  const bpm = Math.round(chart.bpm * speed.factor);
+  const secPerBeat = 60 / bpm;
+  return {
+    ...chart,
+    bpm,
+    originalBpm: chart.bpm,
+    speedKey,
+    speedLabel: speed.label,
+    secPerBeat,
+    notes: chart.notes.map((n) => ({ ...n, time: n.beat * secPerBeat })),
+  };
+}

@@ -185,3 +185,18 @@ body {
 .debug .miss { color: #f87171; }
 .debug .none { color: #fb923c; }
 .debug .dim { color: #a8a29e; }
+
+/* 속도 선택 */
+.speed { display: flex; gap: 8px; margin-top: 16px; }
+.panel .speed button {
+  margin-top: 0;
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  background: #3a322c;
+  color: var(--muted);
+  border: 2px solid transparent;
+}
+.panel .speed button.selected { background: #4a3b22; color: #fcd34d; border-color: #f59e0b; }
+.panel .speed button small { display: block; font-size: 11px; font-weight: 500; }
+.hud-speed { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 6px; }
