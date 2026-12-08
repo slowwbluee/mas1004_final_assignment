@@ -1,4 +1,4 @@
-import { initAudio, now, playSound } from './audio.js';
+import { initAudio, now, playSound, MISS_SOUNDS, setMissSound, previewMiss } from './audio.js';
 import { loadChart, atSpeed, SPEEDS } from './chart.js';
 import { setupInput } from './input.js';
 import { createJudge } from './judge.js';
@@ -9,6 +9,7 @@ const CHART_URL = 'data/test-garak.json';
 const LEAD_IN_SEC = 2;   // 시작 버튼 후 첫 노트까지 여유
 const OUTRO_SEC = 1.2;   // 마지막 노트 뒤 결과 화면까지
 const SPEED_KEY = 'pungmul.speed';
+const MISS_KEY = 'pungmul.missSound';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -50,7 +51,28 @@ async function boot() {
   setSpeed(speedKey);
 }
 
-// 속도 선택 (느리게 / 보통)
+// Miss 소리 고르기: 누르면 미리 듣고 그 소리로 정함
+const missPick = $('miss-pick');
+for (const [key, label] of Object.entries(MISS_SOUNDS)) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.dataset.miss = key;
+  btn.textContent = label;
+  btn.addEventListener('click', () => {
+    selectMissSound(key);
+    previewMiss(key);
+  });
+  missPick.append(btn);
+}
+function selectMissSound(key) {
+  if (!MISS_SOUNDS[key]) key = Object.keys(MISS_SOUNDS)[0];
+  setMissSound(key);
+  localStorage.setItem(MISS_KEY, key);
+  for (const btn of missPick.children) btn.classList.toggle('selected', btn.dataset.miss === key);
+}
+selectMissSound(localStorage.getItem(MISS_KEY));
+
+// 속도 선택 (느리게 / 보통 / 빠르게)
 const speedButtons = document.querySelectorAll('#speed button');
 for (const btn of speedButtons) {
   const key = btn.dataset.speed;

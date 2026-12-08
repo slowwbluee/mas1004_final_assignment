@@ -16,8 +16,25 @@ const BEEPS = {
   left:  { freq: 150, type: 'triangle', dur: 0.18, vol: 0.35 },
   right: { freq: 700, type: 'square',   dur: 0.08, vol: 0.35 },
   both:  { freq: 350, type: 'sawtooth', dur: 0.16, vol: 0.35 },
-  miss:  { freq: 200, to: 80, type: 'sawtooth', dur: 0.25, vol: 0.22 }, // 낮게 떨어지는 버저음 "뿌웅"
 };
+
+// Miss 소리 후보 (시작 화면에서 골라 들어 볼 수 있음). sounds/miss.wav 가 있으면 그 파일이 우선.
+export const MISS_SOUNDS = {
+  quiz: '삐-빅',      // 퀴즈 오답처럼 짧게 내려가는 두 음
+  clash: '불협화음',  // 반음 차이로 어긋난 음들이 부딪치는 소리
+  thud: '퍽',         // 둔탁하게 막힌 타격음
+};
+let missSound = 'quiz';
+
+export function setMissSound(key) {
+  if (MISS_SOUNDS[key]) missSound = key;
+}
+
+// 시작 화면에서 미리 듣기 (첫 터치면 오디오도 여기서 켠다)
+export async function previewMiss(key) {
+  await initAudio();
+  playMissSynth(key);
+}
 
 const buffers = {};
 
@@ -50,6 +67,10 @@ async function loadSounds() {
 
 export function playSound(kind) {
   if (!ctx) return;
+  if (kind === 'miss' && !buffers.miss) {
+    playMissSynth(missSound);
+    return;
+  }
   if (buffers[kind]) {
     const src = ctx.createBufferSource();
     src.buffer = buffers[kind];
@@ -71,4 +92,67 @@ export function playSound(kind) {
   osc.connect(gain).connect(ctx.destination);
   osc.start(t);
   osc.stop(t + b.dur + 0.02);
+}
+
+// ---- Miss 소리 만들기 ----
+// 장구 비프음보다 확실히 크게 들리도록 압축기(compressor)를 거쳐 키운다.
+let missOut = null;
+function missOutput() {
+  if (!missOut) {
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.ratio.value = 6;
+    const gain = ctx.createGain();
+    gain.gain.value = 1.6;
+    comp.connect(gain).connect(ctx.destination);
+    missOut = comp;
+  }
+  return missOut;
+}
+
+// 한 음: 시작 t, 길이 dur, 음높이 freq(→ to), 파형 type, 크기 vol
+function tone(t, dur, freq, type, vol, to) {
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t);
+  if (to) osc.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+  g.gain.setValueAtTime(vol, t + dur * 0.7);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g).connect(missOutput());
+  osc.start(t);
+  osc.stop(t + dur + 0.02);
+}
+
+function playMissSynth(key) {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  if (key === 'clash') {
+    // 반음·증4도로 어긋난 세 음을 한꺼번에 (0.3초)
+    tone(t, 0.3, 233, 'sawtooth', 0.35);
+    tone(t, 0.3, 247, 'sawtooth', 0.35);
+    tone(t, 0.3, 330, 'square', 0.2);
+  } else if (key === 'thud') {
+    // 낮은 "둥" + 잡음을 막아서 만든 "퍽"
+    tone(t, 0.16, 140, 'sine', 0.9, 45);
+    const len = Math.floor(ctx.sampleRate * 0.12);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 700;
+    const g = ctx.createGain();
+    g.gain.value = 1.2;
+    src.connect(lp).connect(g).connect(missOutput());
+    src.start(t);
+  } else {
+    // quiz: "삐-빅" 높은 음 → 낮은 음
+    tone(t, 0.12, 520, 'square', 0.4);
+    tone(t + 0.14, 0.2, 260, 'square', 0.4);
+  }
 }

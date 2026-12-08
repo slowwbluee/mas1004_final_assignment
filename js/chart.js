@@ -49,6 +49,7 @@ export async function loadChart(url, instrument = 'janggu') {
 export const SPEEDS = {
   slow: { label: '느리게', factor: 0.7 },
   normal: { label: '보통', factor: 1 },
+  fast: { label: '빠르게', factor: 4 / 3 }, // 90 → 120
 };
 
 export function atSpeed(chart, speedKey) {
