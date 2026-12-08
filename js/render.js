@@ -2,6 +2,7 @@
 
 export const JUDGE_X_RATIO = 0.15; // 판정선 위치 (화면 너비 비율). CSS .judgement 의 left 와 맞출 것
 const APPROACH_SEC = 1.6;          // 노트가 화면 오른쪽 끝에서 판정선까지 오는 시간
+const MISS_SHOW_SEC = 0.6;         // Miss 표시가 판정선 왼쪽에 머무는 시간
 
 const COLORS = {
   left: '#3b82f6',
@@ -9,6 +10,7 @@ const COLORS = {
   both: '#a855f7',
   cross: '#ef4444', // 누를 곳(열편)과 같은 색. 궁채라는 건 마름모 모양으로 표시
   miss: '#6b7280',
+  missText: '#f87171',
   beat: 'rgba(255,255,255,0.10)',
   bar: 'rgba(255,255,255,0.28)',
   judgeLine: '#fbbf24',
@@ -31,6 +33,15 @@ export function createRenderer(canvas) {
   }
   window.addEventListener('resize', resize);
   resize();
+
+  // Miss 표시: 놓친 노트 이름을 판정선 바로 왼쪽에 잠깐 띄운다 (가장 최근 것 하나)
+  let missMark = null; // { gueum, at }
+  function showMiss(note, t) {
+    missMark = { gueum: note.gueum, at: t };
+  }
+  function reset() {
+    missMark = null;
+  }
 
   // t: 곡 시작부터 지난 초 (음수면 아직 시작 전)
   function draw(t, chart, notes) {
@@ -75,10 +86,17 @@ export function createRenderer(canvas) {
       const n = notes[i];
       if (n.judged && n.result !== 'miss') continue; // 맞힌 노트는 사라짐
       const x = xOf(n.time);
-      if (x < -r * 2 || x > w + r * 2) continue;
+      if (x < -r * 4 || x > w + r * 4) continue;
 
       const missed = n.result === 'miss';
       g.globalAlpha = missed ? 0.35 : 1;
+      if (n.graceWait) {
+        // 원래 노트는 맞힘 → 꾸밈음 꼬리만 남김
+        drawGrace(g, n, x, laneY, r, COLORS[n.grace.lane]);
+        g.globalAlpha = 1;
+        continue;
+      }
+      if (n.grace) drawGrace(g, n, x, laneY, r, missed ? COLORS.miss : COLORS[n.grace.lane]);
       drawNote(g, n.lane, x, laneY, r, missed ? COLORS.miss : COLORS[n.lane]);
 
       // 구음 글자
@@ -86,9 +104,45 @@ export function createRenderer(canvas) {
       g.fillText(n.gueum, x, laneY + r * 2.2);
       g.globalAlpha = 1;
     }
+
+    // Miss 표시 (판정선 바로 왼쪽, 구음 글자 줄)
+    if (missMark) {
+      const age = t - missMark.at;
+      if (age < 0 || age > MISS_SHOW_SEC) {
+        if (age > MISS_SHOW_SEC) missMark = null;
+      } else {
+        const fade = Math.min(1, (MISS_SHOW_SEC - age) / 0.2); // 마지막 0.2초 동안 흐려짐
+        // 노트 줄 바로 위 빈 칸에 표시 (구음 글자 줄은 판정선을 지나는 노트 글자와 겹침)
+        const mx = Math.max(judgeX * 0.55, 26);
+        const bandTop = laneY - r * 2;
+        g.globalAlpha = fade;
+        g.fillStyle = COLORS.missText;
+        g.textBaseline = 'bottom';
+        g.font = `700 ${Math.round(r * 0.95)}px sans-serif`;
+        g.fillText(missMark.gueum, mx, bandTop - 4);
+        g.font = `800 ${Math.round(r * 1.1)}px sans-serif`;
+        g.fillText('Miss', mx, bandTop - 4 - r * 1.25);
+        g.textBaseline = 'top';
+        g.globalAlpha = 1;
+      }
+    }
   }
 
-  return { draw, resize };
+  return { draw, resize, showMiss, reset };
+}
+
+// 꾸밈음 꼬리: 원래 노트 오른쪽(시간상 뒤)에 붙는 작은 동그라미
+function drawGrace(g, note, x, y, r, color) {
+  const main = note.lane === 'both' ? r * 1.45 : r;
+  const gr = r * 0.55;
+  const gx = x + main + gr * 0.6;
+  g.fillStyle = color;
+  g.strokeStyle = 'rgba(255,255,255,0.85)';
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.arc(gx, y, gr, 0, Math.PI * 2);
+  g.fill();
+  g.stroke();
 }
 
 function drawNote(g, lane, x, y, r, color) {

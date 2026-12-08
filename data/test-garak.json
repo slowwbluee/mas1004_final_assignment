@@ -18,8 +18,7 @@
       { "beat": 7,      "lane": "cross", "gueum": "쿵" },
       { "beat": 7.333,  "lane": "right", "gueum": "따" },
 
-      { "beat": 8,      "lane": "both",  "gueum": "더" },
-      { "beat": 8.333,  "lane": "left",  "gueum": "궁" },
+      { "beat": 8,      "lane": "both",  "gueum": "더궁", "grace": { "lane": "left" } },
       { "beat": 9,      "lane": "both",  "gueum": "덩" },
       { "beat": 10,     "lane": "both",  "gueum": "덩" },
       { "beat": 10.667, "lane": "right", "gueum": "따" },

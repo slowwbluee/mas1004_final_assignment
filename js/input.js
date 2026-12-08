@@ -5,9 +5,13 @@
 // - preventDefault 로 더블탭 확대·마우스 흉내 이벤트를 막아, 같은 자리 빠른 연속 터치((쿵)따)도 매번 받는다.
 // 마우스는 pointerdown 으로 받는다.
 //
-// onPress(side, delaySec, source)
-//   delaySec: 실제로 손가락이 닿은 뒤 이 코드가 불리기까지 걸린 시간(초).
-//             판정 시각에서 빼서, 이벤트가 늦게 도착해도 판정이 밀리지 않게 한다.
+// onPress(side, delay, source)
+//   delay: { used, raw } (초)
+//     raw  = 손가락이 닿은 시각(e.timeStamp)부터 이 코드가 불리기까지 걸린 시간
+//     used = 판정 시각에서 실제로 빼는 값. 최대 MAX_CORRECTION 까지만.
+//            아이폰 사파리에서 빠른 연속 터치에 127ms 같은 큰 값이 나와 시각을 너무 당긴 적이 있어 상한을 둠.
+
+export const MAX_CORRECTION = 0.04;
 
 const KEYS = { KeyD: 'left', KeyF: 'left', KeyJ: 'right', KeyK: 'right' };
 
@@ -62,10 +66,11 @@ export function setupInput(onPress) {
   window.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
-// 이벤트가 생긴 시각(e.timeStamp)과 지금의 차이. 이상한 값이면 0.
+// 이벤트가 생긴 시각(e.timeStamp)과 지금의 차이
 function eventDelay(e) {
-  const d = (performance.now() - e.timeStamp) / 1000;
-  return d >= 0 && d < 0.25 ? d : 0;
+  const raw = (performance.now() - e.timeStamp) / 1000;
+  if (!(raw >= 0 && raw < 1)) return { used: 0, raw: 0 }; // 이상한 값
+  return { used: Math.min(raw, MAX_CORRECTION), raw };
 }
 
 function flash(el) {

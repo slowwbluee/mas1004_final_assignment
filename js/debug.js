@@ -2,6 +2,8 @@
 // 시작 화면의 "디버그 표시" 체크 또는 주소 뒤에 ?debug=1 로 켠다.
 
 const MAX_LINES = 6;
+const BIG_DELAY = 0.04;  // 이보다 큰 터치 지연은 ! 로 표시 (input.js 보정 상한과 같음)
+const JANK_FRAME = 0.05; // 화면 프레임 간격이 이보다 길면 "끊김"
 const STORE_KEY = 'pungmul.debug';
 
 export function createDebug(panel, checkbox) {
@@ -10,6 +12,8 @@ export function createDebug(panel, checkbox) {
   let chart = null;
   const lines = [];
   const lastTouch = { left: null, right: null };
+  const frames = []; // 최근 긴 프레임 간격 [{ at, gap }] (performance.now 초)
+  let lastFrame = null;
 
   checkbox.checked = enabled;
   checkbox.addEventListener('change', () => {
@@ -47,11 +51,20 @@ export function createDebug(panel, checkbox) {
   const sideMark = { left: 'L', right: 'R' };
   const needs = { left: 'L', right: 'R', both: 'LR', cross: 'R' }; // 그 노트를 치는 쪽
   // 노트 이름: 구음 글자. 넘겨치기는 →, 글자가 덩이 아닌 양쪽 노트(더)는 (덩)
-  const name = (n) => n.gueum + (n.lane === 'cross' ? '→' : n.lane === 'both' && n.gueum !== '덩' ? '(덩)' : '');
+  const name = (n) => n.gueum + (n.lane === 'cross' ? '→' : n.lane === 'both' && n.gueum !== '덩' && !n.grace ? '(덩)' : '');
   const label = { perfect: 'Perfect', good: 'Good', miss: 'Miss' };
 
   return {
     get enabled() { return enabled; },
+
+    // 매 프레임 호출: 화면이 멈췄던 구간 기록 (터치 지연이 진짜 멈춤 때문인지 가리려고)
+    frame(nowSec) {
+      if (lastFrame !== null && nowSec - lastFrame > JANK_FRAME) {
+        frames.push({ at: nowSec, gap: nowSec - lastFrame });
+        if (frames.length > 20) frames.shift();
+      }
+      lastFrame = nowSec;
+    },
 
     reset(c) {
       chart = c;
@@ -66,7 +79,14 @@ export function createDebug(panel, checkbox) {
       const prev = lastTouch[side];
       lastTouch[side] = t;
       const since = prev === null ? '' : ` 직전${Math.round((t - prev) * 1000)}`;
-      const extra = ` 지연${Math.round(delay * 1000)}${source === 'touch' ? '' : ' ' + source}`;
+      let extra = ` 지연${Math.round(delay.raw * 1000)}${delay.raw > BIG_DELAY ? '!' : ''}`;
+      if (delay.raw > BIG_DELAY) {
+        // 지연이 클 때: 그 직전 0.3초 안에 화면이 멈췄었는지
+        const nowSec = performance.now() / 1000;
+        const jank = frames.filter((f) => nowSec - f.at < 0.3 + delay.raw);
+        if (jank.length) extra += ` 끊김${Math.round(Math.max(...jank.map((f) => f.gap)) * 1000)}`;
+      }
+      if (source !== 'touch') extra += ` ${source}`;
       const s = sideMark[side];
 
       if (info.status === 'none') {
@@ -83,9 +103,19 @@ export function createDebug(panel, checkbox) {
         push(`${head} ${ms(info.offset)} 대기${since}${extra}`, 'dim');
         return;
       }
+      if (info.grace === 'hit') {
+        push(`${s} ${name(n)} 꾸밈음 덩뒤${Math.round(info.graceDelay * 1000)} → ${label[info.result]}${since}${extra}`, info.result);
+        return;
+      }
       const gap = info.gap !== undefined ? ` 간격${Math.round(info.gap * 1000)}` : '';
       const off = info.result === 'miss' ? '' : ` ${ms(info.offset)}`;
-      push(`${head} ${label[info.result]}${off}${gap}${since}${extra}`, info.result);
+      const wait = info.status === 'grace-wait' ? ' 꾸밈음대기' : '';
+      push(`${head} ${label[info.result]}${off}${gap}${wait}${since}${extra}`, info.status === 'grace-wait' ? 'dim' : info.result);
+    },
+
+    // 꾸밈음을 빼먹어 한 단계 낮아진 판정
+    graceMissed(note, result) {
+      push(`· ${name(note)} 꾸밈음 빠짐 → ${label[result]}`, 'good');
     },
 
     // 터치 없이 생긴 Miss (지나감, 덩 한쪽만)

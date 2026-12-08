@@ -57,6 +57,7 @@ el.startBtn.addEventListener('click', async () => {
 function start() {
   judge = createJudge(chart.notes, showJudgement);
   debug.reset(chart);
+  renderer.reset();
   startTime = now() + LEAD_IN_SEC;
   running = true;
   updateHud();
@@ -67,6 +68,7 @@ function start() {
 function loop() {
   if (!running) return;
   const t = songTime();
+  debug.frame(performance.now() / 1000);
   judge.update(t);
   renderer.draw(t, chart, judge.notes);
 
@@ -80,15 +82,24 @@ function loop() {
 
 setupInput((side, delay, source) => {
   if (!running) return;
-  const t = songTime() - delay; // 손가락이 실제로 닿은 시각
+  const t = songTime() - delay.used; // 손가락이 실제로 닿은 시각 (보정은 최대 40ms)
   const info = judge.hit(side, t);
   if (info.sound) playSound(info.sound);
   debug.touch(side, t, info, delay, source);
 });
 
-function showJudgement({ note, result, offset, reason }) {
+function showJudgement({ note, result, offset, reason, grace }) {
   if (reason) debug.autoMiss(note, reason);
-  const labels = { perfect: 'Perfect', good: 'Good', miss: 'Miss' };
+  if (grace === 'missed') debug.graceMissed(note, result);
+  updateHud();
+
+  // Miss 는 판정선 위 큰 글자 대신 놓친 노트 자리 근처에 표시
+  if (result === 'miss') {
+    renderer.showMiss(note, songTime());
+    return;
+  }
+
+  const labels = { perfect: 'Perfect', good: 'Good' };
   let sub = '';
   if (result === 'good' && offset !== null) sub = offset < 0 ? '빠름' : '느림';
 
@@ -97,7 +108,6 @@ function showJudgement({ note, result, offset, reason }) {
   j.innerHTML = labels[result] + (sub ? `<small>${sub}</small>` : '');
   void j.offsetWidth; // 애니메이션 다시 시작
   j.classList.add(result, 'show');
-  updateHud();
 }
 
 function updateHud() {
