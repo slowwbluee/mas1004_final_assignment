@@ -7,7 +7,7 @@ const COLORS = {
   left: '#3b82f6',
   right: '#ef4444',
   both: '#a855f7',
-  cross: '#3b82f6',
+  cross: '#ef4444', // 누를 곳(열편)과 같은 색. 궁채라는 건 마름모 모양으로 표시
   miss: '#6b7280',
   beat: 'rgba(255,255,255,0.10)',
   bar: 'rgba(255,255,255,0.28)',
@@ -97,7 +97,7 @@ function drawNote(g, lane, x, y, r, color) {
   g.lineWidth = 2;
 
   if (lane === 'cross') {
-    // 넘겨치기: 마름모 + 오른쪽 화살표 (궁채로 열편을 친다)
+    // 넘겨치기: 마름모 + 오른쪽 화살표 (궁채를 넘겨 열편을 친다)
     const s = r * 1.25;
     g.beginPath();
     g.moveTo(x, y - s);

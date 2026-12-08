@@ -6,8 +6,8 @@ const POINTS = { perfect: 100, good: 50, miss: 0 };
 
 // 어느 쪽 터치로 칠 수 있는 노트인가
 const ACCEPTS = {
-  left: ['left', 'cross', 'both'],
-  right: ['right', 'both'],
+  left: ['left', 'both'],
+  right: ['right', 'cross', 'both'], // 넘겨치기는 궁채가 열편으로 넘어가므로 오른쪽
 };
 
 // 노트를 맞혔을 때 나는 소리 (넘겨치기는 열편 소리)

@@ -157,7 +157,7 @@ body {
 .dot-left { background: var(--left); }
 .dot-right { background: var(--right); }
 .dot-both { background: var(--both); width: 20px; height: 20px; }
-.dot-cross { background: var(--left); border-radius: 3px; transform: rotate(0deg); }
+.dot-cross { background: var(--right); border-radius: 0; width: 20px; height: 20px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
 .result-table { width: 100%; margin: 8px 0; border-collapse: collapse; font-size: 16px; }
 .result-table td { padding: 4px 0; }
