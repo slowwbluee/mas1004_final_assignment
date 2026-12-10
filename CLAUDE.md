@@ -10,6 +10,16 @@
   - Perfect/Good은 판정선 위 큰 글자. Miss는 판정선 바로 왼쪽, 노트 줄 위에 "Miss + 놓친 노트 글자"를 0.6초 표시
   - Miss가 나면 Miss 소리 (안 치고 지나감, 덩 한쪽만, 덩 간격 초과). 노트 없는 곳 터치·꾸밈음 빠짐은 Miss 소리 없음
   - Miss 소리 후보: 삐-빅 / 불협화음 / 퍽. 시작 화면에서 누르면 미리 듣고 선택 (js/audio.js MISS_SOUNDS). 선택은 기억함
+- 타이밍 맞추기 (사람·폰마다 지연이 달라서): 시작 화면 버튼 → 노트 줄 자리에 박자 동그라미 (js/calibrate.js)
+  - 90 BPM "딱" 소리 + 동그라미 반짝임. 준비 박 4번(낮은 소리) 뒤 아래 패드 아무 쪽이나 10번 (최대 16박 안에서)
+  - 터치는 게임과 같은 입력 처리(지연 보정 최대 40ms)를 거친 시각으로, 가장 가까운 박과의 오차를 잼. 한 박에 한 번만
+  - 평균·표준편차 → 평균에서 표준편차 2배 넘게 벗어난 값은 빼고 다시 계산 (js/stats.js)
+  - 표준편차 40ms 초과 또는 쓴 터치 7개 미만 → "박자가 고르지 않아요, 다시 해 볼까요?" (저장 안 함, "그래도 저장" 있음)
+  - 결과 화면: 평균 오차(±ms, 빠름/늦음), 표준편차, 쓴 터치 수(뺀 개수), 빼기 전 값
+  - 저장: localStorage pungmul.offset (ms, ±250 까지). 판정 시각 = 터치 시각 − 지연 보정 − 보정값. 속도와 상관없이 같음
+  - 시작 화면에 지금 보정값과 초기화, 디버그 표시 첫 줄에도 보정값
+- 게임 결과 화면 (교육용): 그 판에서 맞힌 노트(Miss·꾸밈음 터치 빼고, 덩은 판정에 쓴 쪽)의 오차 평균·표준편차
+  - 같은 2배 표준편차 규칙. 표시: "평균 30ms 빠름, 흔들림 ±25ms" (5ms 미만이면 "거의 정확"), 보정값도 같이
 - 속도 선택: 시작 화면에서 느리게(BPM × 0.7) / 보통 / 빠르게(BPM × 4/3, 90 → 120). 선택은 기억함
   - 박 → 초 계산에만 적용 (js/chart.js atSpeed). 판정 범위·덩 간격·꾸밈음 시간(ms)과 노트 흐르는 화면 속도는 그대로
 
@@ -136,7 +146,7 @@
 
 ## 파일 구조
 - index.html, css/style.css
-- js/main.js (흐름·가락 고르기·반주 예약), audio.js (시계·소리), chart.js (JSON → 초, 스테이지 이어 붙이기), input.js (터치·키),
+- js/main.js (흐름·가락 고르기·반주 예약·타이밍 보정 반영), calibrate.js (타이밍 맞추기), stats.js (평균·표준편차), audio.js (시계·소리), chart.js (JSON → 초, 스테이지 이어 붙이기), input.js (터치·키),
   judge.js (판정·점수·콤보), render.js (canvas 그리기), debug.js (디버그 표시)
 - data/stages.json (스테이지 순서·반복), data/gakbo/ (칸 표기), data/garak/ (게임 JSON), data/test-garak.json (예전 테스트 가락), sounds/ (소리 파일)
 - tools/serve.mjs + tools/converter/ (변환 도구), tools/build-garak.mjs, tools/compare-models.mjs, tools/check-api.mjs, tools/lib/

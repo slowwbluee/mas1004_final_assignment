@@ -19,6 +19,13 @@
   <main class="stage">
     <canvas id="lane"></canvas>
     <div class="part-label" id="part"></div>
+    <!-- 타이밍 맞추기 중: 노트 줄 자리에 박자 동그라미 (아래 터치 영역은 그대로 씀) -->
+    <div class="calib" id="calib" hidden>
+      <div class="calib-dot" id="calib-dot"></div>
+      <p class="calib-count" id="calib-count">준비…</p>
+      <p class="calib-hint">"딱" 소리에 맞춰 아래 아무 쪽이나 터치 (10번)</p>
+      <button type="button" class="calib-cancel" id="calib-cancel">그만</button>
+    </div>
     <div class="judgement" id="judgement"></div>
     <div class="debug" id="debug" hidden></div>
   </main>
@@ -45,7 +52,7 @@
           <span><i class="dot dot-both"></i>덩 (양쪽 동시)</span>
           <span><i class="dot dot-cross">→</i>넘겨치기 (오른쪽 터치)</span>
         </div>
-        <p class="small">쇠·징은 자동 반주</p>
+        <p class="small">쇠는 자동 반주</p>
       </div>
       <div class="stage-pick" id="stage-pick"></div>
       <p class="stage-note" id="stage-note"></p>
@@ -59,8 +66,27 @@
         <div class="miss-pick-buttons" id="miss-pick"></div>
       </div>
       <button id="start-btn" disabled>불러오는 중…</button>
+      <div class="timing-row">
+        <button type="button" id="calib-btn" class="secondary">타이밍 맞추기</button>
+        <span id="offset-info"></span>
+      </div>
       <label class="option"><input type="checkbox" id="debug-toggle"> 디버그 표시 (터치마다 판정 기록)</label>
       <p class="small">무음 모드에서는 소리가 안 날 수 있어요.</p>
+    </div>
+  </div>
+
+  <!-- 타이밍 맞추기 결과 -->
+  <div class="overlay hidden" id="calib-overlay">
+    <div class="panel">
+      <h1>타이밍 결과</h1>
+      <table class="result-table" id="calib-table"></table>
+      <p id="calib-msg" class="calib-msg"></p>
+      <button type="button" id="calib-save">이 값으로 저장</button>
+      <div class="calib-buttons">
+        <button type="button" id="calib-retry" class="secondary">다시 하기</button>
+        <button type="button" id="calib-close" class="secondary">취소</button>
+      </div>
+      <button type="button" id="calib-force" class="link">그래도 저장</button>
     </div>
   </div>
 

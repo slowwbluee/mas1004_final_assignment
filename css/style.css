@@ -250,3 +250,38 @@ body {
   color: var(--muted);
   pointer-events: none;
 }
+
+/* 타이밍 맞추기 */
+.timing-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.panel .timing-row button { margin-top: 0; width: auto; flex: none; padding: 9px 14px; font-size: 15px; }
+#offset-info { font-size: 12px; color: var(--muted); text-align: left; line-height: 1.4; }
+#offset-info button { font-size: 12px; }
+.panel button.secondary { background: #3a322c; color: var(--text); }
+.panel button.link {
+  background: none; color: var(--muted); font-size: 13px; font-weight: 500;
+  padding: 6px; margin-top: 6px; text-decoration: underline;
+}
+.calib-buttons { display: flex; gap: 8px; }
+.panel .calib-buttons button { flex: 1; margin-top: 8px; font-size: 16px; padding: 11px; }
+.calib-msg { font-size: 14px; margin: 12px 0 0; line-height: 1.5; }
+.calib-msg.bad { color: #fca5a5; }
+.calib-msg.good { color: #86efac; }
+.calib {
+  position: absolute; inset: 0; z-index: 5;
+  background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+}
+.calib[hidden] { display: none; }
+.calib-dot {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: #3a322c; transition: background 0.05s;
+}
+.calib-dot.flash { background: #fbbf24; box-shadow: 0 0 24px #fbbf24; }
+.calib-dot.flash-low { background: #7c6a4a; }
+.calib-count { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
+.calib-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.calib-cancel {
+  position: absolute; top: 8px; right: 10px;
+  background: #3a322c; color: var(--muted); border: 0; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px;
+}
+.result-table td:first-child { white-space: nowrap; padding-right: 12px; }

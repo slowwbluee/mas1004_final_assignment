@@ -67,12 +67,13 @@ export function createDebug(panel, checkbox) {
       lastFrame = nowSec;
     },
 
-    reset(c) {
+    reset(c, offset = 0) {
       chart = c;
       lines.length = 0;
       lastTouch.left = lastTouch.right = null;
       panel.innerHTML = '';
       push('쪽 노트 마디-박-칸 ±ms(−빠름) 간격/직전/지연(ms)', 'dim');
+      push(`타이밍 보정 ${offset ? ms(offset) : '없음'} (판정 시각에서 뺌)`, 'dim');
     },
 
     // 터치 한 번의 결과

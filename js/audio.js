@@ -33,6 +33,9 @@ const BEEPS = {
   cross: { freq: 150, type: 'triangle', dur: 0.18, vol: 0.2 },
   kkwaeng: { freq: 1400, type: 'square', dur: 0.15, vol: 0.12 },
   ji:    { freq: 1400, type: 'square', dur: 0.04, vol: 0.12 },
+  // 타이밍 맞추기 박자 소리 "딱" (준비 박은 낮게)
+  tick:    { freq: 1800, type: 'square', dur: 0.035, vol: 0.3 },
+  tickLow: { freq: 900,  type: 'square', dur: 0.035, vol: 0.25 },
   right: { freq: 700, type: 'square',   dur: 0.08, vol: 0.35 },
   both:  { freq: 350, type: 'sawtooth', dur: 0.16, vol: 0.35 },
 };
