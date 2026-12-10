@@ -2,3 +2,6 @@
 .env
 .env.*
 !.env.example
+
+# 동아리 가락보 사진: 저장소가 Public이라 올리지 않음
+photos/

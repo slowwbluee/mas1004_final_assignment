@@ -1,0 +1,196 @@
+{
+  "section": "7채",
+  "structure": {
+    "beats": 4,
+    "sub": 3
+  },
+  "models": [
+    "gpt-6.2-sol",
+    "claude-sonnet-5-5"
+  ],
+  "runs": 3,
+  "image": "chae.jpg",
+  "golden": null,
+  "jobs": [
+    {
+      "model": "gpt-6.2-sol",
+      "run": 1,
+      "text": "```\n덩0따 (쿵)따0 덩0따 (쿵)따0\n덩00 덩00 덩00 덩00\n덩00 덩00 덩0따 (쿵)따0\n더궁0 덩0따 (쿵)0따 (쿵)00\n```",
+      "ms": 3067,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 2339,
+        "total_tokens": 2415,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 2336,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "lines": [
+        "덩0따 (쿵)따0 덩0따 (쿵)따0",
+        "덩00 덩00 덩00 덩00",
+        "덩00 덩00 덩0따 (쿵)따0",
+        "더궁0 덩0따 (쿵)0따 (쿵)00"
+      ],
+      "errors": []
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "run": 2,
+      "text": "```\n덩0따 (쿵)따0 덩0따 (쿵)따0\n덩00 덩00 덩00 덩00\n덩00 덩00 덩0따 (쿵)따0\n더궁0 덩0따 (쿵)0따 (쿵)00\n```",
+      "ms": 2899,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 2339,
+        "total_tokens": 2415,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 2336,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "lines": [
+        "덩0따 (쿵)따0 덩0따 (쿵)따0",
+        "덩00 덩00 덩00 덩00",
+        "덩00 덩00 덩0따 (쿵)따0",
+        "더궁0 덩0따 (쿵)0따 (쿵)00"
+      ],
+      "errors": []
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "run": 3,
+      "text": "```\n덩0따 (쿵)따0 덩0따 (쿵)따0\n덩00 덩00 덩00 덩00\n덩00 덩00 덩0따 (쿵)따0\n더궁0 덩0따 (쿵)0따 (쿵)00\n```",
+      "ms": 3611,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 2339,
+        "total_tokens": 2415,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 2336,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "lines": [
+        "덩0따 (쿵)따0 덩0따 (쿵)따0",
+        "덩00 덩00 덩00 덩00",
+        "덩00 덩00 덩0따 (쿵)따0",
+        "더궁0 덩0따 (쿵)0따 (쿵)00"
+      ],
+      "errors": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "text": "```\n덩0따 (쿵)따0 덩0따 (쿵)따0\n덩00 덩00 덩00 덩00\n덩00 덩00 덩0따 (쿵)따0\n더궁0 덩0따 (쿵)0따 (쿵)00\n```",
+      "ms": 8931,
+      "usage": {
+        "prompt_tokens": 2818,
+        "completion_tokens": 1135,
+        "total_tokens": 3953,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "lines": [
+        "덩0따 (쿵)따0 덩0따 (쿵)따0",
+        "덩00 덩00 덩00 덩00",
+        "덩00 덩00 덩0따 (쿵)따0",
+        "더궁0 덩0따 (쿵)0따 (쿵)00"
+      ],
+      "errors": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "text": "```\n덩0따 (쿵)따0 덩0따 (쿵)따0\n덩00 덩00 덩00 덩00\n덩00 덩00 덩0따 (쿵)따0\n더궁0 덩0따 (쿵)0따 (쿵)00\n```",
+      "ms": 10321,
+      "usage": {
+        "prompt_tokens": 2818,
+        "completion_tokens": 1267,
+        "total_tokens": 4085,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "lines": [
+        "덩0따 (쿵)따0 덩0따 (쿵)따0",
+        "덩00 덩00 덩00 덩00",
+        "덩00 덩00 덩0따 (쿵)따0",
+        "더궁0 덩0따 (쿵)0따 (쿵)00"
+      ],
+      "errors": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "text": "```\n덩0따 (쿵)따0 덩0따 (쿵)따0\n덩00 덩00 덩00 덩00\n덩00 덩00 덩0따 (쿵)따0\n더궁0 덩0따 (쿵)0따 (쿵)00\n```",
+      "ms": 8782,
+      "usage": {
+        "prompt_tokens": 2818,
+        "completion_tokens": 1057,
+        "total_tokens": 3875,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "lines": [
+        "덩0따 (쿵)따0 덩0따 (쿵)따0",
+        "덩00 덩00 덩00 덩00",
+        "덩00 덩00 덩0따 (쿵)따0",
+        "더궁0 덩0따 (쿵)0따 (쿵)00"
+      ],
+      "errors": []
+    }
+  ],
+  "perModel": [
+    {
+      "model": "gpt-6.2-sol",
+      "distinct": 1,
+      "consistent": true,
+      "avgSec": 3.2,
+      "errors": 0,
+      "accuracy": null
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "distinct": 1,
+      "consistent": true,
+      "avgSec": 9.3,
+      "errors": 0,
+      "accuracy": null
+    }
+  ]
+}
