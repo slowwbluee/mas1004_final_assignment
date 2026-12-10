@@ -22,7 +22,9 @@ const OFFSET_KEY = 'pungmul.offset'; // 타이밍 보정값 (ms). 판정 시각�
 const PREVIEW_KEY = 'pungmul.preview'; // 변환 도구의 "바로 플레이"가 여기에 가락 JSON 을 넣음
 const params = new URLSearchParams(location.search);
 const preview = params.has('preview');
-const unlockAll = params.get('unlock') === '1'; // 시험용: 모든 레슨 열기
+const UNLOCK_KEY = 'pungmul.unlockAll';
+// 모든 레슨 열기 (테스트·발표 시연용): 설정 체크 또는 주소 뒤 ?unlock=1. 진행 상황(별)은 그대로 둠
+let unlockAll = params.get('unlock') === '1' || localStorage.getItem(UNLOCK_KEY) === '1';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -135,6 +137,7 @@ function tempoFactorOf(lesson) {
 function openLessonSheet(lesson) {
   renderLessonSheet(el.sheetBody, lesson, {
     progress,
+    unlockAll,
     speedKey,
     tempoFactor: tempoFactorOf(lesson),
     onSpeed: (k) => { speedKey = k; localStorage.setItem(SPEED_KEY, k); },
@@ -181,7 +184,7 @@ async function showBasic(lesson, faces) {
 
 // ---- 플레이 ----
 async function startLesson(lesson, level) {
-  if (levelState(progress, lesson, level) !== 'open' && !lesson.basic) return;
+  if (levelState(progress, lesson, level, unlockAll) !== 'open' && !lesson.basic) return;
   await initAudio(); // 버튼 터치 안에서 오디오를 켜야 폰에서 소리가 난다
   const single = lesson.parts.length === 1;
   const stage = {
@@ -359,7 +362,7 @@ function finish() {
   next.onclick = null;
   if (rec.passed && !play.preview) {
     const nextLevel = level + 1;
-    if (nextLevel <= maxLevel(lesson) && levelState(progress, lesson, nextLevel) === 'open') {
+    if (nextLevel <= maxLevel(lesson) && levelState(progress, lesson, nextLevel, unlockAll) === 'open') {
       next.hidden = false;
       next.textContent = `${'★'.repeat(nextLevel)} ${LEVELS[nextLevel].name}`;
       next.onclick = () => startLesson(lesson, nextLevel);
@@ -410,6 +413,16 @@ function selectMissSound(key) {
   for (const btn of missPick.children) btn.classList.toggle('selected', btn.dataset.miss === key);
 }
 selectMissSound(localStorage.getItem(MISS_KEY));
+
+const unlockToggle = $('unlock-toggle');
+unlockToggle.checked = unlockAll;
+unlockToggle.addEventListener('change', () => {
+  unlockAll = unlockToggle.checked;
+  localStorage.setItem(UNLOCK_KEY, unlockAll ? '1' : '0');
+  showMap();
+  openSheet(el.settingsSheet);
+  toast(unlockAll ? '모든 레슨과 별 단계를 열었어요' : '원래대로 깬 레슨만 열려요');
+});
 
 $('reset-progress').addEventListener('click', () => {
   if (!confirm('별과 깬 레슨을 모두 지우고 처음부터 할까요?')) return;

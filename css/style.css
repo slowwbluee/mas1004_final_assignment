@@ -197,6 +197,7 @@ body[data-screen="play"] .play-screen { display: flex; touch-action: none; }
 .setting-name { width: 76px; flex: none; color: var(--muted); font-size: 14px; }
 .setting-body { flex: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .setting.check { font-size: 15px; }
+.setting.check input { accent-color: var(--brown); width: 18px; height: 18px; }
 #offset-info { font-size: 14px; flex: 1; }
 .miss-pick-buttons button {
   flex: 1; padding: 8px 4px; border-radius: 10px; border: 2px solid var(--brown-4); background: var(--hanji-3);

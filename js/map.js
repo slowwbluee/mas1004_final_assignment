@@ -126,7 +126,7 @@ function gueumPreview(garak) {
   return `<div class="gueum" aria-label="구음 미리보기">${html}</div>`;
 }
 
-// ctx: { progress, speedKey, onSpeed(key), onStart(level), onListen(), onShow(faces) }
+// ctx: { progress, unlockAll, speedKey, onSpeed(key), onStart(level), onListen(), onShow(faces) }
 export function renderLessonSheet(body, lesson, ctx) {
   const u = lesson.unit;
   const head = `<div class="grip"></div>
@@ -164,12 +164,12 @@ export function renderLessonSheet(body, lesson, ctx) {
   const best = ctx.progress[lesson.id]?.best || {};
   // 처음 고른 단계: 아직 안 깬 가장 낮은 단계 (열린 것 중)
   let selected = 1;
-  for (let lv = 1; lv <= 3; lv++) if (levelState(ctx.progress, lesson, lv) === 'open') selected = lv;
+  for (let lv = 1; lv <= 3; lv++) if (levelState(ctx.progress, lesson, lv, ctx.unlockAll) === 'open') selected = lv;
   selected = Math.min(selected, stars + 1);
-  if (levelState(ctx.progress, lesson, selected) !== 'open') selected = 1;
+  if (levelState(ctx.progress, lesson, selected, ctx.unlockAll) !== 'open') selected = 1;
 
   const steps = [1, 2, 3].map((lv) => {
-    const st = levelState(ctx.progress, lesson, lv);
+    const st = levelState(ctx.progress, lesson, lv, ctx.unlockAll);
     const L = LEVELS[lv];
     const note = st === 'no-soe' ? '쇠 가락 준비 중' : st === 'locked' ? `★${lv - 1 > 1 ? '★' : ''} 먼저` : L.desc;
     const b = best[lv] ? `${Math.round(best[lv] * 100)}%` : '';
@@ -202,7 +202,7 @@ export function renderLessonSheet(body, lesson, ctx) {
   for (const s of body.querySelectorAll('.step')) {
     s.addEventListener('click', () => {
       const lv = Number(s.dataset.level);
-      if (levelState(ctx.progress, lesson, lv) === 'open') select(lv);
+      if (levelState(ctx.progress, lesson, lv, ctx.unlockAll) === 'open') select(lv);
     });
   }
   for (const c of body.querySelectorAll('[data-speed]')) {

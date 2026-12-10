@@ -108,9 +108,11 @@ export function recordResult(progress, lesson, level, accuracy) {
 export const maxLevel = (lesson) => (lesson.basic ? 1 : 3);
 
 // 단계를 할 수 있는지: 앞 별을 깼고, ★★★ 은 쇠 가락이 있어야
-export function levelState(progress, lesson, level) {
+// unlockAll (설정 "모든 레슨 열기"): 앞 별을 안 깨도 열림 (쇠 없는 ★★★ 은 그대로 잠김)
+export function levelState(progress, lesson, level, unlockAll = false) {
   if (level > maxLevel(lesson)) return 'none';
   if (level === 3 && !lesson.hasSoe) return 'no-soe';
+  if (unlockAll) return 'open';
   return starsOf(progress, lesson.id) >= level - 1 ? 'open' : 'locked';
 }
 

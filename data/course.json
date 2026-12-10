@@ -102,24 +102,27 @@
     {
       "id": "chae",
       "title": "채굿",
-      "desc": "4채·7채 → 두마치 → 느린갠지갱 → 휘모리",
-      "locked": true,
+      "desc": "4채·7채 → 두마치 → 느린 갠지갱 → 휘모리",
       "lessons": [
         { "id": "chae-4chae", "title": "4채", "parts": [ { "garak": "chae-4chae", "repeat": 2 } ] },
-        { "id": "chae-7chae", "title": "7채", "parts": [ { "garak": "chae-7chae", "repeat": 2 } ] },
         { "id": "chae-dumachi", "title": "두마치", "parts": [ { "garak": "chae-dumachi", "repeat": 2 } ] },
-        { "id": "chae-all-4", "title": "채굿 전체 (4채부터)", "short": "전체", "big": true,
+        { "id": "chae-neurin-gaenjigaeng", "title": "느린 갠지갱", "sub": "내는굿 느린 갠지갱과 같은 가락",
+          "parts": [ { "garak": "naeneun-neurin-gaenjigaeng", "repeat": 4 } ] },
+        { "id": "chae-hwimori", "title": "휘모리", "sub": "내는굿 휘모리와 같은 가락",
+          "parts": [ { "garak": "naeneun-hwimori", "repeat": 4 } ] },
+        { "id": "chae-all-4", "title": "채굿 전체 (4채)", "short": "전체 4채", "big": true, "sub": "4채부터 휘모리까지 한 번에",
           "parts": [
             { "garak": "chae-4chae", "label": "4채", "repeat": null },
             { "garak": "chae-dumachi", "label": "두마치", "repeat": 4 },
-            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린갠지갱", "repeat": 4 },
+            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": 4 },
             { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8 }
           ] },
-        { "id": "chae-all-7", "title": "채굿 전체 (7채부터)", "short": "전체", "big": true,
+        { "id": "chae-7chae", "title": "7채", "parts": [ { "garak": "chae-7chae", "repeat": 2 } ] },
+        { "id": "chae-all-7", "title": "채굿 전체 (7채)", "short": "전체 7채", "big": true, "sub": "7채부터 휘모리까지 한 번에",
           "parts": [
             { "garak": "chae-7chae", "label": "7채", "repeat": null },
             { "garak": "chae-dumachi", "label": "두마치", "repeat": 4 },
-            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린갠지갱", "repeat": 4 },
+            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": 4 },
             { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8 }
           ] }
       ]
