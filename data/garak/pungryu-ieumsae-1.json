@@ -6,6 +6,7 @@
   "subdivision": 3,
   "length": 8,
   "source": "data/gakbo/pungryu-ieumsae-1.txt",
+  "soeCandidate": true,
   "tracks": {
     "janggu": [
       {"beat": 0, "lane": "both", "gueum": "덩"},
