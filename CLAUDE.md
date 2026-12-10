@@ -96,8 +96,8 @@
 - 위아래로 여러 줄 붙은 칸 = 위 줄 → 아래 줄 순서로 이어 침 (블록 전체가 가락 한 바퀴)
 - 같은 박 안에서 "더" 바로 뒤 "궁" = 더궁 (덩 + 꾸밈음 궁). 사진에서 작은 칸 두 개에 나뉘어 적혀 있어도 같음
 - 메모 반영: "마지막 '따'만 다르다"(✓ 자리), 노란 형광펜 = 바뀌는 부분
-- 정답지: data/gakbo/ (naeneun-hwimori, chae-4chae, chae-7chae, chae-dumachi). 사람이 확인한 칸 표기
-  - naeneun-neurin-gaenjigaeng 은 후보 (사람 확인 전, 파일 맨 위에 표시). 확인되면 "후보" 줄을 지울 것
+- 정답지: data/gakbo/ (naeneun-hwimori, naeneun-neurin-gaenjigaeng, chae-4chae, chae-7chae, chae-dumachi). 사람이 확인한 칸 표기
+  - 4채·7채·두마치 쇠 줄은 아직 없음 (쇠 가락보를 따로 받을 예정)
   - 형식: 가락:/굿:/박:/소박:/장구:(줄들)/쇠:(줄들)/징:(선택)
   - 쇠 칸 글자: 갠·갱 = 치는 소리, 지·땁 = 막는 소리, 0 = 쉼
 

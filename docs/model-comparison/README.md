@@ -37,7 +37,8 @@
 
 - 6번 중 5번이 같은 답. 갈린 곳은 파란 쿵(넘겨치기)인지 검은 쿵인지 → 색 구분이 가장 헷갈리는 부분
 - 같은 모델도 매번 같지는 않음 → 여러 번 읽혀 다수결 + 사람 확인이 필요한 이유
-- 자세한 결과: [naeneun-neurin-gaenjigaeng.md](naeneun-neurin-gaenjigaeng.md) (정답지 확정 전)
+- 정답지 확정: 다수 답이 정답 → gpt-6.2-sol 3/3, claude-sonnet-5-5 2/3 완전 일치 (틀린 1번은 4박 중 3박 맞음, 75%)
+- 자세한 결과: [naeneun-neurin-gaenjigaeng.md](naeneun-neurin-gaenjigaeng.md)
 
 ## 참고: 변환 도구로 읽은 채굿 두마치
 

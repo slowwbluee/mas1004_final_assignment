@@ -11,7 +11,9 @@
   "runs": 3,
   "image": "naeneun.jpg",
   "date": "2026-12-10",
-  "golden": null,
+  "golden": [
+    "덩00 따쿵0 (쿵)00 따(쿵)0"
+  ],
   "jobs": [
     {
       "model": "gpt-6.2-sol",
@@ -165,7 +167,26 @@
       "consistent": true,
       "avgSec": 3.9,
       "errors": 0,
-      "accuracy": null
+      "accuracy": [
+        {
+          "ok": 4,
+          "total": 4,
+          "pct": 100,
+          "exact": true
+        },
+        {
+          "ok": 4,
+          "total": 4,
+          "pct": 100,
+          "exact": true
+        },
+        {
+          "ok": 4,
+          "total": 4,
+          "pct": 100,
+          "exact": true
+        }
+      ]
     },
     {
       "model": "claude-sonnet-5-5",
@@ -173,7 +194,26 @@
       "consistent": false,
       "avgSec": 9.8,
       "errors": 0,
-      "accuracy": null
+      "accuracy": [
+        {
+          "ok": 4,
+          "total": 4,
+          "pct": 100,
+          "exact": true
+        },
+        {
+          "ok": 4,
+          "total": 4,
+          "pct": 100,
+          "exact": true
+        },
+        {
+          "ok": 3,
+          "total": 4,
+          "pct": 75,
+          "exact": false
+        }
+      ]
     }
   ]
 }
