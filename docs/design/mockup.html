@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>시안: 지도·레슨·플레이 (한지 디자인)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hanji: #f4ecda;      /* 바탕: 한지 아이보리 */
+    --hanji-2: #ebdfc5;    /* 카드 */
+    --ink: #3b2a1a;        /* 글자: 먹갈색 */
+    --brown: #7a4e2d;      /* 주 갈색 (버튼·길) */
+    --brown-2: #a47148;    /* 중간 갈색 */
+    --brown-3: #c9a57c;    /* 연갈색 */
+    --brown-4: #e0cba6;    /* 아주 연한 갈색 */
+    --muted: #8a7560;
+    --gung: #2f5b8c;       /* 궁편 쪽빛 */
+    --yeol: #b3412f;       /* 열편 주홍 */
+    --deong: #6e3b63;      /* 덩 자주 */
+    --judge: #c08a2e;      /* 판정선 황토 */
+    --title: 'Song Myung', 'Nanum Myeongjo', serif;
+    --body: 'Gowun Dodum', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #d8cdb8; font-family: var(--body); color: var(--ink); }
+  h1.sheet-title { font-family: var(--title); font-weight: 400; margin: 0 0 4px; font-size: 30px; }
+  .caption { margin: 0 0 20px; color: #5e4a37; }
+  .row { display: flex; gap: 28px; align-items: flex-start; }
+  .label { font-size: 15px; margin: 10px 0 0; text-align: center; color: #4a3828; }
+
+  /* 폰 한 대 */
+  .phone {
+    width: 390px; height: 844px; border-radius: 36px; overflow: hidden; position: relative;
+    background-color: var(--hanji);
+    /* 한지 결: 아주 옅은 잡음 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.33 0 0 0 0 0.2 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    box-shadow: 0 0 0 10px #2b2118, 0 20px 40px rgba(0,0,0,.25);
+  }
+  .serif { font-family: var(--title); font-weight: 400; }
+
+  /* 위 막대 */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 20px 12px; border-bottom: 1px solid var(--brown-4);
+    background: linear-gradient(var(--hanji), rgba(244,236,218,.92));
+    position: relative; z-index: 2;
+  }
+  .topbar .app { font-family: var(--title); font-size: 24px; }
+  .topbar .stat { font-size: 14px; color: var(--brown); display: flex; gap: 12px; }
+  .topbar .stat b { font-size: 16px; }
+
+  /* 문양 띠 (창살 격자) — 아주 옅게 */
+  .pattern-band {
+    height: 10px; opacity: .35;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 9px, var(--brown-3) 9px 10px),
+      repeating-linear-gradient(0deg, transparent 0 4px, var(--brown-3) 4px 5px);
+  }
+
+  /* 지도 */
+  .map { position: absolute; inset: 70px 0 0; overflow: hidden; }
+  .unit {
+    margin: 18px 18px 6px; padding: 12px 16px; border-radius: 14px;
+    background: var(--brown); color: #f6ead3; position: relative; overflow: hidden;
+  }
+  .unit .name { font-family: var(--title); font-size: 24px; }
+  .unit .desc { font-size: 13px; opacity: .85; }
+  /* 현판 모서리 구름무늬 (옅게) */
+  .unit::after {
+    content: ''; position: absolute; right: -10px; top: -6px; width: 90px; height: 70px; opacity: .18;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 70'%3E%3Cpath d='M10 50c0-12 14-16 20-8 2-14 22-16 26-2 8-8 22-2 20 10' fill='none' stroke='%23f6ead3' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M30 42c4-4 10-2 10 3' fill='none' stroke='%23f6ead3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+  }
+  .unit.locked { background: var(--brown-4); color: var(--muted); }
+  .unit.locked .name::after { content: ' · 준비 중'; font-family: var(--body); font-size: 14px; }
+
+  .path { position: relative; height: 330px; }
+  .path svg.road { position: absolute; inset: 0; }
+  .node {
+    position: absolute; width: 74px; height: 74px; margin-left: -37px; border-radius: 50%;
+    display: grid; place-items: center; text-align: center;
+    background: radial-gradient(circle at 50% 42%, #fbf4e4 0 55%, #ecdcbc 56% 100%); /* 장구 가죽면 */
+    border: 6px solid var(--brown); color: var(--ink);
+    box-shadow: 0 5px 0 #5a3820;
+    font-family: var(--title); font-size: 17px; line-height: 1.1;
+  }
+  .node small { display: block; font-family: var(--body); font-size: 10px; color: var(--muted); }
+  .node.done { border-color: var(--brown-2); box-shadow: 0 5px 0 #7c5434; }
+  .node.locked { border-color: var(--brown-4); box-shadow: 0 5px 0 #cbb48f; color: #b5a08a; background: #efe4cd; }
+  .node.current { border-color: var(--yeol); box-shadow: 0 5px 0 #7f2c20, 0 0 0 8px rgba(179,65,47,.15); }
+  .node.big { width: 92px; height: 92px; margin-left: -46px; font-size: 18px; }
+  .stars { position: absolute; left: 50%; transform: translateX(-50%); bottom: -24px; font-size: 14px; letter-spacing: 1px; color: var(--judge); white-space: nowrap; }
+  .stars .off { color: var(--brown-4); }
+  .bubble {
+    position: absolute; transform: translateX(-50%); background: var(--yeol); color: #fff4e8;
+    padding: 6px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap;
+  }
+  .bubble::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--yeol); }
+  .tag { position: absolute; top: -8px; right: -12px; background: #f6ead3; color: var(--brown); border: 1px solid var(--brown-3); border-radius: 8px; font: 11px var(--body); padding: 1px 5px; }
+
+  /* 아래 시트 (레슨 고르기) */
+  .dim { position: absolute; inset: 0; background: rgba(59,42,26,.35); }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 22px 30px;
+    background: var(--hanji); border-radius: 24px 24px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,.15);
+  }
+  .sheet .grip { width: 44px; height: 5px; border-radius: 3px; background: var(--brown-3); margin: -8px auto 14px; }
+  .sheet .unitname { color: var(--muted); font-size: 14px; }
+  .sheet .title { font-family: var(--title); font-size: 38px; margin: 2px 0 10px; }
+  .gueum { display: flex; gap: 6px; padding: 10px; border-radius: 12px; background: var(--hanji-2); margin-bottom: 14px; }
+  .gueum .beat { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--brown-3); border-radius: 7px; }
+  .gueum .k { width: 22px; height: 26px; border-radius: 5px; display: grid; place-items: center; font-size: 12px; color: #fff; }
+  .k.rest { background: transparent; }
+  .k.L { background: var(--gung); } .k.R { background: var(--yeol); } .k.B { background: var(--deong); }
+  .k.X { background: var(--yeol); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .step {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-top: 8px;
+    border: 2px solid var(--brown-4); border-radius: 14px; background: #f8f1e2;
+  }
+  .step .st { font-size: 20px; color: var(--judge); width: 56px; letter-spacing: -1px; }
+  .step .what { flex: 1; }
+  .step .what b { display: block; font-size: 16px; }
+  .step .what span { font-size: 12px; color: var(--muted); }
+  .step .best { font-size: 13px; color: var(--brown); }
+  .step.lock { opacity: .5; }
+  .step.on { border-color: var(--brown); }
+  .btn {
+    display: block; width: 100%; margin-top: 16px; padding: 15px; border: 0; border-radius: 14px;
+    background: var(--brown); color: #fbf1df; font: 700 18px var(--body); box-shadow: 0 4px 0 #4e311b;
+  }
+
+  /* 플레이 화면 */
+  .hud { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 0; font-size: 14px; color: var(--brown); }
+  .hud .x { font-size: 22px; color: var(--muted); }
+  .bigtitle { text-align: center; margin-top: 6px; }
+  .bigtitle .t { font-family: var(--title); font-size: 46px; line-height: 1.1; }
+  .bigtitle .s { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .lane { position: relative; height: 120px; margin-top: 18px; background: rgba(164,113,72,.10); border-top: 1px solid var(--brown-4); border-bottom: 1px solid var(--brown-4); }
+  .lane .beatline { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(122,78,45,.18); }
+  .lane .bar { width: 2px; background: rgba(122,78,45,.4); }
+  .lane .jl { position: absolute; left: 58px; top: -10px; bottom: -10px; width: 4px; border-radius: 2px; background: var(--judge); }
+  .note { position: absolute; top: 60px; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid rgba(59,42,26,.35); }
+  .note.B { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: var(--deong); }
+  .note.L { background: var(--gung); } .note.R { background: var(--yeol); }
+  .note.X { background: var(--yeol); border-radius: 6px; transform: rotate(45deg); }
+  .note .g { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font: 15px var(--title); color: var(--ink); white-space: nowrap; }
+  .note.X .g { transform: rotate(-45deg) translate(-2px, 10px); top: 26px; left: 0; }
+  .judgetext { height: 44px; margin-top: 10px; padding-left: 34px; font: 34px var(--title); color: var(--judge); }
+  .pads { position: absolute; left: 0; right: 0; bottom: 0; height: 430px; display: flex; gap: 10px; padding: 12px; }
+  .pad { flex: 1; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 3px solid; }
+  .pad.l { background: rgba(47,91,140,.10); border-color: rgba(47,91,140,.45); }
+  .pad.r { background: rgba(179,65,47,.10); border-color: rgba(179,65,47,.45); }
+  .pad .pn { font: 30px var(--title); }
+  .pad .ph { font-size: 13px; color: var(--muted); }
+  .progressbar { height: 8px; margin: 12px 18px 0; background: var(--brown-4); border-radius: 4px; overflow: hidden; }
+  .progressbar i { display: block; height: 100%; width: 38%; background: var(--brown-2); }
+
+  /* 기초 레슨 */
+  .drum { position: relative; width: 300px; height: 170px; margin: 26px auto 0; }
+  .drum .body { position: absolute; left: 70px; right: 70px; top: 52px; height: 66px; background: linear-gradient(#b07a4c, #8a5a34); clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%, 40% 50%); }
+  .drum .face { position: absolute; top: 15px; width: 140px; height: 140px; border-radius: 50%; border: 8px solid var(--brown); display: grid; place-items: center; font: 22px var(--title); }
+  .drum .left { left: 0; background: rgba(47,91,140,.25); }
+  .drum .right { right: 0; background: rgba(179,65,47,.25); }
+  .drum .hit { box-shadow: 0 0 0 6px rgba(192,138,46,.55); }
+  .listen { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+  .listen button { border: 2px solid var(--brown-3); background: #f8f1e2; border-radius: 22px; padding: 9px 16px; font: 15px var(--body); color: var(--ink); }
+  .explain { margin: 18px 26px 0; padding: 14px 16px; border-radius: 14px; background: var(--hanji-2); font-size: 15px; line-height: 1.55; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--brown-4); }
+  .dots i.ok { background: var(--brown-2); }
+
+  .palette { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .sw { width: 120px; font-size: 12px; }
+  .sw i { display: block; height: 44px; border-radius: 10px; border: 1px solid rgba(0,0,0,.1); margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <h1 class="sheet-title">시안 — 길 따라 깨는 지도 · 한지 디자인</h1>
+  <p class="caption">게임 플레이(노트 판정·소리)는 그대로, 바깥 구조와 색·글꼴만 바꿈. 제목 글꼴: 송명(Song Myung), 본문: 고운돋움(Gowun Dodum) — 둘 다 무료(OFL).</p>
+  <div class="row">
+
+    <!-- ① 지도 -->
+    <div>
+      <div class="phone">
+        <div class="topbar"><span class="app">풍물 장단 길</span><span class="stat"><span>★ <b>14</b></span><span>보정 +32ms</span></span></div>
+        <div class="pattern-band"></div>
+        <div class="map">
+          <div class="unit"><div class="name">기초</div><div class="desc">장구 치는 법 다섯 가지 · 다 깼어요</div></div>
+          <div class="path" style="height:150px">
+            <svg class="road" viewBox="0 0 390 150"><path d="M195 0 C 300 30, 300 60, 250 80 S 120 110, 140 150" fill="none" stroke="#c9a57c" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/></svg>
+            <div class="node done" style="left:250px;top:18px">덩<small>✓</small></div>
+            <div class="node done" style="left:150px;top:72px">쿵<small>✓</small></div>
+          </div>
+          <div class="unit"><div class="name">내는굿</div><div class="desc">휘모리부터 내는굿 전체까지</div></div>
+          <div class="path">
+            <svg class="road" viewBox="0 0 390 330"><path d="M195 0 C 100 30, 100 70, 140 100 S 300 150, 260 200 S 110 260, 195 330" fill="none" stroke="#c9a57c" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 16"/></svg>
+            <div class="node done" style="left:130px;top:18px">휘모리<div class="stars">★★<span class="off">★</span></div></div>
+            <div class="bubble" style="left:262px;top:96px">시작!</div>
+            <div class="node current" style="left:262px;top:134px">된삼채<span class="tag">후보</span><div class="stars"><span class="off">★★★</span></div></div>
+            <div class="node locked" style="left:140px;top:236px">이음새<small>🔒</small></div>
+          </div>
+          <div class="unit locked"><div class="name">채굿</div></div>
+        </div>
+      </div>
+      <p class="label">① 지도: 세로 길, 깬 레슨 ✓·별, 지금 레슨 "시작!"</p>
+    </div>
+
+    <!-- ② 레슨 시트 -->
+    <div>
+      <div class="phone">
+        <div class="topbar"><span class="app">풍물 장단 길</span><span class="stat"><span>★ <b>14</b></span></span></div>
+        <div class="pattern-band"></div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="grip"></div>
+          <div class="unitname">내는굿 · 5번째 레슨</div>
+          <div class="title">느린 갠지갱</div>
+          <div class="gueum">
+            <div class="beat"><i class="k B">덩</i><i class="k rest"></i><i class="k rest"></i></div>
+            <div class="beat"><i class="k R">따</i><i class="k L">쿵</i><i class="k rest"></i></div>
+            <div class="beat"><i class="k X"></i><i class="k rest"></i><i class="k rest"></i></div>
+            <div class="beat"><i class="k R">따</i><i class="k X"></i><i class="k rest"></i></div>
+          </div>
+          <div class="step on"><span class="st">★</span><span class="what"><b>가락보 보며 치기</b><span>노트 + 구음 글자</span></span><span class="best">최고 96%</span></div>
+          <div class="step on"><span class="st">★★</span><span class="what"><b>노트만 보고 치기</b><span>구음 글자 없음</span></span><span class="best">최고 81%</span></div>
+          <div class="step lock"><span class="st">★★★</span><span class="what"><b>쇠 소리만 듣고 치기</b><span>노트 안 보임 · ★★ 깨면 열림</span></span><span class="best">🔒</span></div>
+          <button class="btn">★★ 다시 하기</button>
+          <p style="text-align:center;font-size:13px;color:var(--muted);margin:10px 0 0">통과: 정확도 80% 이상 → 다음 별 / 다음 레슨 열림</p>
+        </div>
+      </div>
+      <p class="label">② 레슨을 누르면: 구음 미리보기 + 별 단계</p>
+    </div>
+
+    <!-- ③ 플레이 -->
+    <div>
+      <div class="phone">
+        <div class="hud"><span class="x">✕</span><span>★★ 노트만 · 보통</span><span>콤보 <b>12</b></span></div>
+        <div class="progressbar"><i></i></div>
+        <div class="bigtitle"><div class="t">느린 갠지갱</div><div class="s">2 / 4</div></div>
+        <div class="judgetext">Perfect</div>
+        <div class="lane" style="margin-top:4px">
+          <i class="beatline bar" style="left:60px"></i><i class="beatline" style="left:130px"></i><i class="beatline" style="left:200px"></i><i class="beatline" style="left:270px"></i><i class="beatline bar" style="left:340px"></i>
+          <div class="jl"></div>
+          <div class="note R" style="left:108px"></div>
+          <div class="note L" style="left:154px"></div>
+          <div class="note X" style="left:200px"></div>
+          <div class="note R" style="left:246px"></div>
+          <div class="note X" style="left:270px"></div>
+          <div class="note B" style="left:340px"></div>
+        </div>
+        <div class="pads">
+          <div class="pad l"><span class="pn">궁편</span><span class="ph">왼손 · 쿵</span></div>
+          <div class="pad r"><span class="pn">열편</span><span class="ph">따 / 넘겨치기</span></div>
+        </div>
+      </div>
+      <p class="label">③ 플레이: 가락 이름 크게, 노트는 쪽빛·주홍·자주</p>
+    </div>
+
+    <!-- ④ 기초 레슨 -->
+    <div>
+      <div class="phone">
+        <div class="hud"><span class="x">✕</span><span>기초 · 3 / 5</span><span></span></div>
+        <div class="progressbar"><i style="width:60%"></i></div>
+        <div class="bigtitle"><div class="t">덩</div><div class="s">양손으로 동시에 · 궁편 + 열편</div></div>
+        <div class="drum">
+          <div class="body"></div>
+          <div class="face left hit">궁편</div>
+          <div class="face right hit">열편</div>
+        </div>
+        <div class="listen"><button>🔊 소리 듣기</button><button>👀 치는 모습</button></div>
+        <div class="explain">두 엄지로 <b>왼쪽·오른쪽을 같이</b> 누르세요.<br>너무 떨어지면(0.12초 넘게) 한쪽만 친 걸로 봐요.</div>
+        <div class="dots"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p style="text-align:center;margin:8px 0 0;font-size:14px;color:var(--muted)">따라 치기 3 / 8</p>
+        <div class="pads" style="height:250px">
+          <div class="pad l"><span class="pn">궁편</span></div>
+          <div class="pad r"><span class="pn">열편</span></div>
+        </div>
+      </div>
+      <p class="label">④ 기초 레슨: 듣기 → 보기 → 8번 따라 치기</p>
+    </div>
+  </div>
+
+  <div class="palette">
+    <div class="sw"><i style="background:#f4ecda"></i>바탕 한지 #f4ecda</div>
+    <div class="sw"><i style="background:#ebdfc5"></i>카드 #ebdfc5</div>
+    <div class="sw"><i style="background:#3b2a1a"></i>글자 먹갈색 #3b2a1a</div>
+    <div class="sw"><i style="background:#7a4e2d"></i>갈색 #7a4e2d</div>
+    <div class="sw"><i style="background:#a47148"></i>중간 갈색 #a47148</div>
+    <div class="sw"><i style="background:#c9a57c"></i>연갈색 #c9a57c</div>
+    <div class="sw"><i style="background:#2f5b8c"></i>궁편 쪽빛 #2f5b8c</div>
+    <div class="sw"><i style="background:#b3412f"></i>열편 주홍 #b3412f</div>
+    <div class="sw"><i style="background:#6e3b63"></i>덩 자주 #6e3b63</div>
+    <div class="sw"><i style="background:#c08a2e"></i>판정선·별 황토 #c08a2e</div>
+  </div>
+</body>
+</html>
