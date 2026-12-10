@@ -18,6 +18,7 @@
 
   <main class="stage">
     <canvas id="lane"></canvas>
+    <div class="part-label" id="part"></div>
     <div class="judgement" id="judgement"></div>
     <div class="debug" id="debug" hidden></div>
   </main>
@@ -44,7 +45,10 @@
           <span><i class="dot dot-both"></i>덩 (양쪽 동시)</span>
           <span><i class="dot dot-cross">→</i>넘겨치기 (오른쪽 터치)</span>
         </div>
+        <p class="small">쇠·징은 자동 반주</p>
       </div>
+      <div class="stage-pick" id="stage-pick"></div>
+      <p class="stage-note" id="stage-note"></p>
       <div class="speed" id="speed">
         <button type="button" data-speed="slow">느리게</button>
         <button type="button" data-speed="normal">보통</button>

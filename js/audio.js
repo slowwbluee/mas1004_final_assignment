@@ -2,18 +2,37 @@
 
 let ctx = null;
 
-// 소리 종류: 'left' = 궁편, 'right' = 열편(넘겨치기도 이 소리), 'both' = 덩, 'miss' = 틀림
+// 소리 종류: 'left' = 궁편(쿵), 'right' = 열편(따), 'both' = 덩, 'cross' = 넘겨치기, 'miss' = 틀림
+//           'kkwaeng' = 쇠 치는 소리(갠), 'ji' = 쇠 막는 소리(지), 'jing' = 징 (아직 합성)
+// 녹음 파일: 동아리에서 녹음한 소리 (앞뒤 공백 자르고 크기 맞춤)
 const SOUND_FILES = {
   left: 'sounds/gung.wav',
   right: 'sounds/yeol.wav',
   both: 'sounds/deong.wav',
+  kkwaeng: 'sounds/kkwaeng.wav',
+  ji: 'sounds/ji.wav',
   miss: 'sounds/miss.wav',
+};
+
+// 다른 소리 파일을 작게 해서 쓰는 것: 넘겨치기 = 궁 소리를 작게
+const ALIASES = {
+  cross: { file: 'left', vol: 0.55 },
+};
+
+// 소리별 크기 (반주는 장구보다 조금 작게)
+const VOLUME = {
+  kkwaeng: 0.6,
+  ji: 0.6,
+  jing: 0.5,
 };
 
 // 소리 파일이 없을 때 쓰는 임시 비프음
 // freq: 음높이 Hz (to 가 있으면 그 높이까지 떨어짐), type: 파형, dur: 길이 초, vol: 크기
 const BEEPS = {
   left:  { freq: 150, type: 'triangle', dur: 0.18, vol: 0.35 },
+  cross: { freq: 150, type: 'triangle', dur: 0.18, vol: 0.2 },
+  kkwaeng: { freq: 1400, type: 'square', dur: 0.15, vol: 0.12 },
+  ji:    { freq: 1400, type: 'square', dur: 0.04, vol: 0.12 },
   right: { freq: 700, type: 'square',   dur: 0.08, vol: 0.35 },
   both:  { freq: 350, type: 'sawtooth', dur: 0.16, vol: 0.35 },
 };
@@ -65,22 +84,37 @@ async function loadSounds() {
   }));
 }
 
+// 지금 바로 소리 내기 (터치했을 때)
 export function playSound(kind) {
   if (!ctx) return;
   if (kind === 'miss' && !buffers.miss) {
     playMissSynth(missSound);
     return;
   }
-  if (buffers[kind]) {
+  playAt(kind, ctx.currentTime);
+}
+
+// 정해진 시각(AudioContext currentTime 기준)에 소리 내기: 반주는 이걸로 미리 예약한다
+export function playAt(kind, when) {
+  if (!ctx) return;
+  const t = Math.max(when, ctx.currentTime);
+  if (kind === 'jing') {
+    playJing(t);
+    return;
+  }
+  const alias = ALIASES[kind];
+  const buf = buffers[alias ? alias.file : kind];
+  if (buf) {
     const src = ctx.createBufferSource();
-    src.buffer = buffers[kind];
-    src.connect(ctx.destination);
-    src.start();
+    src.buffer = buf;
+    const gain = ctx.createGain();
+    gain.gain.value = (alias ? alias.vol : 1) * (VOLUME[kind] ?? 1);
+    src.connect(gain).connect(ctx.destination);
+    src.start(t);
     return;
   }
   const b = BEEPS[kind];
   if (!b) return;
-  const t = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = b.type;
@@ -92,6 +126,28 @@ export function playSound(kind) {
   osc.connect(gain).connect(ctx.destination);
   osc.start(t);
   osc.stop(t + b.dur + 0.02);
+}
+
+// ---- 징 (합성) ----
+// 낮은 기본음 + 배음 몇 개, 천천히 사라짐. 살짝 어긋난 두 음이 맥놀이(우웅~)를 만든다.
+function playJing(t) {
+  const dur = 2.4;
+  const out = ctx.createGain();
+  out.gain.setValueAtTime(0.0001, t);
+  out.gain.exponentialRampToValueAtTime(VOLUME.jing, t + 0.04);
+  out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  out.connect(ctx.destination);
+  const partials = [[110, 1], [111.6, 0.7], [221, 0.35], [331, 0.15], [497, 0.06]];
+  for (const [freq, vol] of partials) {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.frequency.setValueAtTime(freq * 1.01, t);
+    osc.frequency.exponentialRampToValueAtTime(freq, t + 0.3); // 치는 순간 살짝 높았다 내려옴
+    g.gain.value = vol * 0.5;
+    osc.connect(g).connect(out);
+    osc.start(t);
+    osc.stop(t + dur + 0.05);
+  }
 }
 
 // ---- Miss 소리 만들기 ----

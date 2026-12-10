@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>가락보 변환 도구</title>
+  <link rel="stylesheet" href="converter.css">
+</head>
+<body>
+  <header>
+    <h1>가락보 변환 도구</h1>
+    <p>사진 → 모델이 읽은 칸 표기 → 사람이 고치기 → 코드 검사 → JSON → 바로 플레이</p>
+  </header>
+
+  <main>
+    <!-- 1. 사진 -->
+    <section class="step" id="step-photo">
+      <h2><span class="num">1</span> 가락보 사진</h2>
+      <div class="row">
+        <label class="file">
+          <input type="file" id="photo" accept="image/*">
+          <span>사진 고르기</span>
+        </label>
+        <span class="or">또는</span>
+        <select id="load-gakbo"><option value="">저장된 칸 표기 불러오기…</option></select>
+      </div>
+      <img id="photo-preview" alt="" hidden>
+      <p class="hint" id="photo-info"></p>
+    </section>
+
+    <!-- 2. 읽기 설정 -->
+    <section class="step" id="step-read">
+      <h2><span class="num">2</span> 모델에게 읽히기</h2>
+      <div class="grid">
+        <label>가락 이름 <input id="section" placeholder="예: 4채, 두마치"></label>
+        <label>굿 <input id="gut" placeholder="예: 채굿"></label>
+        <label>한 줄 박 수 <input id="beats" type="number" min="1" max="16" value="4"></label>
+        <label>한 박 칸 수 (소박) <input id="sub" type="number" min="1" max="6" value="3"></label>
+      </div>
+      <div class="mode">
+        <label><input type="radio" name="mode" value="single" checked> 한 모델로 읽기</label>
+        <label><input type="radio" name="mode" value="compare"> 여러 모델 비교</label>
+      </div>
+      <div id="single-opts" class="row">
+        <label>모델 <select id="model"></select></label>
+      </div>
+      <div id="compare-opts" hidden>
+        <div id="compare-models" class="chips"></div>
+        <div class="row">
+          <select id="add-model"><option value="">모델 더하기…</option></select>
+          <label>모델마다 <input id="runs" type="number" min="1" max="5" value="3"> 번</label>
+        </div>
+      </div>
+      <button id="read-btn" class="primary">읽기</button>
+      <p class="hint" id="read-status"></p>
+    </section>
+
+    <!-- 3. 모델 결과 -->
+    <section class="step" id="step-result" hidden>
+      <h2><span class="num">3</span> 모델이 읽은 결과</h2>
+      <div id="result"></div>
+    </section>
+
+    <!-- 4. 고치기 -->
+    <section class="step" id="step-edit">
+      <h2><span class="num">4</span> 칸 표기 고치기</h2>
+      <p class="hint">칸을 누르면 0 → 덩 → 쿵 → 따 → (쿵) → 더궁 순서로 바뀌어요. 아래 글자로 직접 고쳐도 돼요.</p>
+      <div id="grid" class="kan-grid"></div>
+      <div class="grid">
+        <label class="wide">장구 (한 줄 = 가락보 한 줄)<textarea id="janggu" rows="4" spellcheck="false" placeholder="덩0따 (쿵)따0 덩0따 (쿵)따0"></textarea></label>
+        <label class="wide">쇠 (선택, 갠·지·0)<textarea id="soe" rows="2" spellcheck="false" placeholder="갠0지 갠0지 갠0지 갠0지"></textarea></label>
+        <label class="wide">징 (선택, 징·0. 비우면 줄마다 첫 칸)<textarea id="jing" rows="2" spellcheck="false" placeholder="징00 000 000 000"></textarea></label>
+        <label>BPM <input id="bpm" type="number" min="30" max="240" value="90"></label>
+      </div>
+    </section>
+
+    <!-- 5. 코드 검사 -->
+    <section class="step" id="step-check">
+      <h2><span class="num">5</span> 코드 검사</h2>
+      <div id="check"></div>
+    </section>
+
+    <!-- 6. JSON -->
+    <section class="step" id="step-json">
+      <h2><span class="num">6</span> 게임 JSON</h2>
+      <pre id="json"></pre>
+    </section>
+
+    <!-- 7. 플레이·저장 -->
+    <section class="step" id="step-play">
+      <h2><span class="num">7</span> 바로 플레이 · 저장</h2>
+      <div class="row">
+        <label>반복 <input id="repeat" type="number" min="1" max="16" value="2"> 번</label>
+        <button id="play-btn" class="primary">바로 플레이</button>
+      </div>
+      <div class="row">
+        <label>파일 이름 <input id="file-id" placeholder="예: chae-dumachi"></label>
+        <button id="save-btn">저장</button>
+      </div>
+      <p class="hint" id="save-status"></p>
+    </section>
+  </main>
+
+  <script type="module" src="converter.js"></script>
+</body>
+</html>

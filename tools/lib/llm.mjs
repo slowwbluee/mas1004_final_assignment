@@ -74,3 +74,18 @@ export async function askWithImage({ model, prompt, imageUrl, maxTokens = 8000, 
   if (Array.isArray(content)) content = content.map((c) => c.text || '').join('');
   return { text: String(content), ms: Date.now() - started, usage: json?.usage || null };
 }
+
+// 쓸 수 있는 모델 목록 (이름만)
+export async function listModels() {
+  const cfg = await getConfig();
+  let res;
+  try {
+    res = await fetch(`${cfg.base}/models`, { headers: { Authorization: `Bearer ${cfg.key}` } });
+  } catch (err) {
+    throw new Error(`연결 실패: ${err.message}`);
+  }
+  const raw = (await res.text()).split(cfg.key).join('***');
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${raw.slice(0, 300)}`);
+  const json = JSON.parse(raw);
+  return (json?.data || json?.models || []).map((m) => (typeof m === 'string' ? m : m.id || m.name)).filter(Boolean);
+}

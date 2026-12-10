@@ -129,3 +129,129 @@ export function parseGakboFile(text) {
   }
   return info;
 }
+
+// ---- 칸 표기 → 게임 JSON ----
+
+const SOE_TOKEN = /갠|갱|깽|개|지|땁|딱|0/gy;
+const SOE_SOUND = { 갠: 'kkwaeng', 갱: 'kkwaeng', 깽: 'kkwaeng', 개: 'kkwaeng', 지: 'ji', 땁: 'ji', 딱: 'ji' };
+
+// 쇠 칸 표기 검사: 갠·갱 = 열어 치는 소리(kkwaeng), 지·땁 = 막는 소리(ji), 0 = 쉼
+export function parseSoeLines(lines, structure) {
+  const errors = [];
+  const events = [];
+  lines.forEach((raw, li) => {
+    const beatStrs = raw.trim().split(/\s+/).filter(Boolean);
+    if (structure.beats && beatStrs.length !== structure.beats) errors.push(`쇠 ${li + 1}번째 줄: 박이 ${beatStrs.length}개 (있어야 할 수: ${structure.beats})`);
+    beatStrs.forEach((b, bi) => {
+      const toks = [];
+      SOE_TOKEN.lastIndex = 0;
+      while (SOE_TOKEN.lastIndex < b.length) {
+        const start = SOE_TOKEN.lastIndex;
+        const m = SOE_TOKEN.exec(b);
+        if (!m) { errors.push(`쇠 ${li + 1}번째 줄 ${bi + 1}박 "${b}": 모르는 글자 "${b.slice(start)}"`); return; }
+        toks.push(m[0]);
+      }
+      if (structure.sub && toks.length !== structure.sub) { errors.push(`쇠 ${li + 1}번째 줄 ${bi + 1}박 "${b}": 칸이 ${toks.length}개 (있어야 할 수: ${structure.sub})`); return; }
+      toks.forEach((t, si) => {
+        if (SOE_SOUND[t]) events.push({ line: li, beat: bi, slot: si, sound: SOE_SOUND[t], gueum: t });
+      });
+    });
+  });
+  return { events, errors };
+}
+
+const round3 = (x) => Math.round(x * 1000) / 1000;
+
+// 칸 표기 → 게임 JSON (CLAUDE.md "노트 데이터" 형식)
+// opts: { title, gut, beats, sub, bpm, janggu: [줄], soe: [줄], jing: [줄] | null }
+// 징 줄이 없으면 줄(장단)마다 첫 칸에 징 하나 (임시)
+// 돌려줌: { json, errors }
+export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = [], soe = [], jing = null, source = '' }) {
+  const structure = { beats, sub };
+  const parsed = parseLines(janggu, structure);
+  const errors = [...parsed.errors];
+  const at = (li, bi, si) => round3(li * beats + bi + si / sub);
+
+  const jangguNotes = [];
+  parsed.lines.forEach((line, li) => line.beats.forEach((b, bi) => {
+    if (!b.events) return;
+    b.events.forEach((e, si) => {
+      if (!e) return;
+      const tok = b.tokens[si];
+      const note = { beat: at(li, bi, si), lane: e.lane, gueum: e.grace ? tok + b.tokens[si + 1] : tok.replace(/[()]/g, '') };
+      if (e.grace) note.grace = { lane: e.grace };
+      jangguNotes.push(note);
+    });
+  }));
+
+  const soeParsed = parseSoeLines(soe, structure);
+  errors.push(...soeParsed.errors);
+  const soeNotes = soeParsed.events.map((e) => ({ beat: at(e.line, e.beat, e.slot), sound: e.sound, gueum: e.gueum }));
+
+  let jingNotes;
+  if (jing && jing.length) {
+    jingNotes = [];
+    jing.forEach((raw, li) => raw.trim().split(/\s+/).forEach((b, bi) => {
+      [...b].forEach((ch, si) => { if (ch === '징') jingNotes.push({ beat: at(li, bi, si) }); });
+    }));
+  } else {
+    jingNotes = janggu.map((_, li) => ({ beat: li * beats }));
+  }
+
+  const json = {
+    title,
+    gut,
+    bpm,
+    beatsPerBar: beats,
+    subdivision: sub,
+    length: janggu.length * beats,
+    source,
+    tracks: { janggu: jangguNotes, buk: [], kkwaenggwari: soeNotes, jing: jingNotes },
+  };
+  if (!jing || !jing.length) json.jingNote = '징 자리는 임시 (줄마다 첫 칸)';
+  return { json, errors };
+}
+
+// 칸 표기 파일 내용 → 게임 JSON
+export function gakboFileToJson(text, source = '') {
+  const info = parseGakboFile(text);
+  return toGarakJson({
+    title: info['가락'] || '',
+    gut: info['굿'] || '',
+    beats: info['박'],
+    sub: info['소박'],
+    bpm: info['BPM'] || 90,
+    janggu: info.lines['장구'] || [],
+    soe: info.lines['쇠'] || [],
+    jing: info.lines['징'] || null,
+    source,
+  });
+}
+
+// 게임 JSON 쪽 정보 → 칸 표기 파일 내용
+export function toGakboFile({ title, gut, beats, sub, bpm, janggu, soe = [], jing = [], note = '' }) {
+  return [
+    `# 칸 표기: ${gut ? gut + ' ' : ''}"${title}"${note ? ' — ' + note : ''}`,
+    `가락: ${title}`,
+    ...(gut ? [`굿: ${gut}`] : []),
+    `박: ${beats}`,
+    `소박: ${sub}`,
+    ...(bpm ? [`BPM: ${bpm}`] : []),
+    '장구:',
+    ...janggu.map((l) => '  ' + l.trim()),
+    '쇠:',
+    ...soe.filter((l) => l.trim()).map((l) => '  ' + l.trim()),
+    ...(jing.filter((l) => l.trim()).length ? ['징:', ...jing.filter((l) => l.trim()).map((l) => '  ' + l.trim())] : []),
+    '',
+  ].join('\n');
+}
+
+// 게임 JSON 을 사람이 읽기 좋게: 노트 하나 = 한 줄
+export function formatGarakJson(json) {
+  const { tracks, ...head } = json;
+  const lines = JSON.stringify(head, null, 2).slice(0, -2).split('\n');
+  const tr = Object.entries(tracks).map(([k, arr]) => arr.length
+    ? `    "${k}": [\n${arr.map((n) => '      ' + JSON.stringify(n).replace(/,"/g, ', "').replace(/":/g, '": ')).join(',\n')}\n    ]`
+    : `    "${k}": []`);
+  return `${lines.join('\n')},\n  "tracks": {\n${tr.join(',\n')}\n  }\n}\n`;
+}

@@ -39,6 +39,7 @@ export function createDebug(panel, checkbox) {
   // 노트 위치를 "마디-박-칸" 으로 (1부터). 예: beat 7.333 → 2-4-1
   function pos(note) {
     if (!chart || !note) return '?';
+    if (note.pos) return note.pos;
     const sub = chart.subdivision;
     const slots = Math.round(note.beat * sub);
     const beat = Math.floor(slots / sub);

@@ -13,7 +13,7 @@ const ACCEPTS = {
 };
 
 // 노트를 맞혔을 때 나는 소리 (넘겨치기는 열편 소리)
-const NOTE_SOUND = { left: 'left', right: 'right', cross: 'right', both: 'both' };
+const NOTE_SOUND = { left: 'left', right: 'right', cross: 'cross', both: 'both' }; // cross = 궁 소리를 작게 (audio.js)
 
 // 꾸밈음을 빼먹었을 때 한 단계 낮춤
 const DOWNGRADE = { perfect: 'good', good: 'good' };

@@ -58,10 +58,9 @@ export function createRenderer(canvas) {
     g.fillRect(0, laneY - r * 2, w, r * 4);
 
     // 박 선 (마디 첫 박은 진하게)
-    for (let b = 0; b <= chart.totalBeats; b++) {
-      const x = xOf(b * chart.secPerBeat);
+    for (const { time, isBar } of chart.beats) {
+      const x = xOf(time);
       if (x < -2 || x > w + 2) continue;
-      const isBar = b % chart.beatsPerBar === 0;
       g.strokeStyle = isBar ? COLORS.bar : COLORS.beat;
       g.lineWidth = isBar ? 2 : 1;
       g.beginPath();
