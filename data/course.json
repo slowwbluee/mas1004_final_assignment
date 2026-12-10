@@ -17,7 +17,7 @@
       "가락별 빠르기 비율: 레슨 카드에서 고른 속도(느리게·보통·빠르게)에 곱함. 적지 않은 가락은 1",
       "\"ramp\" = 이음새: 앞 가락 빠르기에서 다음 가락 빠르기로 이음새 전체에 걸쳐 조금씩 바뀜",
       "rampBeats: 비율이 다른 두 가락이 바로 붙을 때, 앞 가락 끝 몇 박 동안 다음 빠르기로 바뀌는지",
-      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM) 은 구음 녹음에서 잰 값 (docs/model-comparison/rhythm-measure.md)"
+      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM) 은 구음 녹음에서 잰 값 (docs/model-comparison/rhythm-measure.md)"
     ],
     "rampBeats": 4,
     "garak": {
@@ -27,14 +27,14 @@
       "pungryu-neurin": 0.65,
       "pungryu-banpungryu": 0.8,
       "pungryu-ieumsae-2": "ramp",
-      "pungryu-ppareun-gaenjigaeng": 1.1,
+      "pungryu-ppareun-gaenjigaeng": 1.0,
       "pungryu-ieumsae-3": "ramp",
       "pungryu-hwimori": 1.2
     }
   },
   "pull": {
-    "_설명": "당김: 가락 id → { 박 번호(1부터, 쉼 뺀 한 바퀴 기준): 비율 }. 그 박 안의 칸 간격을 비율만큼 줄여 뒤 칸들을 앞으로 당김 (0.3 = 30% 짧게)",
-    "pungryu-ppareun-gaenjigaeng": { "3": 0.3, "4": 0.3 }
+    "_설명": "당김: 가락 id → { 박 번호(1부터, 쉼 뺀 한 바퀴 기준): 비율 }. 그 박 안의 칸 간격을 비율만큼 줄여 뒤 칸들을 앞으로 당김 (0.3 = 30% 짧게). 녹음으로 재 보니 칸 위치가 악보와 같아 지금은 모두 0",
+    "pungryu-ppareun-gaenjigaeng": { "3": 0, "4": 0 }
   },
   "units": [
     {
