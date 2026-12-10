@@ -10,7 +10,13 @@
   ],
   "runs": 3,
   "image": "chae.jpg",
-  "golden": null,
+  "date": "2026-12-10",
+  "golden": [
+    "덩0따 (쿵)따0 덩0따 (쿵)따0",
+    "덩00 덩00 덩00 덩00",
+    "덩00 덩00 덩0따 (쿵)따0",
+    "더궁0 덩0따 (쿵)0따 (쿵)00"
+  ],
   "jobs": [
     {
       "model": "gpt-6.2-sol",
@@ -182,7 +188,26 @@
       "consistent": true,
       "avgSec": 3.2,
       "errors": 0,
-      "accuracy": null
+      "accuracy": [
+        {
+          "ok": 16,
+          "total": 16,
+          "pct": 100,
+          "exact": true
+        },
+        {
+          "ok": 16,
+          "total": 16,
+          "pct": 100,
+          "exact": true
+        },
+        {
+          "ok": 16,
+          "total": 16,
+          "pct": 100,
+          "exact": true
+        }
+      ]
     },
     {
       "model": "claude-sonnet-5-5",
@@ -190,7 +215,26 @@
       "consistent": true,
       "avgSec": 9.3,
       "errors": 0,
-      "accuracy": null
+      "accuracy": [
+        {
+          "ok": 16,
+          "total": 16,
+          "pct": 100,
+          "exact": true
+        },
+        {
+          "ok": 16,
+          "total": 16,
+          "pct": 100,
+          "exact": true
+        },
+        {
+          "ok": 16,
+          "total": 16,
+          "pct": 100,
+          "exact": true
+        }
+      ]
     }
   ]
 }
