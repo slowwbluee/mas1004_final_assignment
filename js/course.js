@@ -4,7 +4,9 @@ import { BASE_BPM, garakUrl } from './chart.js';
 
 export const COURSE_URL = 'data/course.json';
 const PROGRESS_KEY = 'pungmul.progress';
-export const PASS = 0.8; // 정확도(Perfect 1, Good 0.5) 이만큼 넘으면 통과
+// 별 단계마다 통과 정확도(Perfect 1, Good 0.5): ★ 70%, ★★ 80%, ★★★ 90%. 기초 레슨은 ★ 기준
+export const PASS = [null, 0.7, 0.8, 0.9];
+export const passOf = (level) => PASS[level] ?? PASS[1];
 
 // 별 단계: ★ 가락보(노트 + 구음), ★★ 노트만, ★★★ 쇠 소리만 듣고 치기 (노트 안 보임)
 export const LEVELS = [
@@ -95,7 +97,7 @@ export const starsOf = (progress, id) => progress[id]?.stars || 0;
 // 결과 기록: 통과하면 그 별까지. 돌려줌 { passed, newStar, best }
 export function recordResult(progress, lesson, level, accuracy) {
   const rec = progress[lesson.id] || { stars: 0, best: {} };
-  const passed = accuracy >= PASS;
+  const passed = accuracy >= passOf(level);
   const before = rec.stars;
   rec.best[level] = Math.max(rec.best[level] || 0, accuracy);
   if (passed) rec.stars = Math.max(rec.stars, level);

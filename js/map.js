@@ -3,7 +3,7 @@
 // - 기초 레슨 카드: 장구 그림 + 치는 법 + 소리 듣기·보기
 // - 가락 레슨 카드: 구음 미리보기, 속도, 별 단계 (★ 가락보 / ★★ 노트만 / ★★★ 쇠 소리만)
 
-import { LEVELS, starsOf, maxLevel, levelState, PASS } from './course.js';
+import { LEVELS, starsOf, maxLevel, levelState, passOf } from './course.js';
 import { SPEEDS, BASE_BPM } from './chart.js';
 
 const ROW = 112;       // 레슨 사이 세로 간격 (px)
@@ -152,7 +152,7 @@ export function renderLessonSheet(body, lesson, ctx) {
       </div>
       <div class="explain">${lesson.how || ''}</div>
       <button type="button" class="btn" data-act="start">따라 치기 (8번)</button>
-      <p class="fine">${Math.round(PASS * 100)}% 넘게 맞히면 통과</p>`;
+      <p class="fine">${Math.round(passOf(1) * 100)}% 넘게 맞히면 통과</p>`;
     body.querySelector('[data-act=listen]').addEventListener('click', () => ctx.onListen());
     body.querySelector('[data-act=show]').addEventListener('click', () => ctx.onShow({
       left: body.querySelector('.face.left'), right: body.querySelector('.face.right'),
@@ -172,7 +172,7 @@ export function renderLessonSheet(body, lesson, ctx) {
   const steps = [1, 2, 3].map((lv) => {
     const st = levelState(ctx.progress, lesson, lv, ctx.unlockAll);
     const L = LEVELS[lv];
-    const note = st === 'no-soe' ? '쇠 가락 준비 중' : st === 'locked' ? `★${lv - 1 > 1 ? '★' : ''} 먼저` : L.desc;
+    const note = st === 'no-soe' ? '쇠 가락 준비 중' : st === 'locked' ? `★${lv - 1 > 1 ? '★' : ''} 먼저` : `${L.desc} · ${Math.round(passOf(lv) * 100)}%`;
     const b = best[lv] ? `${Math.round(best[lv] * 100)}%` : '';
     return `<button type="button" class="step ${st}" data-level="${lv}" ${st === 'open' ? '' : 'aria-disabled="true"'}>
       <span class="st">${starText(lv)}</span>

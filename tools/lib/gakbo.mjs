@@ -214,8 +214,8 @@ export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = []
     bpm,
     beatsPerBar: beats,
     subdivision: sub,
-    length: janggu.length * beats + restBefore(janggu.length),
-    ...(rests.length ? { rests: rests.map((r) => ({ beat: r.afterLine * beats + restBefore(r.afterLine - 1), beats: r.beats })) } : {}),
+    length: round3(janggu.length * beats + restBefore(janggu.length)),
+    ...(rests.length ? { rests: rests.map((r) => ({ beat: round3(r.afterLine * beats + restBefore(r.afterLine - 1)), beats: round3(r.beats) })) } : {}),
     source,
     tracks: { janggu: jangguNotes, buk: [], kkwaenggwari: soeNotes, jing: jingNotes },
   };
@@ -224,12 +224,13 @@ export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = []
 
 // 칸 표기 파일 내용 → 게임 JSON
 // "쉼: 1줄 뒤 2박" (여러 개면 쉼표로) → [{ afterLine: 1, beats: 2 }]
-function parseRests(v, errors) {
+function parseRests(v, errors, sub = 3) {
   if (!v) return [];
   return String(v).split(',').map((s) => {
-    const m = s.trim().match(/^(\d+)\s*줄\s*뒤\s*(\d+(?:\.\d+)?)\s*박$/);
-    if (!m) { errors.push(`쉼 "${s.trim()}" 을 읽지 못함 (예: 1줄 뒤 2박)`); return null; }
-    return { afterLine: Number(m[1]), beats: Number(m[2]) };
+    // "1줄 뒤 2박" 또는 "1줄 뒤 1칸" (칸 = 1/소박 박)
+    const m = s.trim().match(/^(\d+)\s*줄\s*뒤\s*(\d+(?:\.\d+)?)\s*(박|칸)$/);
+    if (!m) { errors.push(`쉼 "${s.trim()}" 을 읽지 못함 (예: 1줄 뒤 2박, 1줄 뒤 1칸)`); return null; }
+    return { afterLine: Number(m[1]), beats: m[3] === '칸' ? Number(m[2]) / sub : Number(m[2]) };
   }).filter(Boolean);
 }
 
@@ -245,7 +246,7 @@ export function gakboFileToJson(text, source = '') {
     soe: info.lines['쇠'] || [],
     jing: info.lines['징'] || null,
     source,
-    rests: parseRests(info['쉼'], errors0),
+    rests: parseRests(info['쉼'], errors0, Number(info['소박']) || 3),
   });
   out.errors.push(...errors0);
   // "상태: 후보" = 사람이 확인하기 전 (모델이 읽은 것). 게임에서 "후보" 표시

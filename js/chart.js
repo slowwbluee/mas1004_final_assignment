@@ -25,7 +25,7 @@ async function fetchJson(url) {
 function checkGarak(data, name = '', pull = null) {
   const sub = data.subdivision || 1;
   const snap = (b) => Math.round(b * sub * 2) / (sub * 2); // 2.667 같은 소수를 가장 가까운 반 칸에 ([갠갠] 은 반 칸)
-  const rests = (data.rests || []).map((r) => ({ beat: r.beat, beats: r.beats }));
+  const rests = (data.rests || []).map((r) => ({ beat: snap(r.beat), beats: snap(r.beats) })); // 칸 단위 쉼(1/3박)도 됨
   // 쉼을 뺀 박 위치 (마디·박 번호용)
   const musicBeat = (b) => b - rests.reduce((s, r) => s + (b >= r.beat + r.beats ? r.beats : b > r.beat ? b - r.beat : 0), 0);
   const pulled = (b) => {
@@ -48,7 +48,7 @@ function checkGarak(data, name = '', pull = null) {
     .map((n) => { const beat = snap(n.beat); return { beat, playBeat: pulled(beat), kind: n.sound }; });
   const jing = PLAY_JING ? (tracks.jing || []).map((n) => ({ beat: snap(n.beat), playBeat: snap(n.beat), kind: 'jing' })) : [];
   const lastBeat = Math.max(0, ...janggu.map((n) => n.beat), ...soe.map((n) => n.beat));
-  const length = data.length || (Math.floor(lastBeat / data.beatsPerBar) + 1) * data.beatsPerBar;
+  const length = data.length ? snap(data.length) : (Math.floor(lastBeat / data.beatsPerBar) + 1) * data.beatsPerBar;
   return { title: data.title, beatsPerBar: data.beatsPerBar, subdivision: sub, length, janggu, accomp: [...soe, ...jing], rests, musicBeat };
 }
 
@@ -144,10 +144,14 @@ function compose(title, parts, rampBeats = 0) {
         notes.push({ ...n, beat: beatOffset + n.beat, baseTime: at(n.playBeat), pos });
       }
       for (const a of g.accomp) accomp.push({ ...a, baseTime: at(a.playBeat) });
-      for (let b = 0; b < g.length; b++) {
-        const isRest = g.rests.some((r) => b >= r.beat && b < r.beat + r.beats);
-        const mb = g.musicBeat(b);
-        beats.push({ baseTime: at(b), isBar: !isRest && Math.abs(mb % g.beatsPerBar) < 1e-6, isRest });
+      // 박 선: 쉼을 뺀 음악 박마다 (쉼이 1칸처럼 박보다 짧아도 박 선이 노트 칸에 맞게). 쉼 안에는 쉼 박 선
+      for (let m = 0; m < g.musicBeat(g.length) - 1e-6; m++) {
+        let b = m;
+        for (const r of g.rests) if (b >= r.beat - 1e-6) b += r.beats;
+        beats.push({ baseTime: at(b), isBar: Math.abs(m % g.beatsPerBar) < 1e-6, isRest: false });
+      }
+      for (const r of g.rests) {
+        for (let k = 0; k < r.beats - 1e-6; k++) beats.push({ baseTime: at(r.beat + k), isBar: false, isRest: true });
       }
       for (const r of g.rests) rests.push({ start: at(r.beat), end: at(r.beat + r.beats) });
       segments.push({
@@ -160,6 +164,7 @@ function compose(title, parts, rampBeats = 0) {
   }
   const endTime = tempo.timeAt(beatOffset);
   beats.push({ baseTime: endTime, isBar: true, isRest: false });
+  beats.sort((a, b) => a.baseTime - b.baseTime);
   notes.sort((a, b) => a.baseTime - b.baseTime);
   accomp.sort((a, b) => a.baseTime - b.baseTime);
 

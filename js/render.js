@@ -87,8 +87,10 @@ export function createRenderer(canvas) {
       g.fillStyle = 'rgba(122,78,45,0.55)';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.font = `${Math.round(r * 1.5)}px ${TITLE_FONT}`;
-      g.fillText('쉼', (x0 + x1) / 2, laneY);
+      // 짧은 쉼(1칸)은 띠가 좁아 다음 노트에 가리므로 띠 위쪽에 작게
+      const narrow = x1 - x0 < r * 5;
+      g.font = `${Math.round(r * (narrow ? 0.85 : 1.5))}px ${TITLE_FONT}`;
+      g.fillText('쉼', narrow ? x0 + (x1 - x0) * 0.4 : (x0 + x1) / 2, narrow ? laneY - r * 1.5 : laneY);
     }
 
     // 판정선

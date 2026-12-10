@@ -9,7 +9,7 @@ import { createCalibrator, OFFSET_LIMIT, SD_LIMIT, MIN_TAPS } from './calibrate.
 import { summarize, describeTiming, describeMean, signedMs } from './stats.js';
 import {
   loadCourse, loadProgress, resetProgress, recordResult, lessonStates, levelState, maxLevel, starsOf,
-  accuracyOf, LEVELS, PASS,
+  accuracyOf, LEVELS, passOf,
 } from './course.js';
 import { renderMap, scrollToNode, renderLessonSheet, starText } from './map.js';
 
@@ -341,14 +341,14 @@ function finish() {
   const { maxCombo, counts } = judge.state;
   const acc = accuracyOf(counts);
   const { lesson, level } = play;
-  let rec = { passed: acc >= PASS, newStar: false };
+  let rec = { passed: acc >= passOf(level), newStar: false };
   if (!play.preview) rec = recordResult(progress, lesson, level, acc);
 
   const max = play.preview ? 1 : maxLevel(lesson);
   const have = play.preview ? (rec.passed ? 1 : 0) : starsOf(progress, lesson.id);
   $('result-title').textContent = rec.passed ? (rec.newStar ? '통과!' : '잘했어요') : '조금만 더!';
   $('result-stars').innerHTML = lesson?.basic || play.preview ? (rec.passed ? '✓' : '') : starText(have, max);
-  $('result-acc').innerHTML = `정확도 <b>${Math.round(acc * 100)}%</b> (통과 ${Math.round(PASS * 100)}%)`;
+  $('result-acc').innerHTML = `정확도 <b>${Math.round(acc * 100)}%</b> (통과 ${Math.round(passOf(level) * 100)}%)`;
   $('result-table').innerHTML = `
     <tr><td>Perfect · Good · Miss</td><td>${counts.perfect} · ${counts.good} · ${counts.miss}</td></tr>
     <tr><td>최대 콤보</td><td>${maxCombo}</td></tr>
