@@ -81,6 +81,8 @@
 - JSON을 fetch로 읽으므로 파일을 바로 열지 말고 서버로 열 것 (로컬 서버 또는 GitHub Pages)
 - PC 시험용 키: D·F = 왼쪽, J·K = 오른쪽
 - 나중 단계: LLM이 구음 텍스트를 위 JSON으로 변환 (API 키는 프론트 코드에 넣지 않음)
+- API 키: 서강대 OpenAI 호환 게이트웨이. 키는 저장소 맨 위 .env 에만 (.gitignore 에 있음, 저장소가 Public이라 절대 커밋 금지)
+  - .env.example 참고 (SOGANG_API_KEY, SOGANG_BASE_URL, SOGANG_MODEL). 모델·사진 입력 확인: node tools/check-api.mjs
 
 ## 파일 구조
 - index.html, css/style.css
