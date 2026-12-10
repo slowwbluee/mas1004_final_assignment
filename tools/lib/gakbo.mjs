@@ -211,7 +211,7 @@ export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = []
 // 칸 표기 파일 내용 → 게임 JSON
 export function gakboFileToJson(text, source = '') {
   const info = parseGakboFile(text);
-  return toGarakJson({
+  const out = toGarakJson({
     title: info['가락'] || '',
     gut: info['굿'] || '',
     beats: info['박'],
@@ -221,6 +221,9 @@ export function gakboFileToJson(text, source = '') {
     jing: info.lines['징'] || null,
     source,
   });
+  // "상태: 후보" = 사람이 확인하기 전 (모델이 읽은 것). 게임에서 "후보" 표시
+  if (info['상태'] === '후보') out.json = { ...out.json, candidate: true };
+  return out;
 }
 
 // 게임 JSON 쪽 정보 → 칸 표기 파일 내용
@@ -248,4 +251,13 @@ export function formatGarakJson(json) {
     ? `    "${k}": [\n${arr.map((n) => '      ' + JSON.stringify(n).replace(/,"/g, ', "').replace(/":/g, '": ')).join(',\n')}\n    ]`
     : `    "${k}": []`);
   return `${lines.join('\n')},\n  "tracks": {\n${tr.join(',\n')}\n  }\n}\n`;
+}
+
+// LLM 답에서 쇠 칸 표기 줄만 (0 만 있는 줄도 받음)
+export function extractSoeLines(text) {
+  const body = (text.match(/```[a-z]*\n([\s\S]*?)```/) || [null, text])[1];
+  return body
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^[\s>*\-•]*(?:[0-9]+[.)]\s*|쇠\s*[:：]?\s*)?/, '').replace(/\*\*/g, '').trim())
+    .filter((l) => l && /^[갠갱깽개지땁딱0\s]+$/.test(l) && /\s/.test(l));
 }

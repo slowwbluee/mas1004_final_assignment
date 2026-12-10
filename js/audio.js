@@ -19,12 +19,31 @@ const ALIASES = {
   cross: { file: 'left', vol: 0.55 },
 };
 
-// 소리별 크기 (반주는 장구보다 조금 작게)
+// 소리별 크기: 장구를 크게, 쇠 반주는 작게 (장구가 커져도 깨지지 않게 압축기를 거침)
 const VOLUME = {
-  kkwaeng: 0.6,
-  ji: 0.6,
+  left: 1.4,
+  right: 1.4,
+  both: 1.4,
+  cross: 1.4,
+  kkwaeng: 0.35,
+  ji: 0.35,
   jing: 0.5,
 };
+
+// 모든 소리가 지나가는 압축기 (큰 소리만 살짝 눌러 찢어짐 방지)
+let master = null;
+function out() {
+  if (!master) {
+    master = ctx.createDynamicsCompressor();
+    master.threshold.value = -8;
+    master.knee.value = 6;
+    master.ratio.value = 4;
+    master.attack.value = 0.002;
+    master.release.value = 0.15;
+    master.connect(ctx.destination);
+  }
+  return master;
+}
 
 // 소리 파일이 없을 때 쓰는 임시 비프음
 // freq: 음높이 Hz (to 가 있으면 그 높이까지 떨어짐), type: 파형, dur: 길이 초, vol: 크기
@@ -40,7 +59,7 @@ const BEEPS = {
   both:  { freq: 350, type: 'sawtooth', dur: 0.16, vol: 0.35 },
 };
 
-// Miss 소리 후보 (시작 화면에서 골라 들어 볼 수 있음). sounds/miss.wav 가 있으면 그 파일이 우선.
+// Miss 소리 후보 (설정에서 골라 들어 볼 수 있음). sounds/miss.wav 가 있으면 그 파일이 우선.
 export const MISS_SOUNDS = {
   quiz: '삐-빅',      // 퀴즈 오답처럼 짧게 내려가는 두 음
   clash: '불협화음',  // 반음 차이로 어긋난 음들이 부딪치는 소리
@@ -52,7 +71,7 @@ export function setMissSound(key) {
   if (MISS_SOUNDS[key]) missSound = key;
 }
 
-// 시작 화면에서 미리 듣기 (첫 터치면 오디오도 여기서 켠다)
+// 설정에서 미리 듣기 (첫 터치면 오디오도 여기서 켠다)
 export async function previewMiss(key) {
   await initAudio();
   playMissSynth(key);
@@ -112,7 +131,7 @@ export function playAt(kind, when) {
     src.buffer = buf;
     const gain = ctx.createGain();
     gain.gain.value = (alias ? alias.vol : 1) * (VOLUME[kind] ?? 1);
-    src.connect(gain).connect(ctx.destination);
+    src.connect(gain).connect(out());
     src.start(t);
     return;
   }
@@ -126,7 +145,7 @@ export function playAt(kind, when) {
   gain.gain.setValueAtTime(0.0001, t);
   gain.gain.exponentialRampToValueAtTime(b.vol, t + 0.005);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + b.dur);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(out());
   osc.start(t);
   osc.stop(t + b.dur + 0.02);
 }

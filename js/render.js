@@ -1,21 +1,27 @@
-// 화면 그리기: 오른쪽에서 왼쪽 판정선으로 흘러오는 노트 한 줄 (guide "full": 노트 + 구음 글자)
+// 화면 그리기: 오른쪽에서 왼쪽 판정선으로 흘러오는 노트 한 줄
+// guide: "full" 노트 + 구음 글자 (★) / "notes" 노트만 (★★) / "none" 노트 안 보임, 줄·박 선만 (★★★)
 
 export const JUDGE_X_RATIO = 0.15; // 판정선 위치 (화면 너비 비율). CSS .judgement 의 left 와 맞출 것
 const APPROACH_SEC = 1.6;          // 노트가 화면 오른쪽 끝에서 판정선까지 오는 시간
 const MISS_SHOW_SEC = 0.6;         // Miss 표시가 판정선 왼쪽에 머무는 시간
 
+// 전통 색: 궁편 쪽빛, 열편 주홍, 덩 자주 (css/style.css 의 --gung --yeol --deong 과 같음)
 const COLORS = {
-  left: '#3b82f6',
-  right: '#ef4444',
-  both: '#a855f7',
-  cross: '#ef4444', // 누를 곳(열편)과 같은 색. 궁채라는 건 마름모 모양으로 표시
-  miss: '#6b7280',
-  missText: '#f87171',
-  beat: 'rgba(255,255,255,0.10)',
-  bar: 'rgba(255,255,255,0.28)',
-  judgeLine: '#fbbf24',
-  text: '#f3ece4',
+  left: '#2f5b8c',
+  right: '#b3412f',
+  both: '#6e3b63',
+  cross: '#b3412f', // 누를 곳(열편)과 같은 색. 궁채라는 건 마름모 모양으로 표시
+  miss: '#b5a08a',
+  missText: '#b3412f',
+  lane: 'rgba(122,78,45,0.07)',
+  beat: 'rgba(122,78,45,0.16)',
+  bar: 'rgba(122,78,45,0.42)',
+  judgeLine: '#c08a2e',
+  text: '#3b2a1a',
+  edge: '#fbf4e4', // 노트 테두리 (한지색)
 };
+const TITLE_FONT = "'Song Myung', 'Nanum Myeongjo', serif";
+const BODY_FONT = "'Gowun Dodum', sans-serif";
 
 export function createRenderer(canvas) {
   const g = canvas.getContext('2d');
@@ -44,7 +50,7 @@ export function createRenderer(canvas) {
   }
 
   // t: 곡 시작부터 지난 초 (음수면 아직 시작 전)
-  function draw(t, chart, notes) {
+  function draw(t, chart, notes, guide = 'full') {
     g.clearRect(0, 0, w, h);
 
     const judgeX = w * JUDGE_X_RATIO;
@@ -54,7 +60,7 @@ export function createRenderer(canvas) {
     const r = Math.max(11, Math.min(15, h * 0.075));
 
     // 줄 바탕
-    g.fillStyle = 'rgba(255,255,255,0.04)';
+    g.fillStyle = COLORS.lane;
     g.fillRect(0, laneY - r * 2, w, r * 4);
 
     // 박 선 (마디 첫 박은 진하게)
@@ -80,8 +86,9 @@ export function createRenderer(canvas) {
     // 노트 (나중 노트부터 그려서 앞 노트가 위에 오게)
     g.textAlign = 'center';
     g.textBaseline = 'top';
-    g.font = `700 ${Math.round(r * 1.15)}px sans-serif`;
-    for (let i = notes.length - 1; i >= 0; i--) {
+    g.font = `${Math.round(r * 1.25)}px ${TITLE_FONT}`;
+    const showNotes = guide !== 'none';
+    for (let i = showNotes ? notes.length - 1 : -1; i >= 0; i--) {
       const n = notes[i];
       if (n.judged && n.result !== 'miss') continue; // 맞힌 노트는 사라짐
       const x = xOf(n.time);
@@ -98,9 +105,11 @@ export function createRenderer(canvas) {
       drawNote(g, n.lane, x, laneY, r, missed ? COLORS.miss : COLORS[n.lane]);
       if (n.grace) drawGrace(g, n, x, laneY, r, missed ? COLORS.miss : COLORS[n.grace.lane]); // 꼬리는 위에 겹쳐 그림
 
-      // 구음 글자
-      g.fillStyle = COLORS.text;
-      g.fillText(n.gueum, x, laneY + r * 2.2);
+      // 구음 글자 (★ 가락보 단계만)
+      if (guide === 'full') {
+        g.fillStyle = COLORS.text;
+        g.fillText(n.gueum, x, laneY + r * 2.2);
+      }
       g.globalAlpha = 1;
     }
 
@@ -117,9 +126,9 @@ export function createRenderer(canvas) {
         g.globalAlpha = fade;
         g.fillStyle = COLORS.missText;
         g.textBaseline = 'bottom';
-        g.font = `700 ${Math.round(r * 0.95)}px sans-serif`;
-        g.fillText(missMark.gueum, mx, bandTop - 4);
-        g.font = `800 ${Math.round(r * 1.1)}px sans-serif`;
+        g.font = `${Math.round(r * 1.05)}px ${TITLE_FONT}`;
+        if (guide !== 'none') g.fillText(missMark.gueum, mx, bandTop - 4); // ★★★ 은 무슨 노트였는지 안 알려 줌
+        g.font = `700 ${Math.round(r * 1.1)}px ${BODY_FONT}`;
         g.fillText('Miss', mx, bandTop - 4 - r * 1.25);
         g.textBaseline = 'top';
         g.globalAlpha = 1;
@@ -137,7 +146,7 @@ function drawGrace(g, note, x, y, r, color) {
   const main = note.lane === 'both' ? r * 1.45 : r;
   const gx = x + main * 0.85;
   g.fillStyle = color;
-  g.strokeStyle = 'rgba(255,255,255,0.85)';
+  g.strokeStyle = COLORS.edge;
   g.lineWidth = 2;
   g.beginPath();
   g.arc(gx, y, r, 0, Math.PI * 2);
@@ -147,7 +156,7 @@ function drawGrace(g, note, x, y, r, color) {
 
 function drawNote(g, lane, x, y, r, color) {
   g.fillStyle = color;
-  g.strokeStyle = 'rgba(255,255,255,0.85)';
+  g.strokeStyle = COLORS.edge;
   g.lineWidth = 2;
 
   if (lane === 'cross') {
@@ -162,7 +171,7 @@ function drawNote(g, lane, x, y, r, color) {
     g.fill();
     g.stroke();
 
-    g.strokeStyle = '#fff';
+    g.strokeStyle = COLORS.edge;
     g.lineWidth = 2.5;
     g.lineCap = 'round';
     g.beginPath();

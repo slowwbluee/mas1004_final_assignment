@@ -1,0 +1,34 @@
+{
+  "title": "반풍류",
+  "gut": "풍류굿",
+  "bpm": 90,
+  "beatsPerBar": 4,
+  "subdivision": 3,
+  "length": 8,
+  "source": "data/gakbo/pungryu-banpungryu.txt",
+  "candidate": true,
+  "tracks": {
+    "janggu": [
+      {"beat": 0, "lane": "both", "gueum": "덩"},
+      {"beat": 0.333, "lane": "both", "gueum": "덩"},
+      {"beat": 1, "lane": "both", "gueum": "덩"},
+      {"beat": 1.333, "lane": "both", "gueum": "덩"},
+      {"beat": 2, "lane": "both", "gueum": "덩"},
+      {"beat": 2.667, "lane": "right", "gueum": "따"},
+      {"beat": 3, "lane": "cross", "gueum": "쿵"},
+      {"beat": 3.333, "lane": "right", "gueum": "따"},
+      {"beat": 4, "lane": "both", "gueum": "덩"},
+      {"beat": 4.667, "lane": "right", "gueum": "따"},
+      {"beat": 5, "lane": "left", "gueum": "쿵"},
+      {"beat": 5.333, "lane": "right", "gueum": "따"},
+      {"beat": 5.667, "lane": "left", "gueum": "쿵"},
+      {"beat": 6, "lane": "both", "gueum": "덩"},
+      {"beat": 6.667, "lane": "right", "gueum": "따"},
+      {"beat": 7, "lane": "cross", "gueum": "쿵"},
+      {"beat": 7.333, "lane": "right", "gueum": "따"}
+    ],
+    "buk": [],
+    "kkwaenggwari": [],
+    "jing": []
+  }
+}

@@ -1,5 +1,5 @@
 // 노트 데이터(JSON) 불러오기. beat(박) → time(곡 시작부터 몇 초)으로 바꾼다.
-// 스테이지 = 가락 여러 개를 순서·반복 횟수대로 이어 붙인 것 (data/stages.json)
+// 레슨 = 가락 여러 개를 순서·반복 횟수대로 이어 붙인 것 (data/course.json, js/course.js)
 
 const LANES = ['left', 'right', 'both', 'cross'];
 const GRACE_LANES = ['left', 'right', 'cross']; // 꾸밈음은 한쪽 터치
@@ -8,7 +8,6 @@ const SOE_SOUNDS = ['kkwaeng', 'ji'];
 export const BASE_BPM = 90;  // 빠르기는 가락마다 정하지 않고 모두 90 (느리게·빠르게는 atSpeed)
 const PLAY_JING = false;     // 징은 지금 반주에서 뺌 (장구 + 쇠만)
 
-export const STAGES_URL = 'data/stages.json';
 export const garakUrl = (id) => `data/garak/${id}.json`;
 
 async function fetchJson(url) {
@@ -98,24 +97,7 @@ export async function loadChart(url, repeat = 1) {
   return chartFromGarak(await fetchJson(url), repeat);
 }
 
-// 스테이지 목록: 가락 파일이 있는지까지 확인해서 돌려준다
-// [{ id, title, parts: [{ ...설정, garakData|null }], playable, missing: [이름] }]
-export async function loadStages() {
-  const config = await fetchJson(STAGES_URL);
-  const cache = {};
-  const getGarak = (id) => (cache[id] ??= fetchJson(garakUrl(id)).catch((err) => {
-    if (err.status === 404) return null; // 아직 칸 표기가 없음
-    throw err;
-  }));
-  const stages = await Promise.all(config.stages.map(async (s) => {
-    const parts = await Promise.all((s.parts || []).map(async (p) => ({ ...p, garakData: await getGarak(p.garak) })));
-    const missing = [...new Set(parts.filter((p) => !p.garakData).map((p) => p.label || p.garak))];
-    return { ...s, parts, playable: parts.some((p) => p.garakData), missing };
-  }));
-  return { stages, unknownRepeat: config.unknownRepeat || 1 };
-}
-
-// 스테이지 하나 → 차트 (칸 표기 없는 가락은 건너뜀)
+// 레슨 하나 → 차트 (칸 표기 없는 가락은 건너뜀). stage: { title, parts: [{ garakData, repeat, label }], repeatAll }
 export function chartFromStage(stage, unknownRepeat) {
   const once = stage.parts
     .filter((p) => p.garakData)

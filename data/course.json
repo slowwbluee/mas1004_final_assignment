@@ -1,0 +1,128 @@
+{
+  "_설명": [
+    "지도(길 따라 깨는 레슨) 설정. 단원(units) → 레슨(lessons) 순서대로 길에 놓임",
+    "레슨 parts: 순서대로 이어서 침. garak = data/garak/ 파일 이름, repeat = 반복 횟수",
+    "repeat 이 null 이면 아직 모르는 횟수 → unknownRepeat 만큼 치고 '횟수 미정' 표시",
+    "short: 지도 동그라미에 쓸 짧은 이름 (깬 다음에만 보임, 깨기 전에는 風)",
+    "sub: 레슨 카드에 작게 보일 설명",
+    "big: 단원 끝 '전체' 레슨 (동그라미가 큼)",
+    "locked: 단원 전체를 '준비 중'으로 잠금",
+    "기초 단원(type basics)은 lane 하나로 8번 따라 치기 레슨을 만든다 (js/course.js)",
+    "채굿 느린갠지갱·휘모리는 내는굿 것과 같은 가락이라 내는굿 파일을 씀",
+    "이음새는 '전체' 레슨에서 1번만 침 (추정, 바꾸려면 repeat 수정)"
+  ],
+  "unknownRepeat": 4,
+  "units": [
+    {
+      "id": "basics",
+      "title": "기초",
+      "desc": "장구 치는 법 다섯 가지",
+      "type": "basics",
+      "lessons": [
+        { "id": "basic-deong", "title": "덩", "lane": "both", "gueum": "덩",
+          "how": "두 엄지로 <b>왼쪽·오른쪽을 같이</b> 누르세요.<br>너무 떨어지면(0.12초 넘게) 한쪽만 친 걸로 봐요." },
+        { "id": "basic-kung", "title": "쿵", "lane": "left", "gueum": "쿵",
+          "how": "<b>왼쪽(궁편)</b>만 누르세요. 궁채로 궁편을 치는 소리예요." },
+        { "id": "basic-tta", "title": "따", "lane": "right", "gueum": "따",
+          "how": "<b>오른쪽(열편)</b>만 누르세요. 열채로 열편을 치는 소리예요." },
+        { "id": "basic-cross", "title": "넘겨치기", "lane": "cross", "gueum": "쿵",
+          "how": "왼손 궁채를 <b>열편 쪽으로 넘겨서</b> 쳐요.<br>화면에서는 <b>오른쪽</b>을 누르세요. 노트는 빨간 마름모(→)예요." },
+        { "id": "basic-deogung", "title": "더궁", "lane": "both", "gueum": "더궁", "grace": "left",
+          "how": "덩을 친 뒤 <b>바로 이어서 왼쪽</b>을 한 번 더 (0.2초 안에).<br>노트 오른쪽에 붙은 파란 동그라미가 그 궁이에요." }
+      ]
+    },
+    {
+      "id": "naeneun",
+      "title": "내는굿",
+      "desc": "휘모리부터 내는굿 전체까지",
+      "lessons": [
+        { "id": "naeneun-hwimori", "title": "휘모리", "parts": [ { "garak": "naeneun-hwimori", "repeat": 4 } ] },
+        { "id": "naeneun-doensamchae", "title": "된삼채", "parts": [ { "garak": "naeneun-doensamchae", "repeat": 2 } ] },
+        { "id": "naeneun-ieumsae-1", "title": "이음새", "sub": "된삼채 → 느린 갠지갱", "parts": [ { "garak": "naeneun-ieumsae-1", "repeat": 4 } ] },
+        { "id": "naeneun-neurin-gaenjigaeng", "title": "느린 갠지갱", "parts": [ { "garak": "naeneun-neurin-gaenjigaeng", "repeat": 4 } ] },
+        { "id": "naeneun-ieumsae-2", "title": "이음새", "sub": "느린 갠지갱 → 휘모리", "parts": [ { "garak": "naeneun-ieumsae-2", "repeat": 4 } ] },
+        { "id": "naeneun-all", "title": "내는굿 전체", "short": "전체", "big": true, "sub": "처음부터 끝까지 한 번에",
+          "parts": [
+            { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": null },
+            { "garak": "naeneun-doensamchae", "label": "된삼채", "repeat": null },
+            { "garak": "naeneun-ieumsae-1", "label": "이음새", "repeat": 1 },
+            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": null },
+            { "garak": "naeneun-ieumsae-2", "label": "이음새", "repeat": 1 },
+            { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": null }
+          ] }
+      ]
+    },
+    {
+      "id": "pungryu",
+      "title": "풍류굿",
+      "desc": "느린 풍류부터 풍류굿 전체까지",
+      "lessons": [
+        { "id": "pungryu-ieumsae-1", "title": "이음새", "sub": "느린 풍류 들어가기", "parts": [ { "garak": "pungryu-ieumsae-1", "repeat": 2 } ] },
+        { "id": "pungryu-neurin", "title": "느린 풍류", "parts": [ { "garak": "pungryu-neurin", "repeat": 2 } ] },
+        { "id": "pungryu-banpungryu", "title": "반풍류", "parts": [ { "garak": "pungryu-banpungryu", "repeat": 2 } ] },
+        { "id": "pungryu-ieumsae-2", "title": "이음새", "sub": "반풍류 → 빠른 갠지갱", "parts": [ { "garak": "pungryu-ieumsae-2", "repeat": 1 } ] },
+        { "id": "pungryu-ppareun-gaenjigaeng", "title": "빠른 갠지갱", "parts": [ { "garak": "pungryu-ppareun-gaenjigaeng", "repeat": 4 } ] },
+        { "id": "pungryu-ieumsae-3", "title": "이음새", "sub": "빠른 갠지갱 → 휘모리", "parts": [ { "garak": "pungryu-ieumsae-3", "repeat": 4 } ] },
+        { "id": "pungryu-hwimori", "title": "휘모리", "parts": [ { "garak": "pungryu-hwimori", "repeat": 4 } ] },
+        { "id": "pungryu-all", "title": "풍류굿 전체", "short": "전체", "big": true, "sub": "처음부터 끝까지 한 번에",
+          "parts": [
+            { "garak": "pungryu-ieumsae-1", "label": "이음새", "repeat": 1 },
+            { "garak": "pungryu-neurin", "label": "느린 풍류", "repeat": null },
+            { "garak": "pungryu-banpungryu", "label": "반풍류", "repeat": null },
+            { "garak": "pungryu-ieumsae-2", "label": "이음새", "repeat": 1 },
+            { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null },
+            { "garak": "pungryu-ieumsae-3", "label": "이음새", "repeat": 1 },
+            { "garak": "pungryu-hwimori", "label": "휘모리", "repeat": null }
+          ] }
+      ]
+    },
+    {
+      "id": "chae",
+      "title": "채굿",
+      "desc": "4채·7채 → 두마치 → 느린갠지갱 → 휘모리",
+      "locked": true,
+      "lessons": [
+        { "id": "chae-4chae", "title": "4채", "parts": [ { "garak": "chae-4chae", "repeat": 2 } ] },
+        { "id": "chae-7chae", "title": "7채", "parts": [ { "garak": "chae-7chae", "repeat": 2 } ] },
+        { "id": "chae-dumachi", "title": "두마치", "parts": [ { "garak": "chae-dumachi", "repeat": 2 } ] },
+        { "id": "chae-all-4", "title": "채굿 전체 (4채부터)", "short": "전체", "big": true,
+          "parts": [
+            { "garak": "chae-4chae", "label": "4채", "repeat": null },
+            { "garak": "chae-dumachi", "label": "두마치", "repeat": 4 },
+            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린갠지갱", "repeat": 4 },
+            { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8 }
+          ] },
+        { "id": "chae-all-7", "title": "채굿 전체 (7채부터)", "short": "전체", "big": true,
+          "parts": [
+            { "garak": "chae-7chae", "label": "7채", "repeat": null },
+            { "garak": "chae-dumachi", "label": "두마치", "repeat": 4 },
+            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린갠지갱", "repeat": 4 },
+            { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8 }
+          ] }
+      ]
+    },
+    {
+      "id": "yeongsan",
+      "title": "영산굿",
+      "desc": "가진영산 → 다드래기 영산 → 휘모리 영산",
+      "locked": true,
+      "lessons": [
+        { "id": "yeongsan-gajin", "title": "가진영산", "repeatAll": 2,
+          "parts": [
+            { "garak": "yeongsan-a", "label": "가진영산 A", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진영산 B", "repeat": 2 },
+            { "garak": "yeongsan-c", "label": "가진영산 C", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진영산 B", "repeat": 4 },
+            { "garak": "yeongsan-c", "label": "가진영산 C", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진영산 B", "repeat": 2 }
+          ] },
+        { "id": "yeongsan-hwimori", "title": "휘모리 영산",
+          "parts": [
+            { "garak": "yeongsan-hwimori-basic", "label": "휘모리 영산 기본", "repeat": 2 },
+            { "garak": "yeongsan-hwimori-var1", "label": "휘모리 영산 변주1", "repeat": 2 },
+            { "garak": "yeongsan-hwimori-var2", "label": "휘모리 영산 변주2", "repeat": 2 }
+          ] }
+      ]
+    }
+  ]
+}

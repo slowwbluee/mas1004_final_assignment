@@ -3,75 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#14110f">
+  <meta name="theme-color" content="#f4ecda">
   <title>풍물 리듬 게임</title>
+  <!-- 제목: 송명(붓 느낌 명조), 본문: 고운돋움. 둘 다 무료(OFL). 인터넷이 안 되면 기본 글꼴로 보임 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Dodum&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="hud">
-    <div class="hud-title" id="title">불러오는 중…</div>
-    <div class="hud-stats">
-      <div><span class="label">점수</span> <span id="score">0</span></div>
-      <div><span class="label">콤보</span> <span id="combo">0</span></div>
-    </div>
-  </header>
+<body data-screen="map">
 
-  <main class="stage">
-    <canvas id="lane"></canvas>
-    <div class="part-label" id="part"></div>
-    <!-- 타이밍 맞추기 중: 노트 줄 자리에 박자 동그라미 (아래 터치 영역은 그대로 씀) -->
-    <div class="calib" id="calib" hidden>
-      <div class="calib-dot" id="calib-dot"></div>
-      <p class="calib-count" id="calib-count">준비…</p>
-      <p class="calib-hint">"딱" 소리에 맞춰 아래 아무 쪽이나 터치 (10번)</p>
-      <button type="button" class="calib-cancel" id="calib-cancel">그만</button>
-    </div>
-    <div class="judgement" id="judgement"></div>
-    <div class="debug" id="debug" hidden></div>
-  </main>
+  <!-- ===== 지도 ===== -->
+  <section class="screen map-screen" id="map-screen">
+    <header class="topbar">
+      <span class="app" id="app-title">풍물 리듬 게임</span>
+      <span class="top-right">
+        <span class="star-total" id="star-total">★ 0</span>
+        <button type="button" class="icon-btn" id="settings-btn" aria-label="설정">⚙</button>
+      </span>
+    </header>
+    <div class="pattern-band"></div>
+    <div class="map-scroll" id="map"></div>
+    <div class="toast" id="toast"></div>
+  </section>
 
-  <div class="pads">
-    <div class="pad pad-left" id="pad-left">
-      <span class="pad-name">궁편</span>
-      <span class="pad-hint">왼손 · 쿵</span>
-    </div>
-    <div class="pad pad-right" id="pad-right">
-      <span class="pad-name">열편</span>
-      <span class="pad-hint">따 / 넘겨치기</span>
+  <!-- 레슨 카드 (지도에서 레슨을 누르면 아래에서 올라옴) -->
+  <div class="sheet-wrap hidden" id="lesson-sheet">
+    <div class="dim" data-close></div>
+    <div class="sheet" id="sheet-body"></div>
+  </div>
+
+  <!-- 설정 -->
+  <div class="sheet-wrap hidden" id="settings-sheet">
+    <div class="dim" data-close></div>
+    <div class="sheet">
+      <div class="grip"></div>
+      <h2 class="sheet-title">설정</h2>
+      <div class="setting">
+        <span class="setting-name">타이밍</span>
+        <div class="setting-body">
+          <span id="offset-info"></span>
+          <button type="button" class="btn small" id="calib-btn">타이밍 맞추기</button>
+        </div>
+      </div>
+      <div class="setting">
+        <span class="setting-name">Miss 소리</span>
+        <div class="setting-body miss-pick-buttons" id="miss-pick"></div>
+      </div>
+      <label class="setting check"><input type="checkbox" id="debug-toggle"> 디버그 표시 (터치마다 판정 기록)</label>
+      <button type="button" class="btn link" id="reset-progress">진행 상황 처음부터</button>
+      <p class="fine">무음 모드에서는 소리가 안 날 수 있어요.</p>
     </div>
   </div>
 
-  <!-- 시작 / 결과 화면 -->
-  <div class="overlay" id="overlay">
+  <!-- ===== 플레이 ===== -->
+  <section class="screen play-screen" id="play-screen">
+    <header class="play-top">
+      <button type="button" class="icon-btn" id="quit-btn" aria-label="그만하기">✕</button>
+      <span class="play-level" id="play-level"></span>
+      <span class="combo">콤보 <b id="combo">0</b></span>
+    </header>
+    <div class="progressbar"><i id="progress"></i></div>
+    <div class="bigtitle" id="bigtitle">
+      <div class="t" id="big-title"></div>
+      <div class="s" id="big-sub"></div>
+    </div>
+    <main class="stage">
+      <canvas id="lane"></canvas>
+      <div class="judgement" id="judgement"></div>
+      <div class="debug" id="debug" hidden></div>
+      <!-- 타이밍 맞추기 중: 노트 줄 자리에 박자 동그라미 (아래 터치 영역은 그대로 씀) -->
+      <div class="calib" id="calib" hidden>
+        <div class="calib-dot" id="calib-dot"></div>
+        <p class="calib-count" id="calib-count">준비…</p>
+        <p class="calib-hint">"딱" 소리에 맞춰 아래 아무 쪽이나 터치 (10번)</p>
+      </div>
+    </main>
+    <div class="pads">
+      <div class="pad pad-left" id="pad-left">
+        <span class="pad-name">궁편</span>
+        <span class="pad-hint">왼손 · 쿵</span>
+      </div>
+      <div class="pad pad-right" id="pad-right">
+        <span class="pad-name">열편</span>
+        <span class="pad-hint">따 / 넘겨치기</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 레슨 결과 -->
+  <div class="overlay hidden" id="result-overlay">
     <div class="panel">
-      <h1 id="overlay-title">풍물 리듬 게임</h1>
-      <div id="overlay-body">
-        <div class="legend">
-          <span><i class="dot dot-left"></i>궁편</span>
-          <span><i class="dot dot-right"></i>열편</span>
-          <span><i class="dot dot-both"></i>덩 (양쪽 동시)</span>
-          <span><i class="dot dot-cross">→</i>넘겨치기 (오른쪽 터치)</span>
-        </div>
-        <p class="small">쇠는 자동 반주</p>
+      <h1 id="result-title">결과</h1>
+      <div class="result-stars" id="result-stars"></div>
+      <div class="result-acc" id="result-acc"></div>
+      <table class="result-table" id="result-table"></table>
+      <button type="button" class="btn" id="next-btn">다음</button>
+      <div class="btn-row">
+        <button type="button" class="btn secondary" id="retry-btn">다시 하기</button>
+        <button type="button" class="btn secondary" id="map-btn">지도로</button>
       </div>
-      <div class="stage-pick" id="stage-pick"></div>
-      <p class="stage-note" id="stage-note"></p>
-      <div class="speed" id="speed">
-        <button type="button" data-speed="slow">느리게</button>
-        <button type="button" data-speed="normal">보통</button>
-        <button type="button" data-speed="fast">빠르게</button>
-      </div>
-      <div class="miss-pick">
-        <span>Miss 소리</span>
-        <div class="miss-pick-buttons" id="miss-pick"></div>
-      </div>
-      <button id="start-btn" disabled>불러오는 중…</button>
-      <div class="timing-row">
-        <button type="button" id="calib-btn" class="secondary">타이밍 맞추기</button>
-        <span id="offset-info"></span>
-      </div>
-      <label class="option"><input type="checkbox" id="debug-toggle"> 디버그 표시 (터치마다 판정 기록)</label>
-      <p class="small">무음 모드에서는 소리가 안 날 수 있어요.</p>
     </div>
   </div>
 
@@ -81,12 +112,12 @@
       <h1>타이밍 결과</h1>
       <table class="result-table" id="calib-table"></table>
       <p id="calib-msg" class="calib-msg"></p>
-      <button type="button" id="calib-save">이 값으로 저장</button>
-      <div class="calib-buttons">
-        <button type="button" id="calib-retry" class="secondary">다시 하기</button>
-        <button type="button" id="calib-close" class="secondary">취소</button>
+      <button type="button" class="btn" id="calib-save">이 값으로 저장</button>
+      <div class="btn-row">
+        <button type="button" class="btn secondary" id="calib-retry">다시 하기</button>
+        <button type="button" class="btn secondary" id="calib-close">취소</button>
       </div>
-      <button type="button" id="calib-force" class="link">그래도 저장</button>
+      <button type="button" class="btn link" id="calib-force">그래도 저장</button>
     </div>
   </div>
 

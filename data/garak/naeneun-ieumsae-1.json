@@ -1,0 +1,29 @@
+{
+  "title": "된삼채 → 느린 갠지갱 이음새",
+  "gut": "내는굿",
+  "bpm": 90,
+  "beatsPerBar": 4,
+  "subdivision": 3,
+  "length": 4,
+  "source": "data/gakbo/naeneun-ieumsae-1.txt",
+  "candidate": true,
+  "tracks": {
+    "janggu": [
+      {"beat": 0, "lane": "both", "gueum": "더궁", "grace": {"lane": "left"}},
+      {"beat": 1, "lane": "both", "gueum": "덩"},
+      {"beat": 2, "lane": "both", "gueum": "덩"},
+      {"beat": 3, "lane": "right", "gueum": "따"},
+      {"beat": 3.333, "lane": "cross", "gueum": "쿵"}
+    ],
+    "buk": [],
+    "kkwaenggwari": [
+      {"beat": 0, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 0.333, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 1, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 2, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 3, "sound": "ji", "gueum": "지"},
+      {"beat": 3.333, "sound": "kkwaeng", "gueum": "갠"}
+    ],
+    "jing": []
+  }
+}

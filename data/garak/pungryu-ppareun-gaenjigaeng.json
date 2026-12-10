@@ -1,0 +1,24 @@
+{
+  "title": "빠른 갠지갱",
+  "gut": "풍류굿",
+  "bpm": 90,
+  "beatsPerBar": 4,
+  "subdivision": 3,
+  "length": 4,
+  "source": "data/gakbo/pungryu-ppareun-gaenjigaeng.txt",
+  "candidate": true,
+  "tracks": {
+    "janggu": [
+      {"beat": 0, "lane": "both", "gueum": "덩"},
+      {"beat": 0.667, "lane": "both", "gueum": "덩"},
+      {"beat": 1, "lane": "left", "gueum": "쿵"},
+      {"beat": 2, "lane": "cross", "gueum": "쿵"},
+      {"beat": 2.667, "lane": "both", "gueum": "덩"},
+      {"beat": 3, "lane": "cross", "gueum": "쿵"},
+      {"beat": 3.333, "lane": "right", "gueum": "따"}
+    ],
+    "buk": [],
+    "kkwaenggwari": [],
+    "jing": []
+  }
+}

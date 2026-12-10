@@ -344,10 +344,10 @@ $('save-btn').addEventListener('click', async () => {
       if (!confirm(`${id} 은(는) 이미 있어요. 덮어쓸까요?`)) return;
       r = await api('POST', '/api/save', { id, gakbo: current.gakbo, overwrite: true });
     }
-    const stages = await fetch('/data/stages.json').then((x) => x.json()).catch(() => null);
-    const using = stages ? stages.stages.filter((s) => s.parts.some((p) => p.garak === id)).map((s) => s.title) : [];
+    const course = await fetch('/data/course.json').then((x) => x.json()).catch(() => null);
+    const using = course ? course.units.flatMap((u) => u.lessons.filter((l) => (l.parts || []).some((p) => p.garak === id)).map((l) => `${u.title} ${l.title}`)) : [];
     out.innerHTML = `<span class="good">저장했어요: ${r.saved.join(', ')}</span><br>`
-      + (using.length ? `게임 스테이지에 바로 들어가요: ${using.map(esc).join(', ')}` : `data/stages.json 에 "${esc(id)}" 를 넣으면 게임 스테이지가 돼요.`)
+      + (using.length ? `지도 레슨에 바로 들어가요: ${using.map(esc).join(', ')}` : `data/course.json 레슨에 "${esc(id)}" 를 넣으면 지도에 들어가요.`)
       + '<br>GitHub 에 올려야 폰(GitHub Pages)에서도 보여요.';
   } catch (err) {
     out.innerHTML = `<span class="bad">${esc(err.message).replace(/\n/g, '<br>')}</span>`;
