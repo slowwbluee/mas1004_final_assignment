@@ -9,7 +9,7 @@
     "locked: 단원 전체를 '준비 중'으로 잠금",
     "기초 단원(type basics)은 lane 하나로 8번 따라 치기 레슨을 만든다 (js/course.js)",
     "채굿 느린갠지갱·휘모리는 내는굿 것과 같은 가락이라 내는굿 파일을 씀",
-    "이음새는 '전체' 레슨에서 1번만 침 (추정, 바꾸려면 repeat 수정)"
+    "이음새는 '전체' 레슨에서 1번만 침 (추정, 바꾸려면 repeat 수정). 풍류 이음새2는 두 줄을 2번 (사용자 확인)"
   ],
   "unknownRepeat": 4,
   "units": [
@@ -60,7 +60,7 @@
         { "id": "pungryu-ieumsae-1", "title": "이음새", "sub": "느린 풍류 들어가기", "parts": [ { "garak": "pungryu-ieumsae-1", "repeat": 2 } ] },
         { "id": "pungryu-neurin", "title": "느린 풍류", "parts": [ { "garak": "pungryu-neurin", "repeat": 2 } ] },
         { "id": "pungryu-banpungryu", "title": "반풍류", "parts": [ { "garak": "pungryu-banpungryu", "repeat": 2 } ] },
-        { "id": "pungryu-ieumsae-2", "title": "이음새", "sub": "반풍류 → 빠른 갠지갱", "parts": [ { "garak": "pungryu-ieumsae-2", "repeat": 1 } ] },
+        { "id": "pungryu-ieumsae-2", "title": "이음새", "sub": "반풍류 → 빠른 갠지갱", "parts": [ { "garak": "pungryu-ieumsae-2", "repeat": 2 } ] },
         { "id": "pungryu-ppareun-gaenjigaeng", "title": "빠른 갠지갱", "parts": [ { "garak": "pungryu-ppareun-gaenjigaeng", "repeat": 4 } ] },
         { "id": "pungryu-ieumsae-3", "title": "이음새", "sub": "빠른 갠지갱 → 휘모리", "parts": [ { "garak": "pungryu-ieumsae-3", "repeat": 4 } ] },
         { "id": "pungryu-hwimori", "title": "휘모리", "parts": [ { "garak": "pungryu-hwimori", "repeat": 4 } ] },
@@ -69,7 +69,7 @@
             { "garak": "pungryu-ieumsae-1", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-neurin", "label": "느린 풍류", "repeat": null },
             { "garak": "pungryu-banpungryu", "label": "반풍류", "repeat": null },
-            { "garak": "pungryu-ieumsae-2", "label": "이음새", "repeat": 1 },
+            { "garak": "pungryu-ieumsae-2", "label": "이음새", "repeat": 2 },
             { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null },
             { "garak": "pungryu-ieumsae-3", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-hwimori", "label": "휘모리", "repeat": null }

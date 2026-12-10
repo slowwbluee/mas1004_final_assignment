@@ -11,6 +11,7 @@ const COLORS = {
   right: '#b3412f',
   both: '#6e3b63',
   cross: '#b3412f', // 누를 곳(열편)과 같은 색. 궁채라는 건 마름모 모양으로 표시
+  crossboth: '#b3412f', // (덩): 오른쪽 하나로 치므로 열편 색, 덩 크기 + → 표시
   miss: '#b5a08a',
   missText: '#b3412f',
   lane: 'rgba(122,78,45,0.07)',
@@ -143,7 +144,7 @@ export function createRenderer(canvas) {
 // 너무 멀리 떨어뜨리면 화면상 늦게 치라는 뜻으로 보여 박자가 늘어지므로,
 // 중심을 원래 노트 반지름의 0.85배 지점(화면상 약 0.08초 뒤)에 둔다.
 function drawGrace(g, note, x, y, r, color) {
-  const main = note.lane === 'both' ? r * 1.45 : r;
+  const main = note.lane === 'both' || note.lane === 'crossboth' ? r * 1.45 : r;
   const gx = x + main * 0.85;
   g.fillStyle = color;
   g.strokeStyle = COLORS.edge;
@@ -171,17 +172,18 @@ function drawNote(g, lane, x, y, r, color) {
     g.fill();
     g.stroke();
 
-    g.strokeStyle = COLORS.edge;
-    g.lineWidth = 2.5;
-    g.lineCap = 'round';
+    drawArrow(g, x, y, s);
+    return;
+  }
+
+  if (lane === 'crossboth') {
+    // (덩): 덩 크기의 열편 색 동그라미 + 오른쪽 화살표 (궁채를 넘겨 열채와 같이 열편을 친다)
+    const R = r * 1.45;
     g.beginPath();
-    g.moveTo(x - s * 0.45, y);
-    g.lineTo(x + s * 0.45, y);
-    g.moveTo(x + s * 0.12, y - s * 0.3);
-    g.lineTo(x + s * 0.45, y);
-    g.lineTo(x + s * 0.12, y + s * 0.3);
+    g.arc(x, y, R, 0, Math.PI * 2);
+    g.fill();
     g.stroke();
-    g.lineCap = 'butt';
+    drawArrow(g, x, y, R * 0.95);
     return;
   }
 
@@ -190,4 +192,19 @@ function drawNote(g, lane, x, y, r, color) {
   g.arc(x, y, radius, 0, Math.PI * 2);
   g.fill();
   g.stroke();
+}
+
+// 넘겨치기 표시: 노트 안의 오른쪽 화살표 (s = 노트 반 크기)
+function drawArrow(g, x, y, s) {
+  g.strokeStyle = COLORS.edge;
+  g.lineWidth = 2.5;
+  g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(x - s * 0.45, y);
+  g.lineTo(x + s * 0.45, y);
+  g.moveTo(x + s * 0.12, y - s * 0.3);
+  g.lineTo(x + s * 0.45, y);
+  g.lineTo(x + s * 0.12, y + s * 0.3);
+  g.stroke();
+  g.lineCap = 'butt';
 }

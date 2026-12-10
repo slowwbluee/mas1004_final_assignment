@@ -50,9 +50,9 @@ export function createDebug(panel, checkbox) {
 
   const ms = (sec) => `${sec >= 0 ? '+' : '−'}${Math.round(Math.abs(sec) * 1000)}ms`;
   const sideMark = { left: 'L', right: 'R' };
-  const needs = { left: 'L', right: 'R', both: 'LR', cross: 'R' }; // 그 노트를 치는 쪽
+  const needs = { left: 'L', right: 'R', both: 'LR', cross: 'R', crossboth: 'R' }; // 그 노트를 치는 쪽
   // 노트 이름: 구음 글자. 넘겨치기는 →, 글자가 덩이 아닌 양쪽 노트(더)는 (덩)
-  const name = (n) => n.gueum + (n.lane === 'cross' ? '→' : n.lane === 'both' && n.gueum !== '덩' && !n.grace ? '(덩)' : '');
+  const name = (n) => n.gueum + (n.lane === 'cross' || n.lane === 'crossboth' ? '→' : n.lane === 'both' && n.gueum !== '덩' && !n.grace ? '(덩)' : '');
   const label = { perfect: 'Perfect', good: 'Good', miss: 'Miss' };
 
   return {

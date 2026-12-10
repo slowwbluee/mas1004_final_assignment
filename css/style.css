@@ -142,6 +142,7 @@ body[data-screen="play"] .play-screen { display: flex; touch-action: none; }
 .gueum .k { width: 24px; height: 26px; border-radius: 5px; display: grid; place-items: center; font-size: 11px; color: #fff; white-space: nowrap; }
 .gueum .k.rest { background: transparent; }
 .k.L { background: var(--gung); } .k.R { background: var(--yeol); } .k.B { background: var(--deong); }
+.k.XB { background: var(--yeol); border-radius: 50%; box-shadow: inset 0 0 0 2px var(--deong); }
 .k.X { background: var(--yeol); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
 .speed-chips { display: flex; gap: 6px; margin: 4px 0 6px; }

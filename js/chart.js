@@ -1,7 +1,7 @@
 // 노트 데이터(JSON) 불러오기. beat(박) → time(곡 시작부터 몇 초)으로 바꾼다.
 // 레슨 = 가락 여러 개를 순서·반복 횟수대로 이어 붙인 것 (data/course.json, js/course.js)
 
-const LANES = ['left', 'right', 'both', 'cross'];
+const LANES = ['left', 'right', 'both', 'cross', 'crossboth']; // crossboth = (덩)
 const GRACE_LANES = ['left', 'right', 'cross']; // 꾸밈음은 한쪽 터치
 const SOE_SOUNDS = ['kkwaeng', 'ji'];
 

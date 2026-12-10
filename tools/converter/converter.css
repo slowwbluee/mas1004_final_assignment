@@ -95,5 +95,6 @@ details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-
 .c-left { background: var(--left); }
 .c-right { background: var(--right); }
 .c-both { background: var(--both); }
+.c-crossboth { background: var(--right); box-shadow: inset 0 0 0 3px var(--both, #6e3b63); }
 .c-cross { background: var(--right); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .c-grace { background: #1e3a8a; color: #bfdbfe; }

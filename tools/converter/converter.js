@@ -221,8 +221,8 @@ function suggestId() {
 }
 
 // ---------- 4. 칸 그리드 (누르면 바뀜) ----------
-const CYCLE = ['0', '덩', '쿵', '따', '(쿵)', '더궁'];
-const CELL_CLASS = { both: 'c-both', left: 'c-left', right: 'c-right', cross: 'c-cross' };
+const CYCLE = ['0', '덩', '쿵', '따', '(쿵)', '(덩)', '더궁'];
+const CELL_CLASS = { both: 'c-both', left: 'c-left', right: 'c-right', cross: 'c-cross', crossboth: 'c-crossboth' };
 
 function drawGrid() {
   const { sub } = structure();
@@ -271,7 +271,8 @@ function cycleCell(li, bi, si) {
   if (['더'].includes(cur)) cur = '덩';
   if (['궁', '구'].includes(cur)) cur = '쿵';
   if (cur === '다') cur = '따';
-  if (/^\(/.test(cur)) cur = '(쿵)';
+  if (cur === '(더)') cur = '(덩)';
+  else if (/^\(/.test(cur) && cur !== '(덩)') cur = '(쿵)';
   let next = CYCLE[(CYCLE.indexOf(cur) + 1) % CYCLE.length];
   if (next === '더궁' && si + 1 >= tokens.length) next = '0';
   if (isGrace) tokens[si + 1] = '0';
@@ -309,7 +310,7 @@ function update() {
     const n = json.tracks.janggu;
     const count = (f) => n.filter(f).length;
     html = `<p class="good">✓ 통과: ${janggu.length}줄 × ${s.beats}박 × ${s.sub}칸 = ${json.length}박</p>
-      <p>장구 노트 ${n.length}개 (덩 ${count((x) => x.lane === 'both' && !x.grace)} · 더궁 ${count((x) => x.grace)} · 쿵 ${count((x) => x.lane === 'left')} · 따 ${count((x) => x.lane === 'right')} · 넘겨치기 ${count((x) => x.lane === 'cross')}),
+      <p>장구 노트 ${n.length}개 (덩 ${count((x) => x.lane === 'both' && !x.grace)} · 더궁 ${count((x) => x.grace)} · 쿵 ${count((x) => x.lane === 'left')} · 따 ${count((x) => x.lane === 'right')} · 넘겨치기 ${count((x) => x.lane === 'cross')} · (덩) ${count((x) => x.lane === 'crossboth')}),
       쇠 ${json.tracks.kkwaenggwari.length}개${json.tracks.jing.length ? `, 징 ${json.tracks.jing.length}개 (게임에서는 안 냄)` : ''}</p>`;
   }
   // 사람이 고친 박 수 (모델 답과 비교)

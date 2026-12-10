@@ -113,7 +113,7 @@ function gueumPreview(garak) {
     const k = Math.round(n.beat * sub);
     if (k < cells.length) cells[k] = n;
   }
-  const cls = { left: 'L', right: 'R', both: 'B', cross: 'X' };
+  const cls = { left: 'L', right: 'R', both: 'B', cross: 'X', crossboth: 'XB' };
   let html = '';
   for (let b = 0; b < beats; b++) {
     html += '<span class="beat">';

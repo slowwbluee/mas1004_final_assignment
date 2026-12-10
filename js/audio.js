@@ -124,6 +124,12 @@ export function playAt(kind, when) {
     playJing(t);
     return;
   }
+  if (kind === 'crossboth') {
+    // (덩): 따 + 넘겨치기 쿵을 같이
+    playAt('right', t);
+    playAt('cross', t);
+    return;
+  }
   const alias = ALIASES[kind];
   const buf = buffers[alias ? alias.file : kind];
   if (buf) {

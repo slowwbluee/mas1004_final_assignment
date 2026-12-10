@@ -6,7 +6,7 @@
   "subdivision": 3,
   "length": 8,
   "source": "data/gakbo/naeneun-doensamchae.txt",
-  "candidate": true,
+  "soeCandidate": true,
   "tracks": {
     "janggu": [
       {"beat": 0, "lane": "both", "gueum": "덩"},

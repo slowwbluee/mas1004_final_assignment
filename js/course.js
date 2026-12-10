@@ -63,8 +63,8 @@ export async function loadCourse() {
       }
       lesson.ready = lesson.parts.length > 0 && lesson.parts.every((p) => p.garakData);
       lesson.candidate = lesson.parts.some((p) => p.garakData?.candidate);
-      // ★★★ 은 모든 부분에 쇠 가락이 있어야 함
-      lesson.hasSoe = lesson.ready && lesson.parts.every((p) => (p.garakData.tracks?.kkwaenggwari || []).length > 0);
+      // ★★★ 은 모든 부분에 확인된 쇠 가락이 있어야 함 (soeCandidate = 쇠 줄 확인 전)
+      lesson.hasSoe = lesson.ready && lesson.parts.every((p) => (p.garakData.tracks?.kkwaenggwari || []).length > 0 && !p.garakData.soeCandidate);
       return lesson;
     }));
     return { ...u, lessons };

@@ -3,9 +3,10 @@
 // 칸 표기: 한 줄 = 박들을 띄어쓰기로 구분, 한 박 = 소박 수만큼의 칸 글자
 //   예) 덩0따 (쿵)따0 더궁0
 // 칸 글자: 덩·더 = 양쪽, 쿵·궁·구 = 왼쪽, 따·다 = 오른쪽, (쿵) = 넘겨치기, 0 = 쉼
+//          (덩) = 궁채를 열편으로 넘긴 채 열채와 같이 침 (두 채 다 열편. 게임에서는 오른쪽 터치 하나)
 //          기 = 노트로 안 넣음 (쉼). 같은 박에서 더 바로 뒤 궁 = 더궁 (덩 + 꾸밈음 궁)
 
-const TOKEN = /\((?:쿵|궁|구)\)|덩|더|쿵|궁|구|따|다|기|덕|0/gy;
+const TOKEN = /\((?:쿵|궁|구)\)|\((?:덩|더)\)|덩|더|쿵|궁|구|따|다|기|덕|0/gy;
 
 // 한 박 문자열 → 칸 글자 목록. 모르는 글자가 있으면 error
 export function tokenizeBeat(beat) {
@@ -22,6 +23,7 @@ export function tokenizeBeat(beat) {
 
 // 칸 글자 하나 → 소리 종류
 function laneOf(tok) {
+  if (tok === '(덩)' || tok === '(더)') return 'crossboth';
   if (tok.startsWith('(')) return 'cross';
   if (tok === '덩' || tok === '더') return 'both';
   if (tok === '쿵' || tok === '궁' || tok === '구') return 'left';
@@ -52,7 +54,7 @@ export function canonicalBeat(events) {
     const e = events[i];
     if (!e) { s += '0'; continue; }
     if (e.grace) { s += '더궁'; i++; continue; } // 더궁은 두 칸을 씀 (두 번째 칸은 쉼)
-    s += { both: '덩', left: '쿵', right: '따', cross: '(쿵)' }[e.lane];
+    s += { both: '덩', left: '쿵', right: '따', cross: '(쿵)', crossboth: '(덩)' }[e.lane];
   }
   return s;
 }
@@ -223,6 +225,8 @@ export function gakboFileToJson(text, source = '') {
   });
   // "상태: 후보" = 사람이 확인하기 전 (모델이 읽은 것). 게임에서 "후보" 표시
   if (info['상태'] === '후보') out.json = { ...out.json, candidate: true };
+  // "쇠상태: 후보" = 장구는 확인했지만 쇠 줄은 아직. 게임에서 ★★★ 잠금
+  if (info['쇠상태'] === '후보') out.json = { ...out.json, soeCandidate: true };
   return out;
 }
 

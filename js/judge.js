@@ -9,11 +9,11 @@ const POINTS = { perfect: 100, good: 50, miss: 0 };
 // 어느 쪽 터치로 칠 수 있는 노트인가
 const ACCEPTS = {
   left: ['left', 'both'],
-  right: ['right', 'cross', 'both'], // 넘겨치기는 궁채가 열편으로 넘어가므로 오른쪽
+  right: ['right', 'cross', 'crossboth', 'both'], // 넘겨치기·(덩)은 궁채가 열편으로 넘어가므로 오른쪽
 };
 
 // 노트를 맞혔을 때 나는 소리 (넘겨치기는 열편 소리)
-const NOTE_SOUND = { left: 'left', right: 'right', cross: 'cross', both: 'both' }; // cross = 궁 소리를 작게 (audio.js)
+const NOTE_SOUND = { left: 'left', right: 'right', cross: 'cross', crossboth: 'crossboth', both: 'both' }; // cross = 궁 소리를 작게 (audio.js)
 
 // 꾸밈음을 빼먹었을 때 한 단계 낮춤
 const DOWNGRADE = { perfect: 'good', good: 'good' };
