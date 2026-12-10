@@ -103,7 +103,7 @@ function showMap() {
   states = lessonStates(course.units, progress, unlockAll);
   const total = allLessons().reduce((s, l) => s + starsOf(progress, l.id), 0);
   el.starTotal.textContent = `★ ${total}`;
-  const node = renderMap(el.map, course.units, progress, states, pickLesson);
+  const node = renderMap(el.map, course.units, progress, states, pickLesson, unlockAll);
   requestAnimationFrame(() => scrollToNode(el.map, node));
 }
 

@@ -17,7 +17,8 @@ export function starText(n, max = 3) {
 }
 
 // 지도 그리기. onPick(lesson, state) 은 동그라미를 눌렀을 때
-export function renderMap(box, units, progress, states, onPick) {
+// showNames: 모든 레슨 열기(시연)일 때는 깨기 전에도 이름을 보여 줌
+export function renderMap(box, units, progress, states, onPick, showNames = false) {
   box.innerHTML = '';
   let currentNode = null;
   const width = box.clientWidth || 360;
@@ -66,11 +67,11 @@ export function renderMap(box, units, progress, states, onPick) {
       node.style.top = `${p.y}px`;
       node.dataset.lesson = l.id;
       const stars = starsOf(progress, l.id);
-      if (st === 'done') {
+      if (st === 'done' || (showNames && st !== 'soon')) {
         const name = l.short || l.title;
         if (name.length > 3) node.classList.add('long');
         node.innerHTML = esc(name)
-          + `<span class="stars">${l.basic ? '✓' : starText(stars, maxLevel(l))}</span>`;
+          + (st === 'done' ? `<span class="stars">${l.basic ? '✓' : starText(stars, maxLevel(l))}</span>` : '');
         node.setAttribute('aria-label', `${l.title} (${l.basic ? '통과' : `별 ${stars}개`})`);
       } else {
         // 깨기 전에는 이름을 숨기고 風
