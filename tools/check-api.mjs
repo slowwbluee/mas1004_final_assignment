@@ -47,6 +47,9 @@ async function call(method, url, body) {
     res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
   } catch (err) {
     console.log(`연결 실패: ${url}\n  ${hide(err.message)}`);
+    if (process.env.HTTPS_PROXY && !process.env.NODE_USE_ENV_PROXY) {
+      console.log('→ 프록시를 거치는 환경(클라우드 세션 등)이면 앞에 NODE_USE_ENV_PROXY=1 을 붙여 실행하세요.');
+    }
     process.exit(1);
   }
   const text = await res.text();

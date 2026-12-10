@@ -95,6 +95,10 @@
 - 나중 단계: LLM이 구음 텍스트를 위 JSON으로 변환 (API 키는 프론트 코드에 넣지 않음)
 - API 키: 서강대 OpenAI 호환 게이트웨이. 키는 저장소 맨 위 .env 에만 (.gitignore 에 있음, 저장소가 Public이라 절대 커밋 금지)
   - .env.example 참고 (SOGANG_API_KEY, SOGANG_BASE_URL, SOGANG_MODEL). 모델·사진 입력 확인: node tools/check-api.mjs
+  - Claude 클라우드 세션: 환경 "mas1004_final_assignment"에 키가 네트워크 비밀로 저장됨 (프록시가 요청에 자동으로 붙임).
+    스크립트는 SOGANG_API_KEY=proxy-injected NODE_USE_ENV_PROXY=1 로 실행
+  - 사진 읽기 시험 (내는굿 휘모리 정답지와 비교, 1회): gpt-6.2-sol, claude-sonnet-5-5, claude-opus-5-5 정답.
+    gemini-3.8-flash 칸 위치 틀림, gemini-4-hydrogen 빈 답
 
 ## 파일 구조
 - index.html, css/style.css
