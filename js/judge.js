@@ -8,12 +8,12 @@ const POINTS = { perfect: 100, good: 50, miss: 0 };
 
 // 어느 쪽 터치로 칠 수 있는 노트인가
 const ACCEPTS = {
-  left: ['left', 'both'],
-  right: ['right', 'cross', 'crossboth', 'both'], // 넘겨치기·(덩)은 궁채가 열편으로 넘어가므로 오른쪽
+  left: ['left', 'both', 'any'], // any = [더더] 의 둘째 덩 (꾸밈음, 아무 쪽)
+  right: ['right', 'cross', 'crossboth', 'both', 'any'], // 넘겨치기·(덩)은 궁채가 열편으로 넘어가므로 오른쪽
 };
 
 // 노트를 맞혔을 때 나는 소리 (넘겨치기는 열편 소리)
-const NOTE_SOUND = { left: 'left', right: 'right', cross: 'cross', crossboth: 'crossboth', both: 'both' }; // cross = 궁 소리를 작게 (audio.js)
+const NOTE_SOUND = { left: 'left', right: 'right', cross: 'cross', crossboth: 'crossboth', both: 'both', any: 'both' }; // cross = 궁 소리를 작게 (audio.js)
 
 // 꾸밈음을 빼먹었을 때 한 단계 낮춤
 const DOWNGRADE = { perfect: 'good', good: 'good' };
@@ -61,7 +61,19 @@ export function createJudge(chartNotes, onJudge) {
 
   // 터치 한 번을 처리하고 무슨 일이 있었는지 돌려준다.
   // { status: 'judged' | 'pending' | 'grace-wait' | 'none', sound, note, offset, result, gap, grace, nearest }
+  // [더더] 둘째 덩을 한 손으로 인정한 뒤, 반대 손도 같이 쳤으면 그 터치는 흘려보냄 (다음 노트를 가로채지 않게)
+  let absorb = null; // { side, at, until, note }
+
   function hit(side, t) {
+    if (absorb && absorb.side === side && t <= absorb.until) {
+      // 다음 노트에 더 가까운 터치면 흘리지 않고 그 노트로 (한 손으로 친 뒤 다음 덩을 칠 때)
+      const next = notes.find((n) => !n.judged && !n.graceWait && n !== absorb.note && ACCEPTS[side].includes(n.lane)
+        && Math.abs(t - n.time) <= WINDOW.good);
+      const note = absorb.note;
+      const closerToNext = next && Math.abs(t - next.time) < t - absorb.at;
+      absorb = null;
+      if (!closerToNext) return { status: 'absorbed', sound: null, note };
+    }
     // 1) 꾸밈음을 기다리는 노트가 있으면 그쪽이 먼저.
     //    원래 노트 "다음에 들어온" 터치면 인정 (시각 보정으로 덩과 같은 순간이 나와도 됨)
     for (const n of notes) {
@@ -69,6 +81,7 @@ export function createJudge(chartNotes, onJudge) {
       if (t > n.graceWait.until) continue;
       const { result, offset, mainTime } = n.graceWait;
       finish(n, result, offset, { grace: 'hit' });
+      if (n.grace.lane === 'any') absorb = { side: side === 'left' ? 'right' : 'left', at: t, until: t + DEONG_GAP, note: n };
       return {
         status: 'judged', sound: NOTE_SOUND[n.grace.lane], note: n,
         result, offset, grace: 'hit', graceDelay: t - mainTime,

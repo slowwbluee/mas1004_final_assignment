@@ -4,9 +4,10 @@
 //   예) 덩0따 (쿵)따0 더궁0
 // 칸 글자: 덩·더 = 양쪽, 쿵·궁·구 = 왼쪽, 따·다 = 오른쪽, (쿵) = 넘겨치기, 0 = 쉼
 //          (덩) = 궁채를 열편으로 넘긴 채 열채와 같이 침 (두 채 다 열편. 게임에서는 오른쪽 터치 하나)
+//          [더더] = 한 칸을 반으로 나눠 덩 두 번 (칸 하나로 셈). 게임에서는 덩 + 꾸밈음(아무 쪽)
 //          기 = 노트로 안 넣음 (쉼). 같은 박에서 더 바로 뒤 궁 = 더궁 (덩 + 꾸밈음 궁)
 
-const TOKEN = /\((?:쿵|궁|구)\)|\((?:덩|더)\)|덩|더|쿵|궁|구|따|다|기|덕|0/gy;
+const TOKEN = /\[(?:덩|더)(?:덩|더)\]|\((?:쿵|궁|구)\)|\((?:덩|더)\)|덩|더|쿵|궁|구|따|다|기|덕|0/gy;
 
 // 한 박 문자열 → 칸 글자 목록. 모르는 글자가 있으면 error
 export function tokenizeBeat(beat) {
@@ -15,7 +16,7 @@ export function tokenizeBeat(beat) {
   while (TOKEN.lastIndex < beat.length) {
     const start = TOKEN.lastIndex;
     const m = TOKEN.exec(beat);
-    if (!m) return { tokens, error: `모르는 글자 "${beat.slice(start)}"` };
+    if (!m) return { tokens, error: `모르는 글자 "${beat.slice(start)}"${beat[start] === '[' ? ' (한 칸 두 번은 [더더]만 됨)' : ''}` };
     tokens.push(m[0]);
   }
   return { tokens };
@@ -23,6 +24,7 @@ export function tokenizeBeat(beat) {
 
 // 칸 글자 하나 → 소리 종류
 function laneOf(tok) {
+  if (tok.startsWith('[')) return 'both'; // [더더]
   if (tok === '(덩)' || tok === '(더)') return 'crossboth';
   if (tok.startsWith('(')) return 'cross';
   if (tok === '덩' || tok === '더') return 'both';
@@ -36,6 +38,7 @@ function laneOf(tok) {
 export function beatEvents(tokens) {
   const ev = tokens.map((t) => {
     const lane = laneOf(t);
+    if (t.startsWith('[')) return { lane: 'both', grace: 'any', split: true }; // [더더]: 덩 + 꾸밈음 덩
     return lane ? { lane } : null;
   });
   for (let i = 0; i < tokens.length - 1; i++) {
@@ -53,6 +56,7 @@ export function canonicalBeat(events) {
   for (let i = 0; i < events.length; i++) {
     const e = events[i];
     if (!e) { s += '0'; continue; }
+    if (e.split) { s += '[더더]'; continue; } // 한 칸 두 번
     if (e.grace) { s += '더궁'; i++; continue; } // 더궁은 두 칸을 씀 (두 번째 칸은 쉼)
     s += { both: '덩', left: '쿵', right: '따', cross: '(쿵)', crossboth: '(덩)' }[e.lane];
   }
@@ -93,7 +97,7 @@ export function extractLines(text) {
   return body
     .split(/\r?\n/)
     .map((l) => l.replace(/^[\s>*\-•]*(?:[0-9]+[.)]\s*|[A-Z]\s*[:：]\s*|장구\s*[:：]?\s*)?/, '').replace(/\*\*/g, '').trim())
-    .filter((l) => l && /^[덩더쿵궁구따다기덕0()\s]+$/.test(l) && /[덩더쿵궁구따다]/.test(l));
+    .filter((l) => l && /^[덩더쿵궁구따다기덕0()\[\]\s]+$/.test(l) && /[덩더쿵궁구따다]/.test(l));
 }
 
 // 여러 결과(같은 줄 수)를 박 단위로 비교: 박마다 서로 다른지 표시
@@ -134,7 +138,8 @@ export function parseGakboFile(text) {
 
 // ---- 칸 표기 → 게임 JSON ----
 
-const SOE_TOKEN = /갠|갱|깽|개|지|땁|딱|0/gy;
+// [갠갠] = 한 칸에 두 번 (반 칸 간격)
+const SOE_TOKEN = /\[(?:갠|갱|깽|개)(?:갠|갱|깽|개)\]|갠|갱|깽|개|지|땁|딱|0/gy;
 const SOE_SOUND = { 갠: 'kkwaeng', 갱: 'kkwaeng', 깽: 'kkwaeng', 개: 'kkwaeng', 지: 'ji', 땁: 'ji', 딱: 'ji' };
 
 // 쇠 칸 표기 검사: 갠·갱 = 열어 치는 소리(kkwaeng), 지·땁 = 막는 소리(ji), 0 = 쉼
@@ -155,7 +160,10 @@ export function parseSoeLines(lines, structure) {
       }
       if (structure.sub && toks.length !== structure.sub) { errors.push(`쇠 ${li + 1}번째 줄 ${bi + 1}박 "${b}": 칸이 ${toks.length}개 (있어야 할 수: ${structure.sub})`); return; }
       toks.forEach((t, si) => {
-        if (SOE_SOUND[t]) events.push({ line: li, beat: bi, slot: si, sound: SOE_SOUND[t], gueum: t });
+        if (t.startsWith('[')) {
+          events.push({ line: li, beat: bi, slot: si, sound: 'kkwaeng', gueum: t.slice(1, 3) });
+          events.push({ line: li, beat: bi, slot: si + 0.5, sound: 'kkwaeng', gueum: '' });
+        } else if (SOE_SOUND[t]) events.push({ line: li, beat: bi, slot: si, sound: SOE_SOUND[t], gueum: t });
       });
     });
   });
@@ -168,11 +176,13 @@ const round3 = (x) => Math.round(x * 1000) / 1000;
 // opts: { title, gut, beats, sub, bpm, janggu: [줄], soe: [줄], jing: [줄] | null }
 // 징 줄이 없으면 징 없음. 빠르기는 가락마다 정하지 않고 모두 90
 // 돌려줌: { json, errors }
-export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = [], soe = [], jing = null, source = '' }) {
+// rests: [{ afterLine, beats }] = 그 줄(1부터)을 친 뒤 노트 없이 쉬는 박 수
+export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = [], soe = [], jing = null, source = '', rests = [] }) {
   const structure = { beats, sub };
   const parsed = parseLines(janggu, structure);
   const errors = [...parsed.errors];
-  const at = (li, bi, si) => round3(li * beats + bi + si / sub);
+  const restBefore = (li) => rests.filter((r) => r.afterLine <= li).reduce((s, r) => s + r.beats, 0);
+  const at = (li, bi, si) => round3(li * beats + restBefore(li) + bi + si / sub);
 
   const jangguNotes = [];
   parsed.lines.forEach((line, li) => line.beats.forEach((b, bi) => {
@@ -180,7 +190,8 @@ export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = []
     b.events.forEach((e, si) => {
       if (!e) return;
       const tok = b.tokens[si];
-      const note = { beat: at(li, bi, si), lane: e.lane, gueum: e.grace ? tok + b.tokens[si + 1] : tok.replace(/[()]/g, '') };
+      const gueum = e.split ? '더더' : e.grace ? tok + b.tokens[si + 1] : tok.replace(/[()]/g, '');
+      const note = { beat: at(li, bi, si), lane: e.lane, gueum };
       if (e.grace) note.grace = { lane: e.grace };
       jangguNotes.push(note);
     });
@@ -203,7 +214,8 @@ export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = []
     bpm,
     beatsPerBar: beats,
     subdivision: sub,
-    length: janggu.length * beats,
+    length: janggu.length * beats + restBefore(janggu.length),
+    ...(rests.length ? { rests: rests.map((r) => ({ beat: r.afterLine * beats + restBefore(r.afterLine - 1), beats: r.beats })) } : {}),
     source,
     tracks: { janggu: jangguNotes, buk: [], kkwaenggwari: soeNotes, jing: jingNotes },
   };
@@ -211,8 +223,19 @@ export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = []
 }
 
 // 칸 표기 파일 내용 → 게임 JSON
+// "쉼: 1줄 뒤 2박" (여러 개면 쉼표로) → [{ afterLine: 1, beats: 2 }]
+function parseRests(v, errors) {
+  if (!v) return [];
+  return String(v).split(',').map((s) => {
+    const m = s.trim().match(/^(\d+)\s*줄\s*뒤\s*(\d+(?:\.\d+)?)\s*박$/);
+    if (!m) { errors.push(`쉼 "${s.trim()}" 을 읽지 못함 (예: 1줄 뒤 2박)`); return null; }
+    return { afterLine: Number(m[1]), beats: Number(m[2]) };
+  }).filter(Boolean);
+}
+
 export function gakboFileToJson(text, source = '') {
   const info = parseGakboFile(text);
+  const errors0 = [];
   const out = toGarakJson({
     title: info['가락'] || '',
     gut: info['굿'] || '',
@@ -222,7 +245,9 @@ export function gakboFileToJson(text, source = '') {
     soe: info.lines['쇠'] || [],
     jing: info.lines['징'] || null,
     source,
+    rests: parseRests(info['쉼'], errors0),
   });
+  out.errors.push(...errors0);
   // "상태: 후보" = 사람이 확인하기 전 (모델이 읽은 것). 게임에서 "후보" 표시
   if (info['상태'] === '후보') out.json = { ...out.json, candidate: true };
   // "쇠상태: 후보" = 장구는 확인했지만 쇠 줄은 아직. 게임에서 ★★★ 잠금
@@ -263,5 +288,5 @@ export function extractSoeLines(text) {
   return body
     .split(/\r?\n/)
     .map((l) => l.replace(/^[\s>*\-•]*(?:[0-9]+[.)]\s*|쇠\s*[:：]?\s*)?/, '').replace(/\*\*/g, '').trim())
-    .filter((l) => l && /^[갠갱깽개지땁딱0\s]+$/.test(l) && /\s/.test(l));
+    .filter((l) => l && /^[갠갱깽개지땁딱0\[\]\s]+$/.test(l) && /\s/.test(l));
 }

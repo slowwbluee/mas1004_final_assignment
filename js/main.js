@@ -124,10 +124,19 @@ function closeSheets() {
 }
 for (const d of document.querySelectorAll('[data-close]')) d.addEventListener('click', closeSheets);
 
+// 레슨 카드 속도 버튼에 보일 비율: 가락 하나짜리 레슨만 (휘모리 108 BPM 등)
+function tempoFactorOf(lesson) {
+  const ids = new Set(lesson.parts.map((p) => p.garak));
+  if (ids.size !== 1) return 1;
+  const f = course.tempo?.garak?.[[...ids][0]];
+  return typeof f === 'number' ? f : 1;
+}
+
 function openLessonSheet(lesson) {
   renderLessonSheet(el.sheetBody, lesson, {
     progress,
     speedKey,
+    tempoFactor: tempoFactorOf(lesson),
     onSpeed: (k) => { speedKey = k; localStorage.setItem(SPEED_KEY, k); },
     onStart: (level) => startLesson(lesson, level),
     onListen: () => listenBasic(lesson),
@@ -180,7 +189,7 @@ async function startLesson(lesson, level) {
     repeatAll: lesson.repeatAll,
     parts: lesson.parts.map((p) => ({ ...p, label: single ? lesson.title : (p.label || p.garakData?.title) })),
   };
-  const base = chartFromStage(stage, course.unknownRepeat);
+  const base = chartFromStage(stage, course.unknownRepeat, { tempo: course.tempo, pull: course.pull });
   begin({ lesson, level, guide: LEVELS[level].guide }, atSpeed(base, lesson.basic ? 'normal' : speedKey));
 }
 
@@ -262,7 +271,9 @@ function scheduleAccomp(t) {
 function showTitle(t) {
   const seg = chart.segments.find((s) => t < s.end) || chart.segments[chart.segments.length - 1];
   if (!seg) return;
-  const sub = seg.reps > 1 ? `${seg.rep} / ${seg.reps}${seg.repeatUnknown ? ' (횟수 미정)' : ''}` : '';
+  const inRest = (chart.rests || []).some((r) => t >= r.start && t < r.end);
+  const count = seg.reps > 1 ? `${seg.rep} / ${seg.reps}${seg.repeatUnknown ? ' (횟수 미정)' : ''}` : '';
+  const sub = inRest ? `${count ? count + ' · ' : ''}쉼` : count;
   const key = seg.label + '|' + sub;
   if (key === lastTitle) return;
   lastTitle = key;

@@ -12,6 +12,29 @@
     "이음새는 '전체' 레슨에서 1번만 침 (추정, 바꾸려면 repeat 수정). 풍류 이음새2는 두 줄을 2번 (사용자 확인)"
   ],
   "unknownRepeat": 4,
+  "tempo": {
+    "_설명": [
+      "가락별 빠르기 비율: 레슨 카드에서 고른 속도(느리게·보통·빠르게)에 곱함. 적지 않은 가락은 1",
+      "\"ramp\" = 이음새: 앞 가락 빠르기에서 다음 가락 빠르기로 이음새 전체에 걸쳐 조금씩 바뀜",
+      "rampBeats: 비율이 다른 두 가락이 바로 붙을 때, 앞 가락 끝 몇 박 동안 다음 빠르기로 바뀌는지"
+    ],
+    "rampBeats": 4,
+    "garak": {
+      "naeneun-hwimori": 1.2,
+      "naeneun-ieumsae-2": "ramp",
+      "pungryu-ieumsae-1": "ramp",
+      "pungryu-neurin": 0.7,
+      "pungryu-banpungryu": 0.8,
+      "pungryu-ieumsae-2": "ramp",
+      "pungryu-ppareun-gaenjigaeng": 1.1,
+      "pungryu-ieumsae-3": "ramp",
+      "pungryu-hwimori": 1.2
+    }
+  },
+  "pull": {
+    "_설명": "당김: 가락 id → { 박 번호(1부터, 쉼 뺀 한 바퀴 기준): 비율 }. 그 박 안의 칸 간격을 비율만큼 줄여 뒤 칸들을 앞으로 당김 (0.3 = 30% 짧게)",
+    "pungryu-ppareun-gaenjigaeng": { "3": 0.3, "4": 0.3 }
+  },
   "units": [
     {
       "id": "basics",

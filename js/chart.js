@@ -2,10 +2,10 @@
 // 레슨 = 가락 여러 개를 순서·반복 횟수대로 이어 붙인 것 (data/course.json, js/course.js)
 
 const LANES = ['left', 'right', 'both', 'cross', 'crossboth']; // crossboth = (덩)
-const GRACE_LANES = ['left', 'right', 'cross']; // 꾸밈음은 한쪽 터치
+const GRACE_LANES = ['left', 'right', 'cross', 'any']; // 꾸밈음은 한쪽 터치. any = [더더] 의 둘째 덩 (아무 쪽)
 const SOE_SOUNDS = ['kkwaeng', 'ji'];
 
-export const BASE_BPM = 90;  // 빠르기는 가락마다 정하지 않고 모두 90 (느리게·빠르게는 atSpeed)
+export const BASE_BPM = 90;  // 기준 빠르기. 가락별 비율(course.json tempo)과 느리게·빠르게(atSpeed)를 곱한다
 const PLAY_JING = false;     // 징은 지금 반주에서 뺌 (장구 + 쇠만)
 
 export const garakUrl = (id) => `data/garak/${id}.json`;
@@ -20,70 +20,161 @@ async function fetchJson(url) {
   return res.json();
 }
 
-// 가락 JSON 검사 + 박을 소박 칸에 맞추기
-function checkGarak(data, name = '') {
+// 가락 JSON 검사 + 박을 반 칸 단위에 맞추기 + 당김 적용
+// pull: { "3": 0.3 } = 3번째 박 안의 칸 간격을 30% 줄여 앞으로 당김 (박 번호는 쉼을 뺀 가락 한 바퀴 기준, 1부터)
+function checkGarak(data, name = '', pull = null) {
   const sub = data.subdivision || 1;
-  const snap = (b) => Math.round(b * sub) / sub; // 2.667 같은 소수를 가장 가까운 소박 칸에
+  const snap = (b) => Math.round(b * sub * 2) / (sub * 2); // 2.667 같은 소수를 가장 가까운 반 칸에 ([갠갠] 은 반 칸)
+  const rests = (data.rests || []).map((r) => ({ beat: r.beat, beats: r.beats }));
+  // 쉼을 뺀 박 위치 (마디·박 번호용)
+  const musicBeat = (b) => b - rests.reduce((s, r) => s + (b >= r.beat + r.beats ? r.beats : b > r.beat ? b - r.beat : 0), 0);
+  const pulled = (b) => {
+    if (!pull) return b;
+    const m = musicBeat(b);
+    const p = pull[String(Math.floor(m + 1e-6) + 1)];
+    if (!p) return b;
+    const whole = Math.floor(b + 1e-6);
+    return whole + (b - whole) * (1 - p);
+  };
   const tracks = data.tracks || {};
   const janggu = (tracks.janggu || []).map((n, i) => {
     if (!LANES.includes(n.lane)) throw new Error(`${name} ${i}번째 노트의 lane 값이 이상해요: ${n.lane}`);
     if (n.grace && !GRACE_LANES.includes(n.grace.lane)) throw new Error(`${name} ${i}번째 노트의 꾸밈음 lane 값이 이상해요: ${n.grace.lane}`);
-    return { beat: snap(n.beat), lane: n.lane, gueum: n.gueum || '', grace: n.grace ? { lane: n.grace.lane } : null };
+    const beat = snap(n.beat);
+    return { beat, playBeat: pulled(beat), lane: n.lane, gueum: n.gueum || '', grace: n.grace ? { lane: n.grace.lane } : null };
   });
   const soe = (tracks.kkwaenggwari || [])
     .filter((n) => SOE_SOUNDS.includes(n.sound))
-    .map((n) => ({ beat: snap(n.beat), kind: n.sound }));
-  const jing = PLAY_JING ? (tracks.jing || []).map((n) => ({ beat: snap(n.beat), kind: 'jing' })) : [];
+    .map((n) => { const beat = snap(n.beat); return { beat, playBeat: pulled(beat), kind: n.sound }; });
+  const jing = PLAY_JING ? (tracks.jing || []).map((n) => ({ beat: snap(n.beat), playBeat: snap(n.beat), kind: 'jing' })) : [];
   const lastBeat = Math.max(0, ...janggu.map((n) => n.beat), ...soe.map((n) => n.beat));
   const length = data.length || (Math.floor(lastBeat / data.beatsPerBar) + 1) * data.beatsPerBar;
-  return { title: data.title, bpm: BASE_BPM, beatsPerBar: data.beatsPerBar, subdivision: sub, length, janggu, accomp: [...soe, ...jing] };
+  return { title: data.title, beatsPerBar: data.beatsPerBar, subdivision: sub, length, janggu, accomp: [...soe, ...jing], rests, musicBeat };
 }
 
-// parts: [{ garak (검사한 것), repeat, label, repeatUnknown }] 를 이어 붙여 차트 하나로
-function compose(title, parts) {
+// 빠르기 지도: 박(전체 차트 기준) → 빠르기 비율. 구간마다 비율이 f0 → f1 로 고르게 바뀜
+// blocks: [{ start, len, spec }] (spec = 숫자 비율 | 'ramp')
+// - 숫자: 그 비율 그대로. 다음 블록 비율이 다르면 이 블록 끝 rampBeats 박 동안 다음 비율로 바뀜
+// - 'ramp' (이음새): 앞 블록 비율 → 다음 블록 비율로 블록 전체에 걸쳐 바뀜 (없으면 1)
+function buildTempo(blocks, rampBeats) {
+  const segs = [];
+  const nextFixed = (i) => {
+    for (let j = i + 1; j < blocks.length; j++) if (typeof blocks[j].spec === 'number') return blocks[j].spec;
+    return null;
+  };
+  blocks.forEach((b, i) => {
+    const end = b.start + b.len;
+    const prev = segs.length ? segs[segs.length - 1].f1 : 1;
+    if (typeof b.spec !== 'number') {
+      const to = nextFixed(i) ?? prev;
+      segs.push({ b0: b.start, b1: end, f0: prev, f1: to });
+      return;
+    }
+    const f = b.spec;
+    const next = i + 1 < blocks.length && typeof blocks[i + 1].spec === 'number' ? blocks[i + 1].spec : null;
+    if (next !== null && next !== f && rampBeats > 0) {
+      const r = Math.min(rampBeats, b.len);
+      if (b.len > r) segs.push({ b0: b.start, b1: end - r, f0: f, f1: f });
+      segs.push({ b0: end - r, b1: end, f0: f, f1: next });
+    } else {
+      segs.push({ b0: b.start, b1: end, f0: f, f1: f });
+    }
+  });
+  // 박 → 초 (BASE_BPM 기준). 비율이 고르게 바뀌는 구간은 적분: ∫ spb / f(b) db
+  const spb = 60 / BASE_BPM;
+  const startTimes = [];
+  let acc = 0;
+  const span = (sg, x) => {
+    const L = sg.b1 - sg.b0;
+    const d = x - sg.b0;
+    if (Math.abs(sg.f1 - sg.f0) < 1e-9 || L <= 0) return (d * spb) / sg.f0;
+    const k = (sg.f1 - sg.f0) / L;
+    return (spb / k) * Math.log((sg.f0 + k * d) / sg.f0);
+  };
+  for (const sg of segs) {
+    startTimes.push(acc);
+    acc += span(sg, sg.b1);
+  }
+  const find = (b) => {
+    let i = segs.findIndex((sg) => b < sg.b1);
+    return i < 0 ? segs.length - 1 : i;
+  };
+  return {
+    timeAt(b) {
+      const i = find(b);
+      return startTimes[i] + span(segs[i], b);
+    },
+    factorAt(b) {
+      const sg = segs[find(b)];
+      const L = sg.b1 - sg.b0;
+      return L > 0 ? sg.f0 + (sg.f1 - sg.f0) * Math.min(1, Math.max(0, (b - sg.b0) / L)) : sg.f0;
+    },
+  };
+}
+
+// parts: [{ garak (검사한 것), repeat, label, repeatUnknown, tempo }] 를 이어 붙여 차트 하나로
+function compose(title, parts, rampBeats = 0) {
   const notes = [];
   const accomp = [];
-  const beats = [];    // 박 선: { baseTime, isBar }
-  const segments = []; // 지금 치는 부분 표시용: { label, rep, reps, repeatUnknown, start, end }
-  let beatOffset = 0;
-  let timeOffset = 0;
-  let barOffset = 0;
+  const beats = [];    // 박 선: { baseTime, isBar, isRest }
+  const segments = []; // 지금 치는 부분 표시용: { label, rep, reps, repeatUnknown, bpm, start, end }
+  const rests = [];    // 쉬는 구간: { start, end }
 
+  // 빠르기 지도는 전체 박 배치를 알아야 만들 수 있음
+  let pos0 = 0;
+  const blocks = parts.map((p) => {
+    const b = { start: pos0, len: p.garak.length * p.repeat, spec: p.tempo ?? 1 };
+    pos0 += b.len;
+    return b;
+  });
+  const tempo = buildTempo(blocks, rampBeats);
+
+  let beatOffset = 0;
+  let barOffset = 0;
   for (const part of parts) {
     const g = part.garak;
-    const bpm = g.bpm;
-    const spb = 60 / bpm;
     for (let rep = 1; rep <= part.repeat; rep++) {
-      const at = (b) => timeOffset + b * spb;
+      const at = (b) => tempo.timeAt(beatOffset + b);
       for (const n of g.janggu) {
-        const slots = Math.round(n.beat * g.subdivision);
-        const beatIn = Math.floor(slots / g.subdivision);
-        const pos = `${barOffset + Math.floor(beatIn / g.beatsPerBar) + 1}-${(beatIn % g.beatsPerBar) + 1}-${slots % g.subdivision}`;
-        notes.push({ ...n, beat: beatOffset + n.beat, baseTime: at(n.beat), pos });
+        const mb = g.musicBeat(n.beat);
+        const slots = Math.round(mb * g.subdivision * 2) / 2;
+        const beatIn = Math.floor(slots / g.subdivision + 1e-6);
+        const slot = slots - beatIn * g.subdivision;
+        const pos = `${barOffset + Math.floor(beatIn / g.beatsPerBar) + 1}-${(beatIn % g.beatsPerBar) + 1}-${slot}`;
+        notes.push({ ...n, beat: beatOffset + n.beat, baseTime: at(n.playBeat), pos });
       }
-      for (const a of g.accomp) accomp.push({ ...a, baseTime: at(a.beat) });
-      for (let b = 0; b < g.length; b++) beats.push({ baseTime: at(b), isBar: b % g.beatsPerBar === 0 });
-      segments.push({ label: part.label || g.title, rep, reps: part.repeat, repeatUnknown: part.repeatUnknown, bpm, start: at(0), end: at(g.length) });
+      for (const a of g.accomp) accomp.push({ ...a, baseTime: at(a.playBeat) });
+      for (let b = 0; b < g.length; b++) {
+        const isRest = g.rests.some((r) => b >= r.beat && b < r.beat + r.beats);
+        const mb = g.musicBeat(b);
+        beats.push({ baseTime: at(b), isBar: !isRest && Math.abs(mb % g.beatsPerBar) < 1e-6, isRest });
+      }
+      for (const r of g.rests) rests.push({ start: at(r.beat), end: at(r.beat + r.beats) });
+      segments.push({
+        label: part.label || g.title, rep, reps: part.repeat, repeatUnknown: part.repeatUnknown,
+        bpm: Math.round(BASE_BPM * tempo.factorAt(beatOffset)), start: at(0), end: at(g.length),
+      });
       beatOffset += g.length;
-      barOffset += Math.ceil(g.length / g.beatsPerBar);
-      timeOffset = at(g.length);
+      barOffset += Math.ceil(g.musicBeat(g.length) / g.beatsPerBar);
     }
   }
-  beats.push({ baseTime: timeOffset, isBar: true });
+  const endTime = tempo.timeAt(beatOffset);
+  beats.push({ baseTime: endTime, isBar: true, isRest: false });
   notes.sort((a, b) => a.baseTime - b.baseTime);
   accomp.sort((a, b) => a.baseTime - b.baseTime);
 
   const first = parts[0].garak;
   return {
     title,
-    bpm: first.bpm,
+    bpm: segments[0]?.bpm || BASE_BPM,
     beatsPerBar: first.beatsPerBar,
     subdivision: first.subdivision,
-    endTime: timeOffset,
+    endTime,
     notes,
     accomp,
     beats,
     segments,
+    rests,
   };
 }
 
@@ -97,22 +188,25 @@ export async function loadChart(url, repeat = 1) {
   return chartFromGarak(await fetchJson(url), repeat);
 }
 
-// 레슨 하나 → 차트 (칸 표기 없는 가락은 건너뜀). stage: { title, parts: [{ garakData, repeat, label }], repeatAll }
-export function chartFromStage(stage, unknownRepeat) {
+// 레슨 하나 → 차트 (칸 표기 없는 가락은 건너뜀). stage: { title, parts: [{ garak, garakData, repeat, label }], repeatAll }
+// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } } } (data/course.json)
+export function chartFromStage(stage, unknownRepeat, opts = {}) {
+  const tempoOf = opts.tempo?.garak || {};
   const once = stage.parts
     .filter((p) => p.garakData)
     .map((p) => {
-      const garak = checkGarak(p.garakData, p.garak);
+      const garak = checkGarak(p.garakData, p.garak, opts.pull?.[p.garak]);
       return {
         garak,
         repeat: p.repeat ?? unknownRepeat,
         repeatUnknown: p.repeat == null,
         label: p.label || garak.title,
+        tempo: tempoOf[p.garak] ?? 1,
       };
     });
   if (!once.length) throw new Error(`${stage.title}: 칠 수 있는 가락이 아직 없어요`);
   const parts = Array.from({ length: stage.repeatAll || 1 }, () => once).flat();
-  return compose(stage.title, parts);
+  return compose(stage.title, parts, opts.tempo?.rampBeats ?? 0);
 }
 
 // 속도 적용: 박(beat)은 그대로 두고 시각(초)만 다시 계산한다 (모든 BPM 에 같은 비율).
@@ -138,5 +232,6 @@ export function atSpeed(chart, speedKey) {
     accomp: chart.accomp.map((a) => ({ ...a, time: t(a.baseTime) })),
     beats: chart.beats.map((b) => ({ ...b, time: t(b.baseTime) })),
     segments: chart.segments.map((s) => ({ ...s, bpm: Math.round(s.bpm * f), start: t(s.start), end: t(s.end) })),
+    rests: chart.rests.map((r) => ({ start: t(r.start), end: t(r.end) })),
   };
 }

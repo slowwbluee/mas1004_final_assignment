@@ -69,7 +69,7 @@ export async function loadCourse() {
     }));
     return { ...u, lessons };
   }));
-  return { units, unknownRepeat: config.unknownRepeat || 1 };
+  return { units, unknownRepeat: config.unknownRepeat || 1, tempo: config.tempo || {}, pull: config.pull || {} };
 }
 
 // ---- 진행 상황 (폰에 저장) ----

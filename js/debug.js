@@ -105,6 +105,10 @@ export function createDebug(panel, checkbox) {
         push(`${head} ${ms(info.offset)} 대기${since}${extra}`, 'dim');
         return;
       }
+      if (info.status === 'absorbed') {
+        push(`${s} ${name(n)} 둘째 덩 반대손 (흘림)${since}${extra}`, 'dim');
+        return;
+      }
       if (info.grace === 'hit') {
         push(`${s} ${name(n)} 꾸밈음 덩뒤${Math.round(info.graceDelay * 1000)} → ${label[info.result]}${since}${extra}`, info.result);
         return;

@@ -11,6 +11,7 @@ const COLORS = {
   right: '#b3412f',
   both: '#6e3b63',
   cross: '#b3412f', // 누를 곳(열편)과 같은 색. 궁채라는 건 마름모 모양으로 표시
+  any: '#6e3b63', // [더더] 의 둘째 덩 꼬리 (아무 쪽): 덩 색
   crossboth: '#b3412f', // (덩): 오른쪽 하나로 치므로 열편 색, 덩 크기 + → 표시
   miss: '#b5a08a',
   missText: '#b3412f',
@@ -74,6 +75,20 @@ export function createRenderer(canvas) {
       g.moveTo(x, laneY - r * 2);
       g.lineTo(x, laneY + r * 2);
       g.stroke();
+    }
+
+    // 쉬는 구간: 옅은 띠 + "쉼" (박 선은 그대로 지나감)
+    for (const rest of chart.rests || []) {
+      const x0 = xOf(rest.start);
+      const x1 = xOf(rest.end);
+      if (x1 < 0 || x0 > w) continue;
+      g.fillStyle = 'rgba(122,78,45,0.10)';
+      g.fillRect(x0, laneY - r * 2, x1 - x0, r * 4);
+      g.fillStyle = 'rgba(122,78,45,0.55)';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.font = `${Math.round(r * 1.5)}px ${TITLE_FONT}`;
+      g.fillText('쉼', (x0 + x1) / 2, laneY);
     }
 
     // 판정선

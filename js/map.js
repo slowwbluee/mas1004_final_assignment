@@ -181,7 +181,7 @@ export function renderLessonSheet(body, lesson, ctx) {
   }).join('');
 
   const chips = Object.entries(SPEEDS).map(([k, s]) =>
-    `<button type="button" data-speed="${k}"${k === ctx.speedKey ? ' class="selected"' : ''}>${s.label}<small>${Math.round(BASE_BPM * s.factor)} BPM</small></button>`).join('');
+    `<button type="button" data-speed="${k}"${k === ctx.speedKey ? ' class="selected"' : ''}>${s.label}<small>${Math.round(BASE_BPM * (ctx.tempoFactor || 1) * s.factor)} BPM</small></button>`).join('');
 
   const order = lesson.parts.length > 1
     ? `<div class="sub">${lesson.parts.map((p) => esc(p.label || p.garakData?.title)).join(' → ')}</div>` : '';
