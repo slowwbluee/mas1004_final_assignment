@@ -56,7 +56,6 @@ $('load-gakbo').addEventListener('change', (e) => {
   $('gut').value = info['굿'] || '';
   $('beats').value = info['박'] || 4;
   $('sub').value = info['소박'] || 3;
-  $('bpm').value = info['BPM'] || 90;
   $('janggu').value = (info.lines['장구'] || []).join('\n');
   $('soe').value = (info.lines['쇠'] || []).join('\n');
   $('jing').value = (info.lines['징'] || []).join('\n');
@@ -292,14 +291,14 @@ function update() {
   const janggu = textLines('janggu');
   const title = $('section').value.trim() || '이름 없는 가락';
   const { json, errors } = toGarakJson({
-    title, gut: $('gut').value.trim(), ...s, bpm: Number($('bpm').value) || 90,
+    title, gut: $('gut').value.trim(), ...s,
     janggu, soe: textLines('soe'), jing: textLines('jing'),
     source: $('file-id').value ? `data/gakbo/${$('file-id').value}.txt` : '',
   });
   if (!janggu.length) errors.unshift('장구 칸 표기가 비어 있어요');
   current = {
     json, errors,
-    gakbo: toGakboFile({ title, gut: $('gut').value.trim(), ...s, bpm: Number($('bpm').value) || 90, janggu, soe: textLines('soe'), jing: textLines('jing'), note: '변환 도구로 만듦, 사람이 확인' }),
+    gakbo: toGakboFile({ title, gut: $('gut').value.trim(), ...s, janggu, soe: textLines('soe'), jing: textLines('jing'), note: '변환 도구로 만듦, 사람이 확인' }),
   };
 
   // 검사 결과
@@ -311,7 +310,7 @@ function update() {
     const count = (f) => n.filter(f).length;
     html = `<p class="good">✓ 통과: ${janggu.length}줄 × ${s.beats}박 × ${s.sub}칸 = ${json.length}박</p>
       <p>장구 노트 ${n.length}개 (덩 ${count((x) => x.lane === 'both' && !x.grace)} · 더궁 ${count((x) => x.grace)} · 쿵 ${count((x) => x.lane === 'left')} · 따 ${count((x) => x.lane === 'right')} · 넘겨치기 ${count((x) => x.lane === 'cross')}),
-      쇠 ${json.tracks.kkwaenggwari.length}개, 징 ${json.tracks.jing.length}개${json.jingNote ? ' (임시 자리)' : ''}</p>`;
+      쇠 ${json.tracks.kkwaenggwari.length}개${json.tracks.jing.length ? `, 징 ${json.tracks.jing.length}개 (게임에서는 안 냄)` : ''}</p>`;
   }
   // 사람이 고친 박 수 (모델 답과 비교)
   if (modelAnswer) {
@@ -326,7 +325,7 @@ function update() {
   $('play-btn').disabled = $('save-btn').disabled = errors.length > 0;
 }
 
-for (const id of ['janggu', 'soe', 'jing', 'beats', 'sub', 'bpm', 'section', 'gut', 'file-id']) $(id).addEventListener('input', update);
+for (const id of ['janggu', 'soe', 'jing', 'beats', 'sub', 'section', 'gut', 'file-id']) $(id).addEventListener('input', update);
 
 // ---------- 7. 플레이·저장 ----------
 $('play-btn').addEventListener('click', () => {

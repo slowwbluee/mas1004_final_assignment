@@ -5,6 +5,9 @@ const LANES = ['left', 'right', 'both', 'cross'];
 const GRACE_LANES = ['left', 'right', 'cross']; // 꾸밈음은 한쪽 터치
 const SOE_SOUNDS = ['kkwaeng', 'ji'];
 
+export const BASE_BPM = 90;  // 빠르기는 가락마다 정하지 않고 모두 90 (느리게·빠르게는 atSpeed)
+const PLAY_JING = false;     // 징은 지금 반주에서 뺌 (장구 + 쇠만)
+
 export const STAGES_URL = 'data/stages.json';
 export const garakUrl = (id) => `data/garak/${id}.json`;
 
@@ -31,13 +34,13 @@ function checkGarak(data, name = '') {
   const soe = (tracks.kkwaenggwari || [])
     .filter((n) => SOE_SOUNDS.includes(n.sound))
     .map((n) => ({ beat: snap(n.beat), kind: n.sound }));
-  const jing = (tracks.jing || []).map((n) => ({ beat: snap(n.beat), kind: 'jing' }));
+  const jing = PLAY_JING ? (tracks.jing || []).map((n) => ({ beat: snap(n.beat), kind: 'jing' })) : [];
   const lastBeat = Math.max(0, ...janggu.map((n) => n.beat), ...soe.map((n) => n.beat));
   const length = data.length || (Math.floor(lastBeat / data.beatsPerBar) + 1) * data.beatsPerBar;
-  return { title: data.title, bpm: data.bpm, beatsPerBar: data.beatsPerBar, subdivision: sub, length, janggu, accomp: [...soe, ...jing] };
+  return { title: data.title, bpm: BASE_BPM, beatsPerBar: data.beatsPerBar, subdivision: sub, length, janggu, accomp: [...soe, ...jing] };
 }
 
-// parts: [{ garak (검사한 것), repeat, bpm?, label, repeatUnknown }] 를 이어 붙여 차트 하나로
+// parts: [{ garak (검사한 것), repeat, label, repeatUnknown }] 를 이어 붙여 차트 하나로
 function compose(title, parts) {
   const notes = [];
   const accomp = [];
@@ -49,7 +52,7 @@ function compose(title, parts) {
 
   for (const part of parts) {
     const g = part.garak;
-    const bpm = part.bpm || g.bpm;
+    const bpm = g.bpm;
     const spb = 60 / bpm;
     for (let rep = 1; rep <= part.repeat; rep++) {
       const at = (b) => timeOffset + b * spb;
@@ -74,7 +77,7 @@ function compose(title, parts) {
   const first = parts[0].garak;
   return {
     title,
-    bpm: parts[0].bpm || first.bpm,
+    bpm: first.bpm,
     beatsPerBar: first.beatsPerBar,
     subdivision: first.subdivision,
     endTime: timeOffset,
@@ -122,7 +125,6 @@ export function chartFromStage(stage, unknownRepeat) {
         garak,
         repeat: p.repeat ?? unknownRepeat,
         repeatUnknown: p.repeat == null,
-        bpm: p.bpm,
         label: p.label || garak.title,
       };
     });

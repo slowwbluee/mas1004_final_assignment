@@ -6,7 +6,6 @@
   "subdivision": 3,
   "length": 4,
   "source": "data/gakbo/naeneun-hwimori.txt",
-  "jingNote": "징 자리는 임시 (줄마다 첫 칸)",
   "tracks": {
     "janggu": [
       {"beat": 0, "lane": "both", "gueum": "덩"},
@@ -26,8 +25,6 @@
       {"beat": 3, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 3.667, "sound": "ji", "gueum": "지"}
     ],
-    "jing": [
-      {"beat": 0}
-    ]
+    "jing": []
   }
 }

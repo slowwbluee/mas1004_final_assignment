@@ -164,7 +164,7 @@ const round3 = (x) => Math.round(x * 1000) / 1000;
 
 // 칸 표기 → 게임 JSON (CLAUDE.md "노트 데이터" 형식)
 // opts: { title, gut, beats, sub, bpm, janggu: [줄], soe: [줄], jing: [줄] | null }
-// 징 줄이 없으면 줄(장단)마다 첫 칸에 징 하나 (임시)
+// 징 줄이 없으면 징 없음. 빠르기는 가락마다 정하지 않고 모두 90
 // 돌려줌: { json, errors }
 export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = [], soe = [], jing = null, source = '' }) {
   const structure = { beats, sub };
@@ -188,14 +188,11 @@ export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = []
   errors.push(...soeParsed.errors);
   const soeNotes = soeParsed.events.map((e) => ({ beat: at(e.line, e.beat, e.slot), sound: e.sound, gueum: e.gueum }));
 
-  let jingNotes;
+  const jingNotes = [];
   if (jing && jing.length) {
-    jingNotes = [];
     jing.forEach((raw, li) => raw.trim().split(/\s+/).forEach((b, bi) => {
       [...b].forEach((ch, si) => { if (ch === '징') jingNotes.push({ beat: at(li, bi, si) }); });
     }));
-  } else {
-    jingNotes = janggu.map((_, li) => ({ beat: li * beats }));
   }
 
   const json = {
@@ -208,7 +205,6 @@ export function toGarakJson({ title, gut = '', beats, sub, bpm = 90, janggu = []
     source,
     tracks: { janggu: jangguNotes, buk: [], kkwaenggwari: soeNotes, jing: jingNotes },
   };
-  if (!jing || !jing.length) json.jingNote = '징 자리는 임시 (줄마다 첫 칸)';
   return { json, errors };
 }
 
@@ -220,7 +216,6 @@ export function gakboFileToJson(text, source = '') {
     gut: info['굿'] || '',
     beats: info['박'],
     sub: info['소박'],
-    bpm: info['BPM'] || 90,
     janggu: info.lines['장구'] || [],
     soe: info.lines['쇠'] || [],
     jing: info.lines['징'] || null,
@@ -229,14 +224,13 @@ export function gakboFileToJson(text, source = '') {
 }
 
 // 게임 JSON 쪽 정보 → 칸 표기 파일 내용
-export function toGakboFile({ title, gut, beats, sub, bpm, janggu, soe = [], jing = [], note = '' }) {
+export function toGakboFile({ title, gut, beats, sub, janggu, soe = [], jing = [], note = '' }) {
   return [
     `# 칸 표기: ${gut ? gut + ' ' : ''}"${title}"${note ? ' — ' + note : ''}`,
     `가락: ${title}`,
     ...(gut ? [`굿: ${gut}`] : []),
     `박: ${beats}`,
     `소박: ${sub}`,
-    ...(bpm ? [`BPM: ${bpm}`] : []),
     '장구:',
     ...janggu.map((l) => '  ' + l.trim()),
     '쇠:',

@@ -1,0 +1,179 @@
+{
+  "section": "5. 느린 갠지갱",
+  "structure": {
+    "beats": 4,
+    "sub": 3
+  },
+  "models": [
+    "gpt-6.2-sol",
+    "claude-sonnet-5-5"
+  ],
+  "runs": 3,
+  "image": "naeneun.jpg",
+  "date": "2026-12-10",
+  "golden": null,
+  "jobs": [
+    {
+      "model": "gpt-6.2-sol",
+      "run": 1,
+      "text": "```\n덩00 따쿵0 (쿵)00 따(쿵)0\n```",
+      "ms": 4025,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 2022,
+        "total_tokens": 2047,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 2019,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "lines": [
+        "덩00 따쿵0 (쿵)00 따(쿵)0"
+      ],
+      "errors": []
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "run": 2,
+      "text": "```\n덩00 따쿵0 (쿵)00 따(쿵)0\n```",
+      "ms": 3936,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 2022,
+        "total_tokens": 2047,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 2019,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "lines": [
+        "덩00 따쿵0 (쿵)00 따(쿵)0"
+      ],
+      "errors": []
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "run": 3,
+      "text": "```\n덩00 따쿵0 (쿵)00 따(쿵)0\n```",
+      "ms": 3785,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 2022,
+        "total_tokens": 2047,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 2019,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "lines": [
+        "덩00 따쿵0 (쿵)00 따(쿵)0"
+      ],
+      "errors": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": 1,
+      "text": "```\n덩00 따쿵0 (쿵)00 따(쿵)0\n```",
+      "ms": 10007,
+      "usage": {
+        "prompt_tokens": 2463,
+        "completion_tokens": 797,
+        "total_tokens": 3260,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "lines": [
+        "덩00 따쿵0 (쿵)00 따(쿵)0"
+      ],
+      "errors": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": 2,
+      "text": "```\n덩00 따쿵0 (쿵)00 따(쿵)0\n```",
+      "ms": 11695,
+      "usage": {
+        "prompt_tokens": 2463,
+        "completion_tokens": 1033,
+        "total_tokens": 3496,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "lines": [
+        "덩00 따쿵0 (쿵)00 따(쿵)0"
+      ],
+      "errors": []
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "run": 3,
+      "text": "```\n덩00 따쿵0 (쿵)00 따쿵0\n```",
+      "ms": 7613,
+      "usage": {
+        "prompt_tokens": 2463,
+        "completion_tokens": 533,
+        "total_tokens": 2996,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "lines": [
+        "덩00 따쿵0 (쿵)00 따쿵0"
+      ],
+      "errors": []
+    }
+  ],
+  "perModel": [
+    {
+      "model": "gpt-6.2-sol",
+      "distinct": 1,
+      "consistent": true,
+      "avgSec": 3.9,
+      "errors": 0,
+      "accuracy": null
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "distinct": 2,
+      "consistent": false,
+      "avgSec": 9.8,
+      "errors": 0,
+      "accuracy": null
+    }
+  ]
+}

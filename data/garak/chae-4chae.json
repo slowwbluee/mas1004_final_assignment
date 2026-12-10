@@ -6,7 +6,6 @@
   "subdivision": 3,
   "length": 12,
   "source": "data/gakbo/chae-4chae.txt",
-  "jingNote": "징 자리는 임시 (줄마다 첫 칸)",
   "tracks": {
     "janggu": [
       {"beat": 0, "lane": "both", "gueum": "덩"},
@@ -32,10 +31,6 @@
     ],
     "buk": [],
     "kkwaenggwari": [],
-    "jing": [
-      {"beat": 0},
-      {"beat": 4},
-      {"beat": 8}
-    ]
+    "jing": []
   }
 }

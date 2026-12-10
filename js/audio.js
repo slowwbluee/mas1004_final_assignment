@@ -3,7 +3,7 @@
 let ctx = null;
 
 // 소리 종류: 'left' = 궁편(쿵), 'right' = 열편(따), 'both' = 덩, 'cross' = 넘겨치기, 'miss' = 틀림
-//           'kkwaeng' = 쇠 치는 소리(갠), 'ji' = 쇠 막는 소리(지), 'jing' = 징 (아직 합성)
+//           'kkwaeng' = 쇠 치는 소리(갠), 'ji' = 쇠 막는 소리(지), 'jing' = 징 (합성, 지금은 반주에서 뺌: chart.js PLAY_JING)
 // 녹음 파일: 동아리에서 녹음한 소리 (앞뒤 공백 자르고 크기 맞춤)
 const SOUND_FILES = {
   left: 'sounds/gung.wav',
