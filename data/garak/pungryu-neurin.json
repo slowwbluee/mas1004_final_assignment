@@ -4,13 +4,7 @@
   "bpm": 90,
   "beatsPerBar": 4,
   "subdivision": 3,
-  "length": 8.333,
-  "rests": [
-    {
-      "beat": 4,
-      "beats": 0.333
-    }
-  ],
+  "length": 8,
   "source": "data/gakbo/pungryu-neurin.txt",
   "tracks": {
     "janggu": [
@@ -23,15 +17,15 @@
       {"beat": 2.667, "lane": "right", "gueum": "따"},
       {"beat": 3, "lane": "cross", "gueum": "쿵"},
       {"beat": 3.667, "lane": "right", "gueum": "따"},
-      {"beat": 4.333, "lane": "both", "gueum": "덩"},
-      {"beat": 5, "lane": "right", "gueum": "따"},
-      {"beat": 5.333, "lane": "left", "gueum": "쿵"},
-      {"beat": 5.667, "lane": "right", "gueum": "따"},
-      {"beat": 6, "lane": "left", "gueum": "쿵"},
-      {"beat": 6.333, "lane": "both", "gueum": "덩"},
-      {"beat": 7, "lane": "right", "gueum": "따"},
-      {"beat": 7.333, "lane": "cross", "gueum": "쿵"},
-      {"beat": 8, "lane": "right", "gueum": "따"}
+      {"beat": 4, "lane": "both", "gueum": "덩"},
+      {"beat": 4.667, "lane": "right", "gueum": "따"},
+      {"beat": 5, "lane": "left", "gueum": "쿵"},
+      {"beat": 5.333, "lane": "right", "gueum": "따"},
+      {"beat": 5.667, "lane": "left", "gueum": "쿵"},
+      {"beat": 6, "lane": "both", "gueum": "덩"},
+      {"beat": 6.667, "lane": "right", "gueum": "따"},
+      {"beat": 7, "lane": "cross", "gueum": "쿵"},
+      {"beat": 7.667, "lane": "right", "gueum": "따"}
     ],
     "buk": [],
     "kkwaenggwari": [
@@ -45,15 +39,15 @@
       {"beat": 2.667, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 3, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 3.667, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 4.333, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 5, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 4, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 4.667, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 5.333, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 5.667, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 6, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 6.333, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 6.667, "sound": "ji", "gueum": "지"},
+      {"beat": 6.333, "sound": "ji", "gueum": "지"},
+      {"beat": 6.667, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 7, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 7.333, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 8, "sound": "kkwaeng", "gueum": "갠"}
+      {"beat": 7.667, "sound": "kkwaeng", "gueum": "갠"}
     ],
     "jing": []
   }
