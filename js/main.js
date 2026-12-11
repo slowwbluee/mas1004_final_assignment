@@ -19,6 +19,7 @@ const OUTRO_SEC = 1.2;   // 마지막 노트 뒤 결과 화면까지
 const ACCOMP_AHEAD = 0.3; // 반주는 이만큼 앞서 Web Audio 에 예약 (프레임이 늦어도 박이 안 밀림)
 const SPEED_KEY = 'pungmul.speed';
 const MISS_KEY = 'pungmul.missSound';
+const LAST_KEY = 'pungmul.lastLesson'; // 마지막으로 친 레슨: 지도로 돌아오면 그 자리로 스크롤
 let pungiAt = null; // 풍이가 있던 레슨 (다음에 지도를 그릴 때 날아올 출발점)
 const OFFSET_KEY = 'pungmul.offset'; // 타이밍 보정값 (ms). 판정 시각에서 뺀다
 const PREVIEW_KEY = 'pungmul.preview'; // 변환 도구의 "바로 플레이"가 여기에 가락 JSON 을 넣음
@@ -110,8 +111,11 @@ function showMap() {
   const curId = node?.dataset.lesson || null;
   const fromId = pungiAt && pungiAt !== curId && states[pungiAt] === 'done' ? pungiAt : null;
   pungiAt = curId;
+  // 스크롤: 마지막으로 친 레슨 자리 (없으면 지금 할 레슨). 모든 레슨 열기에서는 지금 할 레슨이 맨 위 기초라 자꾸 맨 위로 갔음
+  const lastId = localStorage.getItem(LAST_KEY);
+  const lastNode = lastId ? el.map.querySelector(`[data-lesson="${lastId}"]`) : null;
   requestAnimationFrame(() => {
-    scrollToNode(el.map, node);
+    scrollToNode(el.map, lastNode || node);
     const from = fromId ? el.map.querySelector(`[data-lesson="${fromId}"]`) : null;
     placePungi(el.map, node, from);
   });
@@ -207,6 +211,7 @@ async function showBasic(lesson, faces) {
 // ---- 플레이 ----
 async function startLesson(lesson, level) {
   if (levelState(progress, lesson, level, unlockAll) !== 'open' && !lesson.basic) return;
+  localStorage.setItem(LAST_KEY, lesson.id);
   await initAudio(); // 버튼 터치 안에서 오디오를 켜야 폰에서 소리가 난다
   const single = lesson.parts.length === 1;
   const stage = {
@@ -449,6 +454,7 @@ unlockToggle.addEventListener('change', () => {
 $('reset-progress').addEventListener('click', () => {
   if (!confirm('별과 깬 레슨을 모두 지우고 처음부터 할까요?')) return;
   resetProgress();
+  localStorage.removeItem(LAST_KEY);
   progress = loadProgress();
   closeSheets();
   showMap();
