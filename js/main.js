@@ -129,9 +129,21 @@ for (const d of document.querySelectorAll('[data-close]')) d.addEventListener('c
 // 레슨 카드 속도 버튼에 보일 비율: 가락 하나짜리 레슨만 (휘모리 108 BPM 등)
 function tempoFactorOf(lesson) {
   // 가락이 여럿이어도 빠르기 비율이 모두 같으면 그 비율 (휘모리 영산 기본·변주1·변주2)
-  const fs = new Set(lesson.parts.map((p) => p.tempo ?? course.tempo?.garak?.[p.garak] ?? 1));
-  const [f] = fs;
-  return fs.size === 1 && typeof f === 'number' ? f : 1;
+  // 빠르기 곡선·몰아치기가 있으면 [가장 느린, 가장 빠른] (이음새 'ramp' 는 앞뒤 사이라 뺌)
+  const specs = lesson.parts.map((p) => p.tempo ?? course.tempo?.garak?.[p.garak] ?? 1);
+  const fs = [];
+  for (const s of specs) {
+    if (typeof s === 'number') fs.push(s);
+    else if (Array.isArray(s)) fs.push(...s);
+    else if (s?.points) fs.push(...s.points.map(([, f]) => f));
+  }
+  if (!fs.length) return 1;
+  const lo = Math.min(...fs), hi = Math.max(...fs);
+  if (hi - lo < 1e-9) return lo;
+  // 비율이 다른 가락이 섞인 전체 레슨(풍류굿 전체 등)은 예전처럼 기준 값만
+  const curve = specs.some((s) => Array.isArray(s) || s?.points);
+  const nums = new Set(specs.filter((s) => typeof s === 'number'));
+  return curve && nums.size <= 1 ? [lo, hi] : 1;
 }
 
 function openLessonSheet(lesson) {

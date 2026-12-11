@@ -57,9 +57,11 @@ function checkGarak(data, name = '', pull = null) {
 // - 숫자: 그 비율 그대로. 다음 블록 비율이 다르면 이 블록 끝 rampBeats 박 동안 다음 비율로 바뀜
 // - 'ramp' (이음새): 앞 블록 비율 → 다음 블록 비율로 블록 전체에 걸쳐 바뀜 (없으면 1)
 // - [처음, 끝] (몰아치기): 블록 전체에 걸쳐 처음 비율 → 끝 비율 (예: 내는굿 마지막 휘모리)
+// - { points: [[박, 비율], ...] } (빠르기 곡선): 블록 시작부터 센 박마다 비율, 사이는 고르게, 마지막 점 뒤는 그 비율 그대로
+//   (예: 가진 영산 "점점 속도를 올린다". 반복을 모두 이어서 셈)
 function buildTempo(blocks, rampBeats) {
   const segs = [];
-  const startOf = (spec) => (typeof spec === 'number' ? spec : Array.isArray(spec) ? spec[0] : null);
+  const startOf = (spec) => (typeof spec === 'number' ? spec : Array.isArray(spec) ? spec[0] : spec?.points ? spec.points[0][1] : null);
   const nextFixed = (i) => {
     for (let j = i + 1; j < blocks.length; j++) if (startOf(blocks[j].spec) !== null) return startOf(blocks[j].spec);
     return null;
@@ -69,6 +71,20 @@ function buildTempo(blocks, rampBeats) {
     const prev = segs.length ? segs[segs.length - 1].f1 : 1;
     if (Array.isArray(b.spec)) {
       segs.push({ b0: b.start, b1: end, f0: b.spec[0], f1: b.spec[1] });
+      return;
+    }
+    if (b.spec?.points) {
+      const pts = b.spec.points.filter(([x]) => x < b.len);
+      let x0 = 0, f0 = pts[0][1];
+      for (const [x, f] of pts) {
+        if (x > x0) segs.push({ b0: b.start + x0, b1: b.start + x, f0, f1: f });
+        x0 = x; f0 = f;
+      }
+      // 다음 가락 빠르기가 다르면 끝 rampBeats 박 동안 그쪽으로 (숫자 비율과 같은 규칙)
+      const next = i + 1 < blocks.length ? startOf(blocks[i + 1].spec) : null;
+      const r = next !== null && next !== f0 && rampBeats > 0 ? Math.min(rampBeats, b.len - x0) : 0;
+      if (b.len - r > x0) segs.push({ b0: b.start + x0, b1: end - r, f0, f1: f0 });
+      if (r > 0) segs.push({ b0: end - r, b1: end, f0, f1: next });
       return;
     }
     if (typeof b.spec !== 'number') {

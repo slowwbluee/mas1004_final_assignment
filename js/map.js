@@ -181,8 +181,14 @@ export function renderLessonSheet(body, lesson, ctx) {
     </button>`;
   }).join('');
 
+  // tempoFactor: 숫자 하나 또는 [가장 느린, 가장 빠른] (빠르기 곡선이 있는 레슨은 "68~75 BPM")
+  const [tLo, tHi] = Array.isArray(ctx.tempoFactor) ? ctx.tempoFactor : [ctx.tempoFactor || 1, ctx.tempoFactor || 1];
+  const bpmText = (f) => {
+    const lo = Math.round(BASE_BPM * tLo * f), hi = Math.round(BASE_BPM * tHi * f);
+    return lo === hi ? `${lo} BPM` : `${lo}~${hi}`;
+  };
   const chips = Object.entries(SPEEDS).map(([k, s]) =>
-    `<button type="button" data-speed="${k}"${k === ctx.speedKey ? ' class="selected"' : ''}>${s.label}<small>${Math.round(BASE_BPM * (ctx.tempoFactor || 1) * s.factor)} BPM</small></button>`).join('');
+    `<button type="button" data-speed="${k}"${k === ctx.speedKey ? ' class="selected"' : ''}>${s.label}<small>${bpmText(s.factor)}</small></button>`).join('');
 
   const order = lesson.parts.length > 1
     ? `<div class="sub">${lesson.parts.map((p) => esc(p.label || p.garakData?.title)).join(' → ')}</div>` : '';
