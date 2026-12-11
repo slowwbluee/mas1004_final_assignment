@@ -6,7 +6,6 @@
   "subdivision": 3,
   "length": 4,
   "source": "data/gakbo/yeongsan-c.txt",
-  "candidate": true,
   "tracks": {
     "janggu": [
       {"beat": 0, "lane": "both", "gueum": "더궁", "grace": {"lane": "left"}},

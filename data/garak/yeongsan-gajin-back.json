@@ -6,7 +6,6 @@
   "subdivision": 3,
   "length": 12,
   "source": "data/gakbo/yeongsan-gajin-back.txt",
-  "candidate": true,
   "tracks": {
     "janggu": [
       {"beat": 0, "lane": "both", "gueum": "덩"},

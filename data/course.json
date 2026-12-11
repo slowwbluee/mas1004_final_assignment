@@ -17,7 +17,7 @@
       "가락별 빠르기 비율: 레슨 카드에서 고른 속도(느리게·보통·빠르게)에 곱함. 적지 않은 가락은 1",
       "\"ramp\" = 이음새: 앞 가락 빠르기에서 다음 가락 빠르기로 이음새 전체에 걸쳐 조금씩 바뀜",
       "rampBeats: 비율이 다른 두 가락이 바로 붙을 때, 앞 가락 끝 몇 박 동안 다음 빠르기로 바뀌는지",
-      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM) 은 구음 녹음에서 잰 값 (docs/model-comparison/rhythm-measure.md)"
+      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM), 가진 영산 0.83 (75 BPM) 은 구음 녹음에서 잰 값 (docs/model-comparison/rhythm-measure.md)"
     ],
     "rampBeats": 4,
     "garak": {
@@ -30,6 +30,11 @@
       "pungryu-ppareun-gaenjigaeng": 1.0,
       "pungryu-ieumsae-3": "ramp",
       "pungryu-hwimori": 1.2,
+      "yeongsan-gajin-front": 0.83,
+      "yeongsan-a": 0.83,
+      "yeongsan-b": 0.83,
+      "yeongsan-c": 0.83,
+      "yeongsan-gajin-back": 0.83,
       "yeongsan-hwimori-basic": 1.2,
       "yeongsan-hwimori-var1": 1.2,
       "yeongsan-hwimori-var2": 1.2
@@ -148,7 +153,7 @@
             { "garak": "yeongsan-gajin-back", "label": "가진 영산 뒤", "repeat": 1 }
           ] },
         { "id": "yeongsan-dadeuraegi", "title": "다드래기 영산", "short": "다드래기", "sub": "가진 영산 뒤 부분만 되풀이",
-          "parts": [ { "garak": "yeongsan-dadeuraegi", "label": "다드래기 영산", "repeat": null } ] },
+          "parts": [ { "garak": "yeongsan-dadeuraegi", "label": "다드래기 영산", "repeat": 2 } ] },
         { "id": "yeongsan-hwimori", "title": "휘모리 영산", "short": "휘모리", "sub": "기본 4번 → 변주1 4번 → 변주2 2번",
           "parts": [
             { "garak": "yeongsan-hwimori-basic", "label": "휘모리 영산 기본", "repeat": 4 },
@@ -173,7 +178,7 @@
             { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
             { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
             { "garak": "yeongsan-gajin-back", "label": "가진 영산 뒤", "repeat": 1 },
-            { "garak": "yeongsan-dadeuraegi", "label": "다드래기 영산", "repeat": null },
+            { "garak": "yeongsan-dadeuraegi", "label": "다드래기 영산", "repeat": 2 },
             { "garak": "yeongsan-hwimori-basic", "label": "휘모리 영산 기본", "repeat": 4 },
             { "garak": "yeongsan-hwimori-var1", "label": "휘모리 영산 변주1", "repeat": 4 },
             { "garak": "yeongsan-hwimori-var2", "label": "휘모리 영산 변주2", "repeat": 2 }
