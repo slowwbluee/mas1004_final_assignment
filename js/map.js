@@ -1,7 +1,7 @@
 // 지도 화면: 단원 현판 + 지그재그 길 위의 레슨 동그라미, 레슨 카드(아래에서 올라옴)
 // - 깨기 전 레슨은 이름 대신 風, 깬 다음에야 이름(short 또는 title)과 별이 보임
 // - 기초 레슨 카드: 장구 그림 + 치는 법 + 소리 듣기·보기
-// - 가락 레슨 카드: 구음 미리보기, 속도, 별 단계 (★ 가락보 / ★★ 노트만 / ★★★ 쇠 소리만)
+// - 가락 레슨 카드: 구음 미리보기, 속도, 별 단계 (★ 가락보 / ★★ 노트만 / ★★★ 쇠 소리 + 첫 박)
 
 import { LEVELS, starsOf, maxLevel, levelState, passOf } from './course.js';
 import { SPEEDS, BASE_BPM } from './chart.js';

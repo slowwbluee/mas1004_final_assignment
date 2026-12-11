@@ -102,9 +102,9 @@
           "parts": [
             { "garak": "pungryu-ieumsae-1", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-neurin", "label": "느린 풍류", "repeat": null, "tempo": 0.57 },
-            { "garak": "pungryu-banpungryu", "label": "반풍류", "repeat": null, "gapBefore": 1 },
+            { "garak": "pungryu-banpungryu", "label": "반풍류", "repeat": null, "gapBefore": 0.833 },
             { "garak": "pungryu-ieumsae-2", "label": "이음새", "repeat": 1 },
-            { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null, "tempo": 1.0, "gapBefore": 1 },
+            { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null, "tempo": 1.0, "gapBefore": 0.5 },
             { "garak": "pungryu-ieumsae-3", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-hwimori", "label": "휘모리", "repeat": null }
           ] }

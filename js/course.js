@@ -8,12 +8,12 @@ const PROGRESS_KEY = 'pungmul.progress';
 export const PASS = [null, 0.7, 0.8, 0.9];
 export const passOf = (level) => PASS[level] ?? PASS[1];
 
-// 별 단계: ★ 가락보(노트 + 구음), ★★ 노트만, ★★★ 쇠 소리만 듣고 치기 (노트 안 보임)
+// 별 단계: ★ 가락보(노트 + 구음), ★★ 노트만, ★★★ 쇠 소리 듣고 치기 (장단 첫 박 노트만)
 export const LEVELS = [
   null,
   { stars: 1, guide: 'full', name: '가락보 보며 치기', desc: '노트 + 구음 글자' },
   { stars: 2, guide: 'notes', name: '노트만 보고 치기', desc: '구음 글자 없음' },
-  { stars: 3, guide: 'none', name: '쇠 소리만 듣고 치기', desc: '노트 안 보임' },
+  { stars: 3, guide: 'none', name: '쇠 소리 듣고 치기', desc: '장단 첫 박 노트만 보임' },
 ];
 
 async function fetchJson(url) {

@@ -249,7 +249,7 @@ function begin(p, c) {
   requestAnimationFrame(loop);
 }
 
-// ★★★ (노트 안 보임): 시작 전에 박을 낮은 소리로 세어 줌
+// ★★★ (장단 첫 박 노트만): 시작 전에 박을 낮은 소리로 세어 줌
 function countIn() {
   const spb = 60 / (chart.segments[0]?.bpm || chart.bpm);
   for (let k = 1; -k * spb > -LEAD_IN_SEC + 0.2; k++) playAt('tickLow', startTime - k * spb);
