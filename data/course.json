@@ -19,7 +19,7 @@
       "rampBeats: 비율이 다른 두 가락이 바로 붙을 때, 앞 가락 끝 몇 박 동안 다음 빠르기로 바뀌는지",
       "{ \"points\": [[박, 비율], ...] } = 빠르기 곡선: 가락(반복 포함) 시작부터 센 박마다 비율, 사이는 고르게, 마지막 점 뒤는 그대로 (가진 영산·휘모리 영산)",
       "레슨 part 에 \"tempo\" 를 적으면 그 part 만 그 비율 (숫자, 또는 [처음, 끝] = 그 part 동안 처음 → 끝으로 몰아침)",
-      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM), 풍류굿 전체(전체 안의 느린 풍류 0.57·빠른 갠지갱 1.15), 내는굿(휘모리 1.17, 된삼채 1.19, 느린 갠지갱 1.03, 이음새2 1.33, 마지막 휘모리 1.36→1.5) 은 구음 녹음에서 잰 값. 영산굿(가진 영산 68→75 곡선, 휘모리 영산 103→115 곡선)도 구음 녹음에서 잼 (docs/model-comparison/rhythm-measure.md). 반풍류·풍류 이음새2 0.83 (75 BPM) 은 사용자가 실제로 쳐 본 느낌 (녹음 칸 간격으로는 98, 4칸 맥박으로 세면 74)"
+      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM), 풍류굿 전체(전체 안의 느린 풍류 0.57, 빠른 갠지갱은 녹음 1.15 였으나 반풍류를 75로 낮춘 뒤 너무 갑자기 빨라져 1.0), 내는굿(휘모리 1.17, 된삼채 1.19, 느린 갠지갱 1.03, 이음새2 1.33, 마지막 휘모리 1.36→1.5) 은 구음 녹음에서 잰 값. 영산굿(가진 영산 68→75 곡선, 휘모리 영산 103→115 곡선)도 구음 녹음에서 잼 (docs/model-comparison/rhythm-measure.md). 반풍류·풍류 이음새2 0.83 (75 BPM) 은 사용자가 실제로 쳐 본 느낌 (녹음 칸 간격으로는 98, 4칸 맥박으로 세면 74)"
     ],
     "rampBeats": 4,
     "garak": {
@@ -102,9 +102,9 @@
           "parts": [
             { "garak": "pungryu-ieumsae-1", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-neurin", "label": "느린 풍류", "repeat": null, "tempo": 0.57 },
-            { "garak": "pungryu-banpungryu", "label": "반풍류", "repeat": null },
+            { "garak": "pungryu-banpungryu", "label": "반풍류", "repeat": null, "gapBefore": 1 },
             { "garak": "pungryu-ieumsae-2", "label": "이음새", "repeat": 1 },
-            { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null, "tempo": 1.15 },
+            { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null, "tempo": 1.0, "gapBefore": 1 },
             { "garak": "pungryu-ieumsae-3", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-hwimori", "label": "휘모리", "repeat": null }
           ] }

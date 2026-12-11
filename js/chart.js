@@ -232,6 +232,15 @@ export function chartFromStage(stage, unknownRepeat, opts = {}) {
       };
     });
   if (!once.length) throw new Error(`${stage.title}: 칠 수 있는 가락이 아직 없어요`);
+  // part 의 gapBefore(박): 그 가락 앞에 노트·쇠 없이 쉬는 박을 넣음 (가락이 확 바뀌는 곳에 숨 돌릴 틈).
+  // 빠르기는 쉬는 동안 앞 가락 → 다음 가락으로 바뀜 ('ramp'). 위 제목은 "다음: 가락 이름"
+  for (let i = once.length - 1; i > 0; i--) {
+    const gap = stage.parts.filter((p) => p.garakData)[i].gapBefore;
+    if (!gap) continue;
+    const g = checkGarak({ title: '쉼', beatsPerBar: once[i].garak.beatsPerBar, subdivision: once[i].garak.subdivision,
+      length: gap, rests: [{ beat: 0, beats: gap }], tracks: {} }, 'gap');
+    once.splice(i, 0, { garak: g, repeat: 1, repeatUnknown: false, label: `다음: ${once[i].label}`, tempo: 'ramp' });
+  }
   const parts = Array.from({ length: stage.repeatAll || 1 }, () => once).flat();
   return compose(stage.title, parts, opts.tempo?.rampBeats ?? 0);
 }

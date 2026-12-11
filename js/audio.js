@@ -128,9 +128,8 @@ export function playAt(kind, when) {
     return;
   }
   if (kind === 'crossboth') {
-    // (덩): 따 + 넘겨치기 쿵을 같이
-    playAt('right', t);
-    playAt('cross', t);
+    // (덩): 궁채를 넘겨 열채와 같이 치지만 소리는 덩 (사용자 요청, 2026-12-11)
+    playAt('both', t);
     return;
   }
   const alias = ALIASES[kind];
