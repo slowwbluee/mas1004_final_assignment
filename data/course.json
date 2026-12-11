@@ -18,7 +18,7 @@
       "\"ramp\" = 이음새: 앞 가락 빠르기에서 다음 가락 빠르기로 이음새 전체에 걸쳐 조금씩 바뀜",
       "rampBeats: 비율이 다른 두 가락이 바로 붙을 때, 앞 가락 끝 몇 박 동안 다음 빠르기로 바뀌는지",
       "레슨 part 에 \"tempo\" 를 적으면 그 part 만 그 비율 (숫자, 또는 [처음, 끝] = 그 part 동안 처음 → 끝으로 몰아침)",
-      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM), 가진 영산 0.83 (75 BPM), 내는굿(휘모리 1.17, 된삼채 1.19, 느린 갠지갱 1.03, 이음새2 1.33, 마지막 휘모리 1.36→1.5) 은 구음 녹음에서 잰 값 (docs/model-comparison/rhythm-measure.md)"
+      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM), 가진 영산 0.83 (75 BPM), 풍류굿 전체(반풍류 1.09, 이음새2 1.12, 전체 안의 느린 풍류 0.57·빠른 갠지갱 1.15), 내는굿(휘모리 1.17, 된삼채 1.19, 느린 갠지갱 1.03, 이음새2 1.33, 마지막 휘모리 1.36→1.5) 은 구음 녹음에서 잰 값 (docs/model-comparison/rhythm-measure.md)"
     ],
     "rampBeats": 4,
     "garak": {
@@ -29,8 +29,8 @@
       "naeneun-ieumsae-2": 1.33,
       "pungryu-ieumsae-1": 0.58,
       "pungryu-neurin": 0.65,
-      "pungryu-banpungryu": 0.8,
-      "pungryu-ieumsae-2": "ramp",
+      "pungryu-banpungryu": 1.09,
+      "pungryu-ieumsae-2": 1.12,
       "pungryu-ppareun-gaenjigaeng": 1.0,
       "pungryu-ieumsae-3": "ramp",
       "pungryu-hwimori": 1.2,
@@ -103,10 +103,10 @@
         { "id": "pungryu-all", "title": "풍류굿 전체", "short": "전체", "big": true, "sub": "처음부터 끝까지 한 번에",
           "parts": [
             { "garak": "pungryu-ieumsae-1", "label": "이음새", "repeat": 1 },
-            { "garak": "pungryu-neurin", "label": "느린 풍류", "repeat": null },
+            { "garak": "pungryu-neurin", "label": "느린 풍류", "repeat": null, "tempo": 0.57 },
             { "garak": "pungryu-banpungryu", "label": "반풍류", "repeat": null },
             { "garak": "pungryu-ieumsae-2", "label": "이음새", "repeat": 2 },
-            { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null },
+            { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null, "tempo": 1.15 },
             { "garak": "pungryu-ieumsae-3", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-hwimori", "label": "휘모리", "repeat": null }
           ] }
