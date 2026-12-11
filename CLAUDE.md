@@ -228,6 +228,7 @@
 - 코드: tools/lib/gakbo.mjs (칸 표기 검사·비교·JSON 변환, 브라우저와 같이 씀), llm.mjs (API), prompt.mjs (읽는 법 프롬프트)
 
 ## 기술 규칙
+- 바꿀 때마다 docs/changelog.md 맨 아래에 항목 추가 (기말 리포트용): 날짜, 무엇을, 왜(사용자가 써 보고 느낀 문제), 사용자 요청 원문(요약 말고 그대로, 다른 주제 부분만 (…)), 관련 커밋
 - 박자 계산은 Web Audio의 currentTime 기준 (setTimeout으로 타이밍 맞추지 말 것)
 - 소리 파일은 sounds/ 폴더 (gung.wav 쿵, yeol.wav 따, deong.wav 덩, kkwaeng.wav 쇠 갠, ji.wav 쇠 지, miss.wav). 없으면 임시 비프음 사용
   - 동아리 녹음(.mov)에서 뽑음: 한 번 친 소리, 앞 공백 자름, 처음 50ms 크기를 맞춤 (-12dBFS, 최고점 -1dBFS 이하)
@@ -253,4 +254,4 @@
   judge.js (판정·점수·콤보), render.js (canvas 그리기), debug.js (디버그 표시)
 - data/course.json (지도: 단원·레슨·순서·반복), data/gakbo/ (칸 표기), data/garak/ (게임 JSON), data/test-garak.json (예전 테스트 가락), sounds/ (소리 파일)
 - tools/serve.mjs + tools/converter/ (변환 도구), tools/build-garak.mjs, tools/read-candidates.mjs (후보 읽기), tools/compare-models.mjs, tools/check-api.mjs, tools/lib/
-- docs/model-comparison/ (모델 비교 결과, 후보 결과, 발표 자료), docs/design/ (지도·디자인 시안, 풍이 시안 mascot*.html)
+- docs/changelog.md (바뀐 것 기록: 기말 리포트용), docs/model-comparison/ (모델 비교 결과, 후보 결과, 발표 자료), docs/design/ (지도·디자인 시안, 풍이 시안 mascot*.html)
