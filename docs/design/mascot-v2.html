@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지도 캐릭터 시안 2 — 날아다니는 구름이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4ecda; --ink: #3a2a1a; --brown: #6b4320; --brown-2: #a8744a; --gung: #2f5b8c; --yeol: #b3412f; --gold: #c08a2e; --muted: #8a7560;
+    --title: 'Song Myung', serif; --body: 'Gowun Dodum', sans-serif;
+  }
+  body { margin: 0; padding: 28px; background: #d8cdb8; font-family: var(--body); color: var(--ink); }
+  h1 { font-family: var(--title); font-weight: 400; margin: 0 0 4px; font-size: 30px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1040px; }
+  .card { background: var(--paper); border-radius: 18px; padding: 18px 16px 14px; box-shadow: 0 3px 0 #bfae8f; }
+  .card h2 { font-family: var(--title); font-weight: 400; margin: 0; font-size: 23px; }
+  .card p { margin: 4px 0 6px; font-size: 13.5px; line-height: 1.5; color: #5a4632; min-height: 60px; }
+  .big svg { display: block; margin: 6px auto 0; overflow: visible; animation: fly 2.4s ease-in-out infinite; }
+  @keyframes fly { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(4px, -7px) rotate(-2deg); } }
+  .wide { max-width: 1040px; margin-top: 16px; }
+  .poses { display: flex; justify-content: space-around; align-items: flex-end; }
+  .pose { text-align: center; font-size: 12px; color: var(--muted); }
+  .pose svg { display: block; margin: 0 auto 4px; overflow: visible; }
+  .mapmini { position: relative; height: 190px; margin-top: 8px; background: #efe5cf; border-radius: 12px; overflow: hidden; }
+  .mapmini .path { position: absolute; inset: 0; }
+  .node { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: #fbf4e6;
+    border: 5px solid var(--yeol); box-shadow: 0 4px 0 #7f2c20, 0 0 0 7px rgba(179,65,47,.15);
+    display: grid; place-items: center; font-family: var(--title); font-size: 26px; color: var(--brown); }
+  .node.done { border-color: var(--brown-2); box-shadow: 0 4px 0 #7c5434; font-size: 15px; }
+  .buddy { position: absolute; overflow: visible; }
+  .buddy.idle { animation: fly 2.4s ease-in-out infinite; }
+  .ghost { opacity: .28; }
+  .bubble { position: absolute; background: var(--yeol); color: #fff; border-radius: 10px; padding: 3px 10px; font-size: 14px; font-family: var(--title); }
+  .notes { font-size: 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<h1>구름이 — 날아다니는 모양 시안</h1>
+<p class="lead">구름이의 구름무늬 몸은 그대로 두고, 붓바람처럼 뒤로 흘러가는 꼬리를 달아 앞으로 날아가는 느낌을 냄. 세 가지 꼬리 모양.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="blush"><stop offset="0" stop-color="#e58a73" stop-opacity=".75"/><stop offset="1" stop-color="#e58a73" stop-opacity="0"/></radialGradient>
+    <linearGradient id="body" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#fbf3e2"/><stop offset="1" stop-color="#ecdcbc"/></linearGradient>
+
+    <g id="face-normal">
+      <ellipse cx="-9" cy="0" rx="3.2" ry="4.2" fill="#3a2a1a"/><ellipse cx="12" cy="0" rx="3.2" ry="4.2" fill="#3a2a1a"/>
+      <circle cx="-8" cy="-1.5" r="1.1" fill="#fff"/><circle cx="13" cy="-1.5" r="1.1" fill="#fff"/>
+      <path d="M-2 7 Q2 10 6 7" fill="none" stroke="#3a2a1a" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="-15" cy="8" rx="6" ry="4" fill="url(#blush)"/><ellipse cx="19" cy="8" rx="6" ry="4" fill="url(#blush)"/>
+    </g>
+    <g id="face-happy">
+      <path d="M-13 1 Q-9 -5 -5 1" fill="none" stroke="#3a2a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M8 1 Q12 -5 16 1" fill="none" stroke="#3a2a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-3 6 Q2 13 7 6 Z" fill="#b3412f" stroke="#3a2a1a" stroke-width="1.4" stroke-linejoin="round"/>
+      <ellipse cx="-15" cy="8" rx="6.5" ry="4.5" fill="url(#blush)"/><ellipse cx="19" cy="8" rx="6.5" ry="4.5" fill="url(#blush)"/>
+    </g>
+    <g id="face-go">
+      <path d="M-12 -2 L-6 0 L-12 3" fill="none" stroke="#3a2a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="13" cy="0" rx="3.2" ry="4.2" fill="#3a2a1a"/><circle cx="14" cy="-1.5" r="1.1" fill="#fff"/>
+      <path d="M0 6 Q4 11 9 6" fill="none" stroke="#3a2a1a" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="-15" cy="8" rx="6" ry="4" fill="url(#blush)"/><ellipse cx="20" cy="8" rx="6" ry="4" fill="url(#blush)"/>
+    </g>
+
+    <!-- 구름 머리 (앞·위 구름 봉우리 + 황토 소용돌이). 꼬리는 따로 -->
+    <g id="swirls">
+      <path d="M32 -14 C24 -12 22 -4 27 -2 C31 0 34 -4 31 -7" fill="none" stroke="#c08a2e" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M-30 -20 C-22 -22 -18 -14 -23 -11 C-27 -9 -30 -13 -27 -15" fill="none" stroke="#c08a2e" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M2 -28 C-2 -22 4 -18 8 -21" fill="none" stroke="#c08a2e" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- A. 붓 꼬리 두 갈래 (붓바람 꼬리 그대로) -->
+    <g id="cA">
+      <path d="M30 14 C44 8 44 -10 32 -14 C34 -32 12 -38 2 -28 C-6 -40 -28 -36 -30 -20
+               C-40 -22 -48 -16 -54 -10 C-64 -6 -76 -8 -88 -16 C-78 -2 -66 4 -58 6
+               C-68 12 -80 14 -94 10 C-80 24 -52 28 -36 22 C-26 30 -8 30 0 24 C10 30 24 26 30 14 Z"
+            fill="url(#body)" stroke="#6b4320" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-78 -6 C-68 -4 -60 -6 -52 -10" fill="none" stroke="#6b4320" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+      <path d="M-80 14 C-68 16 -56 16 -46 12" fill="none" stroke="#6b4320" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+      <use href="#swirls"/>
+      <path d="M-100 -22 C-110 -24 -118 -20 -122 -14" fill="none" stroke="#2f5b8c" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+      <path d="M-104 22 C-114 24 -122 20 -126 14" fill="none" stroke="#2f5b8c" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+    </g>
+
+    <!-- B. 한 갈래 긴 꼬리 + 끝이 소용돌이로 말림 -->
+    <g id="cB">
+      <path d="M30 14 C44 8 44 -10 32 -14 C34 -32 12 -38 2 -28 C-6 -40 -28 -36 -30 -20
+               C-44 -20 -54 -10 -66 -8 C-80 -6 -92 -14 -100 -24
+               C-104 -10 -96 2 -82 6 C-70 10 -56 14 -40 20 C-26 30 -8 30 0 24 C10 30 24 26 30 14 Z"
+            fill="url(#body)" stroke="#6b4320" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-100 -24 C-110 -34 -122 -28 -118 -18 C-115 -12 -107 -14 -109 -20" fill="none" stroke="#6b4320" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-86 -2 C-74 0 -62 -2 -50 -8" fill="none" stroke="#6b4320" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+      <use href="#swirls"/>
+      <path d="M-70 26 C-82 30 -96 28 -104 20" fill="none" stroke="#2f5b8c" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </g>
+
+    <!-- C. 짧은 꼬리 + 뒤따라오는 구름 조각 두 개 (가장 동글동글) -->
+    <g id="cC">
+      <circle cx="-86" cy="6" r="7" fill="url(#body)" stroke="#6b4320" stroke-width="2.4" opacity=".75"/>
+      <circle cx="-104" cy="-4" r="4.5" fill="url(#body)" stroke="#6b4320" stroke-width="2" opacity=".5"/>
+      <path d="M30 14 C44 8 44 -10 32 -14 C34 -32 12 -38 2 -28 C-6 -40 -28 -36 -30 -20
+               C-40 -20 -50 -14 -56 -6 C-62 -8 -68 -6 -72 -2 C-64 4 -58 10 -48 14
+               C-56 18 -60 22 -62 26 C-48 28 -40 26 -32 22 C-24 30 -8 30 0 24 C10 30 24 26 30 14 Z"
+            fill="url(#body)" stroke="#6b4320" stroke-width="3" stroke-linejoin="round"/>
+      <use href="#swirls"/>
+      <path d="M-58 -16 C-68 -20 -78 -18 -84 -12" fill="none" stroke="#2f5b8c" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+      <path d="M-70 32 C-80 34 -90 32 -96 26" fill="none" stroke="#2f5b8c" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="grid">
+  <section class="card">
+    <h2>A. 두 갈래 붓 꼬리</h2>
+    <p>붓바람 꼬리를 그대로 구름이 뒤에 붙임. 꼬리가 두 갈래로 갈라져 빠르게 나는 느낌이 가장 셈.</p>
+    <div class="big"><svg width="260" height="120" viewBox="-130 -45 180 85"><g transform="rotate(-6)"><use href="#cA"/><use href="#face-normal" transform="translate(4 -4)"/></g></svg></div>
+  </section>
+  <section class="card">
+    <h2>B. 말린 꼬리</h2>
+    <p>한 갈래 긴 꼬리 끝이 소용돌이로 말림 (붓바람 머리 위 바람 가닥을 꼬리로). 우아하고 차분한 느낌.</p>
+    <div class="big"><svg width="260" height="120" viewBox="-130 -45 180 85"><g transform="rotate(-6)"><use href="#cB"/><use href="#face-normal" transform="translate(4 -4)"/></g></svg></div>
+  </section>
+  <section class="card">
+    <h2>C. 짧은 꼬리 + 구름 조각</h2>
+    <p>꼬리는 짧게, 뒤에 작은 구름 조각 두 개가 따라옴. 지금 구름이와 가장 비슷하고 가장 동글동글.</p>
+    <div class="big"><svg width="260" height="120" viewBox="-130 -45 180 85"><g transform="rotate(-6)"><use href="#cC"/><use href="#face-normal" transform="translate(4 -4)"/></g></svg></div>
+  </section>
+</div>
+
+<section class="card wide">
+  <h2>A 의 표정 · 움직임 <span style="font-family:var(--body);font-size:13px;color:var(--muted)">(B·C 도 같은 얼굴을 씀)</span></h2>
+  <div class="poses">
+    <div class="pose"><svg width="200" height="100" viewBox="-130 -45 180 85"><g transform="rotate(-4)"><use href="#cA"/><use href="#face-normal" transform="translate(4 -4)"/></g></svg>기본 (지금 할 레슨 옆에서 둥실)</div>
+    <div class="pose"><svg width="200" height="100" viewBox="-130 -45 180 85"><g transform="rotate(-14)"><use href="#cA"/><use href="#face-happy" transform="translate(4 -4)"/></g></svg>레슨 깼을 때 (위로 휙)</div>
+    <div class="pose"><svg width="200" height="100" viewBox="-130 -45 180 85"><g transform="rotate(4)"><use href="#cA"/><use href="#face-go" transform="translate(4 -4)"/></g></svg>다음 레슨으로 (꼬리 휘날리며)</div>
+  </div>
+  <div class="mapmini">
+    <svg class="path" viewBox="0 0 1000 190" preserveAspectRatio="none"><path d="M120 60 Q330 40 470 120 T880 110" fill="none" stroke="#c9b48f" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+    <div class="node done" style="left:80px;top:26px">휘모리</div>
+    <div class="node done" style="left:440px;top:86px">된삼채</div>
+    <div class="node" style="left:850px;top:76px">風</div>
+    <!-- 지나온 자리에 흐린 잔상 -->
+    <svg class="buddy ghost" style="left:520px;top:62px" width="110" height="52" viewBox="-130 -45 180 85"><g transform="rotate(-6)"><use href="#cA"/></g></svg>
+    <svg class="buddy ghost" style="left:610px;top:52px" width="110" height="52" viewBox="-130 -45 180 85" style="opacity:.45"><g transform="rotate(-6)"><use href="#cA"/></g></svg>
+    <svg class="buddy" style="left:705px;top:50px" width="120" height="57" viewBox="-130 -45 180 85"><g transform="rotate(4)"><use href="#cA"/><use href="#face-go" transform="translate(4 -4)"/></g></svg>
+    <div class="bubble" style="left:810px;top:30px">덩!</div>
+  </div>
+  <p class="notes">지도 크기(가로 약 120px, 레슨 동그라미보다 조금 큼)에서도 꼬리 방향이 보여 "날아간다"가 읽힘. 오른쪽으로만 날지 않고 길 방향에 따라 좌우를 뒤집어 씀.</p>
+</section>
+</body>
+</html>
