@@ -12,12 +12,14 @@ import {
   accuracyOf, LEVELS, passOf,
 } from './course.js';
 import { renderMap, scrollToNode, renderLessonSheet, starText } from './map.js';
+import { placePungi } from './pungi.js';
 
 const LEAD_IN_SEC = 2;   // 시작 후 첫 노트까지 여유
 const OUTRO_SEC = 1.2;   // 마지막 노트 뒤 결과 화면까지
 const ACCOMP_AHEAD = 0.3; // 반주는 이만큼 앞서 Web Audio 에 예약 (프레임이 늦어도 박이 안 밀림)
 const SPEED_KEY = 'pungmul.speed';
 const MISS_KEY = 'pungmul.missSound';
+let pungiAt = null; // 풍이가 있던 레슨 (다음에 지도를 그릴 때 날아올 출발점)
 const OFFSET_KEY = 'pungmul.offset'; // 타이밍 보정값 (ms). 판정 시각에서 뺀다
 const PREVIEW_KEY = 'pungmul.preview'; // 변환 도구의 "바로 플레이"가 여기에 가락 JSON 을 넣음
 const params = new URLSearchParams(location.search);
@@ -104,7 +106,15 @@ function showMap() {
   const total = allLessons().reduce((s, l) => s + starsOf(progress, l.id), 0);
   el.starTotal.textContent = `★ ${total}`;
   const node = renderMap(el.map, course.units, progress, states, pickLesson, unlockAll);
-  requestAnimationFrame(() => scrollToNode(el.map, node));
+  // 풍이: 지금 할 레슨이 바뀌었으면 (방금 깬 레슨에서) 날아옴
+  const curId = node?.dataset.lesson || null;
+  const fromId = pungiAt && pungiAt !== curId && states[pungiAt] === 'done' ? pungiAt : null;
+  pungiAt = curId;
+  requestAnimationFrame(() => {
+    scrollToNode(el.map, node);
+    const from = fromId ? el.map.querySelector(`[data-lesson="${fromId}"]`) : null;
+    placePungi(el.map, node, from);
+  });
 }
 
 function pickLesson(lesson, state) {

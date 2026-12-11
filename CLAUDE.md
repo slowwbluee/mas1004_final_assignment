@@ -8,6 +8,10 @@
 - 지도: 단원 현판 + 지그재그 점선 길 위의 레슨 동그라미. 앞 레슨을 깨야(★ 1개 이상) 다음이 열림
   - 깨기 전 레슨은 이름 대신 風 (바람 풍). 깬 다음에야 이름(course.json short 또는 title)과 별이 보임
   - 지도 별: 21px 밝은 황금색(#f2b01e) + 진한 갈색 테두리, 못 딴 별은 연한 색 + 흐린 테두리 (한지 바탕에서 잘 보이게, css .node .stars)
+  - 풍이 (지도 캐릭터, js/pungi.js): 꼬리 하나 달린 바람 구름. 시안 docs/design/mascot-v5.html "후" (사용자 확정, 이름도 사용자가 정함)
+    - "지금 할 레슨" 동그라미 옆(길 바깥쪽)에 떠서 살랑, 동그라미를 바라봄 (오른쪽에 있으면 좌우 뒤집음)
+    - 레슨을 깨고 지도로 돌아와 지금 할 레슨이 바뀌면: 웃는 얼굴로 깬 레슨 → 다음 레슨으로 날아감 (js/main.js showMap pungiAt)
+    - 누르면 구음 말풍선 + 그 소리 (덩! / 쿵! / 따! / 더궁! / 덩 따 쿵! 차례로). 움직임 줄이기 설정이면 안 떠다니고 안 날아감
   - 지금 할 레슨에 "시작!" 말풍선, 후보 가락보면 "후보" 꼬리표, 준비 중이면 흐린 색 + 누르면 알림
   - 모든 레슨 열기: 설정 체크 (localStorage pungmul.unlockAll) 또는 ?unlock=1. 테스트·발표 시연용
     - 모든 레슨 + 별 단계(★★·★★★)까지 열림. 쇠 없는 ★★★ 은 그대로 잠김. 깬 기록(별)은 그대로 남음
@@ -244,8 +248,8 @@
 
 ## 파일 구조
 - index.html, css/style.css
-- js/main.js (화면 흐름·플레이·반주 예약·결과·설정·타이밍 보정 반영), map.js (지도·레슨 카드), course.js (코스·진행 상황·별), calibrate.js (타이밍 맞추기), stats.js (평균·표준편차), audio.js (시계·소리), chart.js (JSON → 초, 레슨 가락 이어 붙이기), input.js (터치·키),
+- js/main.js (화면 흐름·플레이·반주 예약·결과·설정·타이밍 보정 반영), map.js (지도·레슨 카드), pungi.js (지도 캐릭터 풍이), course.js (코스·진행 상황·별), calibrate.js (타이밍 맞추기), stats.js (평균·표준편차), audio.js (시계·소리), chart.js (JSON → 초, 레슨 가락 이어 붙이기), input.js (터치·키),
   judge.js (판정·점수·콤보), render.js (canvas 그리기), debug.js (디버그 표시)
 - data/course.json (지도: 단원·레슨·순서·반복), data/gakbo/ (칸 표기), data/garak/ (게임 JSON), data/test-garak.json (예전 테스트 가락), sounds/ (소리 파일)
 - tools/serve.mjs + tools/converter/ (변환 도구), tools/build-garak.mjs, tools/read-candidates.mjs (후보 읽기), tools/compare-models.mjs, tools/check-api.mjs, tools/lib/
-- docs/model-comparison/ (모델 비교 결과, 후보 결과, 발표 자료), docs/design/ (지도·디자인 시안)
+- docs/model-comparison/ (모델 비교 결과, 후보 결과, 발표 자료), docs/design/ (지도·디자인 시안, 풍이 시안 mascot*.html)

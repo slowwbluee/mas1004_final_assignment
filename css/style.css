@@ -64,7 +64,7 @@ body[data-screen="play"] .play-screen { display: flex; touch-action: none; }
     repeating-linear-gradient(90deg, transparent 0 9px, var(--brown-3) 9px 10px),
     repeating-linear-gradient(0deg, transparent 0 4px, var(--brown-3) 4px 5px);
 }
-.map-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 60px; touch-action: pan-y; }
+.map-scroll { position: relative; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 60px; touch-action: pan-y; }
 
 .unit {
   margin: 18px 16px 4px; padding: 12px 16px; border-radius: 14px;
@@ -300,3 +300,19 @@ body[data-screen="play"] .play-screen { display: flex; touch-action: none; }
 .calib-dot.flash-low { background: var(--brown-3); }
 .calib-count { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
 .calib-hint { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* 풍이: 지도를 따라다니는 바람 구름 (js/pungi.js) */
+.pungi { position: absolute; z-index: 3; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; -webkit-tap-highlight-color: transparent; }
+.pungi .pg-float { display: block; animation: pg-float 2.4s ease-in-out infinite; }
+.pungi .pg-flip { display: block; transition: transform .25s; }
+.pungi.flip .pg-flip { transform: scaleX(-1); }
+.pungi svg { display: block; overflow: visible; filter: drop-shadow(0 3px 2px rgba(90, 56, 32, .18)); }
+@keyframes pg-float { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(2px, -6px) rotate(-2deg); } }
+.pungi .pg-say {
+  position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 4px) scale(.6); opacity: 0;
+  background: var(--yeol); color: #fff4e8; padding: 5px 11px; border-radius: 10px; font: 700 15px var(--title); line-height: 1.2; white-space: nowrap;
+  transition: opacity .15s, transform .15s; pointer-events: none;
+}
+.pungi .pg-say::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--yeol); }
+.pungi .pg-say.show { opacity: 1; transform: translate(-50%, -2px) scale(1); }
+@media (prefers-reduced-motion: reduce) { .pungi .pg-float { animation: none; } }
