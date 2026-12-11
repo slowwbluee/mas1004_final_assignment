@@ -139,10 +139,12 @@ export function parseGakboFile(text) {
 // ---- 칸 표기 → 게임 JSON ----
 
 // [갠갠] = 한 칸에 두 번 (반 칸 간격)
-const SOE_TOKEN = /\[(?:갠|갱|깽|개)(?:갠|갱|깽|개)\]|갠|갱|깽|개|지|땁|딱|0/gy;
-const SOE_SOUND = { 갠: 'kkwaeng', 갱: 'kkwaeng', 깽: 'kkwaeng', 개: 'kkwaeng', 지: 'ji', 땁: 'ji', 딱: 'ji' };
+// 쇠 가락보 글자: 갠·갱·개·깽·깨 = 치는 소리, 지·듭·드리 = 막는 소리(지), 땁·갯·딱 = 지를 조금 크게, 읏·0 = 쉼
+// ("드리"는 두 글자지만 칸 하나)
+const SOE_TOKEN = /\[(?:갠|갱|깽|개|깨)(?:갠|갱|깽|개|깨)\]|드리|갠|갱|깽|개|깨|지|듭|땁|갯|딱|읏|0/gy;
+const SOE_SOUND = { 갠: 'kkwaeng', 갱: 'kkwaeng', 깽: 'kkwaeng', 개: 'kkwaeng', 깨: 'kkwaeng', 지: 'ji', 듭: 'ji', 드리: 'ji', 땁: 'ddap', 갯: 'ddap', 딱: 'ddap' };
 
-// 쇠 칸 표기 검사: 갠·갱 = 열어 치는 소리(kkwaeng), 지·땁 = 막는 소리(ji), 0 = 쉼
+// 쇠 칸 표기 검사: 갠·갱 = 열어 치는 소리(kkwaeng), 지 = 막는 소리(ji), 땁 = 지를 조금 크게(ddap), 0·읏 = 쉼
 export function parseSoeLines(lines, structure) {
   const errors = [];
   const events = [];
@@ -289,5 +291,5 @@ export function extractSoeLines(text) {
   return body
     .split(/\r?\n/)
     .map((l) => l.replace(/^[\s>*\-•]*(?:[0-9]+[.)]\s*|쇠\s*[:：]?\s*)?/, '').replace(/\*\*/g, '').trim())
-    .filter((l) => l && /^[갠갱깽개지땁딱0\[\]\s]+$/.test(l) && /\s/.test(l));
+    .filter((l) => l && /^[갠갱깽개깨지듭드리땁갯딱읏0\[\]\s]+$/.test(l) && /\s/.test(l));
 }

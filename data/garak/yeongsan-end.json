@@ -1,0 +1,19 @@
+{
+  "title": "끝",
+  "gut": "영산굿",
+  "bpm": 90,
+  "beatsPerBar": 1,
+  "subdivision": 3,
+  "length": 1,
+  "source": "data/gakbo/yeongsan-end.txt",
+  "tracks": {
+    "janggu": [
+      {"beat": 0, "lane": "both", "gueum": "덩"}
+    ],
+    "buk": [],
+    "kkwaenggwari": [
+      {"beat": 0, "sound": "kkwaeng", "gueum": "갠"}
+    ],
+    "jing": []
+  }
+}

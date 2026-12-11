@@ -30,7 +30,27 @@
       {"beat": 11, "lane": "cross", "gueum": "쿵"}
     ],
     "buk": [],
-    "kkwaenggwari": [],
+    "kkwaenggwari": [
+      {"beat": 0, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 0.667, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 1.333, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 2, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 2.667, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 3.333, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 4, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 4.667, "sound": "ji", "gueum": "지"},
+      {"beat": 5, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 5.667, "sound": "ji", "gueum": "지"},
+      {"beat": 6, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 6.667, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 7.333, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 8, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 8.333, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 9, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 9.333, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 10.667, "sound": "ji", "gueum": "지"},
+      {"beat": 11, "sound": "kkwaeng", "gueum": "갠"}
+    ],
     "jing": []
   }
 }

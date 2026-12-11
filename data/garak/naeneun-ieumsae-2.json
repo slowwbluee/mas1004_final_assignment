@@ -6,7 +6,6 @@
   "subdivision": 3,
   "length": 4,
   "source": "data/gakbo/naeneun-ieumsae-2.txt",
-  "soeCandidate": true,
   "tracks": {
     "janggu": [
       {"beat": 0, "lane": "both", "gueum": "더궁", "grace": {"lane": "left"}},
@@ -21,7 +20,7 @@
       {"beat": 1, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 1.333, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 2, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 3, "sound": "ji", "gueum": "땁"}
+      {"beat": 3, "sound": "ddap", "gueum": "땁"}
     ],
     "jing": []
   }

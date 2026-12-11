@@ -1212,5 +1212,53 @@
       "덩0따 (쿵)00 쿵0따 (쿵)00"
     ],
     "errors": []
+  },
+  {
+    "id": "chae-ieumsae",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n더궁0 덩00 덩0따 (쿵)00\n```",
+    "ms": 4234,
+    "lines": [
+      "더궁0 덩00 덩0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "chae-ieumsae",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n더궁0 덩00 덩0따 (쿵)00\n```",
+    "ms": 4318,
+    "lines": [
+      "더궁0 덩00 덩0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "chae-ieumsae",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n더궁0 덩00 덩0따 (쿵)00\n```",
+    "ms": 10270,
+    "lines": [
+      "더궁0 덩00 덩0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "chae-ieumsae",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n더궁0 덩00 덩0따 (쿵)00\n```",
+    "ms": 10358,
+    "lines": [
+      "더궁0 덩00 덩0따 (쿵)00"
+    ],
+    "errors": []
   }
 ]

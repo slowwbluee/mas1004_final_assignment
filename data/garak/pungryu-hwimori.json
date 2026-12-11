@@ -15,7 +15,16 @@
       {"beat": 3, "lane": "cross", "gueum": "쿵"}
     ],
     "buk": [],
-    "kkwaenggwari": [],
+    "kkwaenggwari": [
+      {"beat": 0, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 0.667, "sound": "ji", "gueum": "지"},
+      {"beat": 1, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 1.667, "sound": "ji", "gueum": "지"},
+      {"beat": 2, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 2.667, "sound": "ji", "gueum": "지"},
+      {"beat": 3, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 3.667, "sound": "ji", "gueum": "지"}
+    ],
     "jing": []
   }
 }

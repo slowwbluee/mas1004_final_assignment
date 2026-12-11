@@ -3,7 +3,7 @@
 let ctx = null;
 
 // 소리 종류: 'left' = 궁편(쿵), 'right' = 열편(따), 'both' = 덩, 'cross' = 넘겨치기, 'miss' = 틀림
-//           'kkwaeng' = 쇠 치는 소리(갠), 'ji' = 쇠 막는 소리(지), 'jing' = 징 (합성, 지금은 반주에서 뺌: chart.js PLAY_JING)
+//           'kkwaeng' = 쇠 치는 소리(갠), 'ji' = 쇠 막는 소리(지), 'ddap' = 땁 (지를 조금 크게), 'jing' = 징 (합성, 지금은 반주에서 뺌: chart.js PLAY_JING)
 // 녹음 파일: 동아리에서 녹음한 소리 (앞뒤 공백 자르고 크기 맞춤)
 const SOUND_FILES = {
   left: 'sounds/gung.wav',
@@ -17,6 +17,7 @@ const SOUND_FILES = {
 // 다른 소리 파일을 작게 해서 쓰는 것: 넘겨치기 = 궁 소리를 작게
 const ALIASES = {
   cross: { file: 'left', vol: 0.55 },
+  ddap: { file: 'ji', vol: 1.6 }, // 땁·갯(땁) = 지 소리를 조금 크게
 };
 
 // 소리별 크기: 장구를 크게, 쇠 반주는 작게 (장구가 커져도 깨지지 않게 압축기를 거침)
@@ -27,6 +28,7 @@ const VOLUME = {
   cross: 1.4,
   kkwaeng: 0.35,
   ji: 0.35,
+  ddap: 0.35,
   jing: 0.5,
 };
 
@@ -52,6 +54,7 @@ const BEEPS = {
   cross: { freq: 150, type: 'triangle', dur: 0.18, vol: 0.2 },
   kkwaeng: { freq: 1400, type: 'square', dur: 0.15, vol: 0.12 },
   ji:    { freq: 1400, type: 'square', dur: 0.04, vol: 0.12 },
+  ddap:  { freq: 1400, type: 'square', dur: 0.05, vol: 0.18 },
   // 타이밍 맞추기 박자 소리 "딱" (준비 박은 낮게)
   tick:    { freq: 1800, type: 'square', dur: 0.035, vol: 0.3 },
   tickLow: { freq: 900,  type: 'square', dur: 0.035, vol: 0.25 },

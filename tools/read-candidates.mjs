@@ -37,6 +37,9 @@ const SECTIONS = [
     hint: '빠른갠지갱 아래 "(이음새)" 옆의 한 줄 (휘모리 바로 위)' },
   { id: 'pungryu-hwimori', photo: 'pungryu.jpg', gut: '풍류굿', title: '휘모리', section: '휘모리', lines: 1,
     hint: '맨 아래 왼쪽에 "휘모리"라고 적힌 한 줄' },
+  // 채굿: 두마치 다음 이음새 (쇠는 쇠 가락보 "느린갠지갱 전 이음새"에서 따로)
+  { id: 'chae-ieumsae', photo: 'chae.jpg', gut: '채굿', title: '이음새 (두마치 → 느린 갠지갱)', section: '이음새 (노란 형광펜 줄)', lines: 1, noSoe: true,
+    hint: '왼쪽에 "이음새"라고 적힌 블록(두마치 아래, 느린갠지갱 위)의 둘째 줄. 노란 형광펜이 칠해진 그 줄 하나 전체 (더궁으로 시작)' },
   // 영산굿 (쇠 가락 없음 → noSoe)
   { id: 'yeongsan-gajin-front', photo: 'yeongsan.jpg', gut: '영산굿', title: '가진 영산 앞', section: '가진 영산 앞', lines: 2, noSoe: true,
     hint: '오른쪽에 "앞"이라고 적힌 맨 위 두 줄짜리 블록' },

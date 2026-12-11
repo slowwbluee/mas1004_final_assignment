@@ -34,14 +34,11 @@
       "pungryu-ppareun-gaenjigaeng": 1.0,
       "pungryu-ieumsae-3": "ramp",
       "pungryu-hwimori": 1.2,
-      "yeongsan-gajin-front": 0.83,
-      "yeongsan-a": 0.83,
-      "yeongsan-b": 0.83,
-      "yeongsan-c": 0.83,
-      "yeongsan-gajin-back": 0.83,
+      "chae-ieumsae": "ramp",
+      "yeongsan-gajin": 0.83,
+      "yeongsan-hwimori": 1.2,
       "yeongsan-hwimori-basic": 1.2,
-      "yeongsan-hwimori-var1": 1.2,
-      "yeongsan-hwimori-var2": 1.2
+      "yeongsan-end": 1.2
     }
   },
   "pull": {
@@ -96,7 +93,7 @@
         { "id": "pungryu-ieumsae-1", "title": "이음새", "sub": "느린 풍류 들어가기", "parts": [ { "garak": "pungryu-ieumsae-1", "repeat": 2 } ] },
         { "id": "pungryu-neurin", "title": "느린 풍류", "parts": [ { "garak": "pungryu-neurin", "repeat": 2 } ] },
         { "id": "pungryu-banpungryu", "title": "반풍류", "parts": [ { "garak": "pungryu-banpungryu", "repeat": 2 } ] },
-        { "id": "pungryu-ieumsae-2", "title": "이음새", "sub": "반풍류 → 빠른 갠지갱", "parts": [ { "garak": "pungryu-ieumsae-2", "repeat": 2 } ] },
+        { "id": "pungryu-ieumsae-2", "title": "이음새", "sub": "반풍류 → 빠른 갠지갱", "parts": [ { "garak": "pungryu-ieumsae-2", "repeat": 1 } ] },
         { "id": "pungryu-ppareun-gaenjigaeng", "title": "빠른 갠지갱", "parts": [ { "garak": "pungryu-ppareun-gaenjigaeng", "repeat": 4 } ] },
         { "id": "pungryu-ieumsae-3", "title": "이음새", "sub": "빠른 갠지갱 → 휘모리", "parts": [ { "garak": "pungryu-ieumsae-3", "repeat": 4 } ] },
         { "id": "pungryu-hwimori", "title": "휘모리", "parts": [ { "garak": "pungryu-hwimori", "repeat": 4 } ] },
@@ -105,7 +102,7 @@
             { "garak": "pungryu-ieumsae-1", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-neurin", "label": "느린 풍류", "repeat": null, "tempo": 0.57 },
             { "garak": "pungryu-banpungryu", "label": "반풍류", "repeat": null },
-            { "garak": "pungryu-ieumsae-2", "label": "이음새", "repeat": 2 },
+            { "garak": "pungryu-ieumsae-2", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-ppareun-gaenjigaeng", "label": "빠른 갠지갱", "repeat": null, "tempo": 1.15 },
             { "garak": "pungryu-ieumsae-3", "label": "이음새", "repeat": 1 },
             { "garak": "pungryu-hwimori", "label": "휘모리", "repeat": null }
@@ -126,16 +123,20 @@
         { "id": "chae-all-4", "title": "채굿 전체 (4채)", "short": "전체 4채", "big": true, "sub": "4채부터 휘모리까지 한 번에",
           "parts": [
             { "garak": "chae-4chae", "label": "4채", "repeat": null },
-            { "garak": "chae-dumachi", "label": "두마치", "repeat": 4 },
+            { "garak": "chae-dumachi", "label": "두마치", "repeat": 1 },
+            { "garak": "chae-ieumsae", "label": "이음새", "repeat": 1 },
             { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": 4 },
+            { "garak": "naeneun-ieumsae-2", "label": "맺이", "repeat": 1, "tempo": "ramp" },
             { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8 }
           ] },
         { "id": "chae-7chae", "title": "7채", "parts": [ { "garak": "chae-7chae", "repeat": 2 } ] },
         { "id": "chae-all-7", "title": "채굿 전체 (7채)", "short": "전체 7채", "big": true, "sub": "7채부터 휘모리까지 한 번에",
           "parts": [
             { "garak": "chae-7chae", "label": "7채", "repeat": null },
-            { "garak": "chae-dumachi", "label": "두마치", "repeat": 4 },
+            { "garak": "chae-dumachi", "label": "두마치", "repeat": 1 },
+            { "garak": "chae-ieumsae", "label": "이음새", "repeat": 1 },
             { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": 4 },
+            { "garak": "naeneun-ieumsae-2", "label": "맺이", "repeat": 1, "tempo": "ramp" },
             { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8 }
           ] }
       ]
@@ -145,47 +146,23 @@
       "title": "영산굿",
       "desc": "가진 영산 → 다드래기 영산 → 휘모리 영산",
       "lessons": [
-        { "id": "yeongsan-gajin", "title": "가진 영산", "sub": "앞 → 중간(AA-BB-CC-BBBB-CC-BB) → 뒤, 두 번", "repeatAll": 2,
-          "parts": [
-            { "garak": "yeongsan-gajin-front", "label": "가진 영산 앞", "repeat": 1 },
-            { "garak": "yeongsan-a", "label": "가진 영산 중간 A", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
-            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 4 },
-            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
-            { "garak": "yeongsan-gajin-back", "label": "가진 영산 뒤", "repeat": 1 }
-          ] },
+        { "id": "yeongsan-gajin", "title": "가진 영산", "sub": "앞 → 중간(AA-BB-CC-BBBB-CC-BB) → 뒤, 두 번",
+          "parts": [ { "garak": "yeongsan-gajin", "label": "가진 영산", "repeat": 2 } ] },
         { "id": "yeongsan-dadeuraegi", "title": "다드래기 영산", "short": "다드래기", "sub": "가진 영산 뒤 부분만 되풀이",
           "parts": [ { "garak": "yeongsan-dadeuraegi", "label": "다드래기 영산", "repeat": 2 } ] },
-        { "id": "yeongsan-hwimori", "title": "휘모리 영산", "short": "휘모리", "sub": "기본 4번 → 변주1 4번 → 변주2 2번",
+        { "id": "yeongsan-hwimori", "title": "휘모리 영산", "short": "휘모리", "sub": "기본 4번 → 변주1 4번 → 변주2 2번 → 끝맺음",
           "parts": [
-            { "garak": "yeongsan-hwimori-basic", "label": "휘모리 영산 기본", "repeat": 4 },
-            { "garak": "yeongsan-hwimori-var1", "label": "휘모리 영산 변주1", "repeat": 4 },
-            { "garak": "yeongsan-hwimori-var2", "label": "휘모리 영산 변주2", "repeat": 2 }
+            { "garak": "yeongsan-hwimori", "label": "휘모리 영산", "repeat": 1 },
+            { "garak": "yeongsan-hwimori-basic", "label": "끝맺음", "repeat": 1 },
+            { "garak": "yeongsan-end", "label": "끝", "repeat": 1 }
           ] },
-        { "id": "yeongsan-all", "title": "영산굿 전체", "short": "전체", "big": true, "sub": "가진 영산부터 휘모리 영산까지 한 번에",
+        { "id": "yeongsan-all", "title": "영산굿 전체", "short": "전체", "big": true, "sub": "가진 영산부터 휘모리 영산 끝맺음까지 한 번에",
           "parts": [
-            { "garak": "yeongsan-gajin-front", "label": "가진 영산 앞", "repeat": 1 },
-            { "garak": "yeongsan-a", "label": "가진 영산 중간 A", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
-            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 4 },
-            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
-            { "garak": "yeongsan-gajin-back", "label": "가진 영산 뒤", "repeat": 1 },
-            { "garak": "yeongsan-gajin-front", "label": "가진 영산 앞", "repeat": 1 },
-            { "garak": "yeongsan-a", "label": "가진 영산 중간 A", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
-            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 4 },
-            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
-            { "garak": "yeongsan-gajin-back", "label": "가진 영산 뒤", "repeat": 1 },
+            { "garak": "yeongsan-gajin", "label": "가진 영산", "repeat": 2 },
             { "garak": "yeongsan-dadeuraegi", "label": "다드래기 영산", "repeat": 2 },
-            { "garak": "yeongsan-hwimori-basic", "label": "휘모리 영산 기본", "repeat": 4 },
-            { "garak": "yeongsan-hwimori-var1", "label": "휘모리 영산 변주1", "repeat": 4 },
-            { "garak": "yeongsan-hwimori-var2", "label": "휘모리 영산 변주2", "repeat": 2 }
+            { "garak": "yeongsan-hwimori", "label": "휘모리 영산", "repeat": 1 },
+            { "garak": "yeongsan-hwimori-basic", "label": "끝맺음", "repeat": 1 },
+            { "garak": "yeongsan-end", "label": "끝", "repeat": 1 }
           ] }
       ]
     }

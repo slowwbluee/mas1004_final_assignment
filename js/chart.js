@@ -3,7 +3,7 @@
 
 const LANES = ['left', 'right', 'both', 'cross', 'crossboth']; // crossboth = (덩)
 const GRACE_LANES = ['left', 'right', 'cross', 'any']; // 꾸밈음은 한쪽 터치. any = [더더] 의 둘째 덩 (아무 쪽)
-const SOE_SOUNDS = ['kkwaeng', 'ji'];
+const SOE_SOUNDS = ['kkwaeng', 'ji', 'ddap']; // ddap = 땁 (지를 조금 크게)
 
 export const BASE_BPM = 90;  // 기준 빠르기. 가락별 비율(course.json tempo)과 느리게·빠르게(atSpeed)를 곱한다
 const PLAY_JING = false;     // 징은 지금 반주에서 뺌 (장구 + 쇠만)
