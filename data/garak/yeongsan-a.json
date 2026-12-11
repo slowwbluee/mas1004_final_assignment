@@ -1,0 +1,23 @@
+{
+  "title": "가진 영산 A",
+  "gut": "영산굿",
+  "bpm": 90,
+  "beatsPerBar": 4,
+  "subdivision": 3,
+  "length": 4,
+  "source": "data/gakbo/yeongsan-a.txt",
+  "candidate": true,
+  "tracks": {
+    "janggu": [
+      {"beat": 0, "lane": "both", "gueum": "덩"},
+      {"beat": 1, "lane": "both", "gueum": "덩"},
+      {"beat": 2, "lane": "both", "gueum": "덩"},
+      {"beat": 2.667, "lane": "both", "gueum": "덩"},
+      {"beat": 3, "lane": "left", "gueum": "쿵"},
+      {"beat": 3.333, "lane": "right", "gueum": "따"}
+    ],
+    "buk": [],
+    "kkwaenggwari": [],
+    "jing": []
+  }
+}

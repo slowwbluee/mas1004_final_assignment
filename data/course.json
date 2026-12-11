@@ -29,7 +29,10 @@
       "pungryu-ieumsae-2": "ramp",
       "pungryu-ppareun-gaenjigaeng": 1.0,
       "pungryu-ieumsae-3": "ramp",
-      "pungryu-hwimori": 1.2
+      "pungryu-hwimori": 1.2,
+      "yeongsan-hwimori-basic": 1.2,
+      "yeongsan-hwimori-var1": 1.2,
+      "yeongsan-hwimori-var2": 1.2
     }
   },
   "pull": {
@@ -131,22 +134,48 @@
     {
       "id": "yeongsan",
       "title": "영산굿",
-      "desc": "가진영산 → 다드래기 영산 → 휘모리 영산",
-      "locked": true,
+      "desc": "가진 영산 → 다드래기 영산 → 휘모리 영산",
       "lessons": [
-        { "id": "yeongsan-gajin", "title": "가진영산", "repeatAll": 2,
+        { "id": "yeongsan-gajin", "title": "가진 영산", "sub": "앞 → 중간(AA-BB-CC-BBBB-CC-BB) → 뒤, 두 번", "repeatAll": 2,
           "parts": [
-            { "garak": "yeongsan-a", "label": "가진영산 A", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진영산 B", "repeat": 2 },
-            { "garak": "yeongsan-c", "label": "가진영산 C", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진영산 B", "repeat": 4 },
-            { "garak": "yeongsan-c", "label": "가진영산 C", "repeat": 2 },
-            { "garak": "yeongsan-b", "label": "가진영산 B", "repeat": 2 }
+            { "garak": "yeongsan-gajin-front", "label": "가진 영산 앞", "repeat": 1 },
+            { "garak": "yeongsan-a", "label": "가진 영산 중간 A", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
+            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 4 },
+            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
+            { "garak": "yeongsan-gajin-back", "label": "가진 영산 뒤", "repeat": 1 }
           ] },
-        { "id": "yeongsan-hwimori", "title": "휘모리 영산",
+        { "id": "yeongsan-dadeuraegi", "title": "다드래기 영산", "short": "다드래기", "sub": "가진 영산 뒤 부분만 되풀이",
+          "parts": [ { "garak": "yeongsan-dadeuraegi", "label": "다드래기 영산", "repeat": null } ] },
+        { "id": "yeongsan-hwimori", "title": "휘모리 영산", "short": "휘모리", "sub": "기본 4번 → 변주1 4번 → 변주2 2번",
           "parts": [
-            { "garak": "yeongsan-hwimori-basic", "label": "휘모리 영산 기본", "repeat": 2 },
-            { "garak": "yeongsan-hwimori-var1", "label": "휘모리 영산 변주1", "repeat": 2 },
+            { "garak": "yeongsan-hwimori-basic", "label": "휘모리 영산 기본", "repeat": 4 },
+            { "garak": "yeongsan-hwimori-var1", "label": "휘모리 영산 변주1", "repeat": 4 },
+            { "garak": "yeongsan-hwimori-var2", "label": "휘모리 영산 변주2", "repeat": 2 }
+          ] },
+        { "id": "yeongsan-all", "title": "영산굿 전체", "short": "전체", "big": true, "sub": "가진 영산부터 휘모리 영산까지 한 번에",
+          "parts": [
+            { "garak": "yeongsan-gajin-front", "label": "가진 영산 앞", "repeat": 1 },
+            { "garak": "yeongsan-a", "label": "가진 영산 중간 A", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
+            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 4 },
+            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
+            { "garak": "yeongsan-gajin-back", "label": "가진 영산 뒤", "repeat": 1 },
+            { "garak": "yeongsan-gajin-front", "label": "가진 영산 앞", "repeat": 1 },
+            { "garak": "yeongsan-a", "label": "가진 영산 중간 A", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
+            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 4 },
+            { "garak": "yeongsan-c", "label": "가진 영산 중간 C", "repeat": 2 },
+            { "garak": "yeongsan-b", "label": "가진 영산 중간 B", "repeat": 2 },
+            { "garak": "yeongsan-gajin-back", "label": "가진 영산 뒤", "repeat": 1 },
+            { "garak": "yeongsan-dadeuraegi", "label": "다드래기 영산", "repeat": null },
+            { "garak": "yeongsan-hwimori-basic", "label": "휘모리 영산 기본", "repeat": 4 },
+            { "garak": "yeongsan-hwimori-var1", "label": "휘모리 영산 변주1", "repeat": 4 },
             { "garak": "yeongsan-hwimori-var2", "label": "휘모리 영산 변주2", "repeat": 2 }
           ] }
       ]

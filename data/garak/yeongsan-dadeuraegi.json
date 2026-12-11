@@ -1,0 +1,40 @@
+{
+  "title": "다드래기 영산",
+  "gut": "영산굿",
+  "bpm": 90,
+  "beatsPerBar": 4,
+  "subdivision": 3,
+  "length": 12,
+  "source": "data/gakbo/yeongsan-dadeuraegi.txt",
+  "candidate": true,
+  "tracks": {
+    "janggu": [
+      {"beat": 0, "lane": "both", "gueum": "덩"},
+      {"beat": 0.667, "lane": "both", "gueum": "덩"},
+      {"beat": 1, "lane": "left", "gueum": "쿵"},
+      {"beat": 1.333, "lane": "right", "gueum": "따"},
+      {"beat": 2, "lane": "both", "gueum": "덩"},
+      {"beat": 2.667, "lane": "both", "gueum": "덩"},
+      {"beat": 3, "lane": "left", "gueum": "쿵"},
+      {"beat": 3.333, "lane": "right", "gueum": "따"},
+      {"beat": 4, "lane": "both", "gueum": "덩"},
+      {"beat": 4.667, "lane": "both", "gueum": "덩"},
+      {"beat": 5, "lane": "left", "gueum": "쿵"},
+      {"beat": 5.333, "lane": "right", "gueum": "따"},
+      {"beat": 5.667, "lane": "left", "gueum": "쿵"},
+      {"beat": 6, "lane": "both", "gueum": "덩"},
+      {"beat": 6.667, "lane": "both", "gueum": "덩"},
+      {"beat": 7, "lane": "left", "gueum": "쿵"},
+      {"beat": 7.333, "lane": "right", "gueum": "따"},
+      {"beat": 8, "lane": "both", "gueum": "더궁", "grace": {"lane": "left"}},
+      {"beat": 9, "lane": "both", "gueum": "덩"},
+      {"beat": 9.667, "lane": "right", "gueum": "따"},
+      {"beat": 10, "lane": "left", "gueum": "쿵"},
+      {"beat": 10.333, "lane": "right", "gueum": "따"},
+      {"beat": 11, "lane": "right", "gueum": "따"}
+    ],
+    "buk": [],
+    "kkwaenggwari": [],
+    "jing": []
+  }
+}

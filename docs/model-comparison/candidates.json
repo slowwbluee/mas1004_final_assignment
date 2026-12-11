@@ -760,5 +760,457 @@
       "000 000 000 000"
     ],
     "errors": []
+  },
+  {
+    "id": "yeongsan-gajin-front",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩00 더덩0 덩0덩 000\n더궁0 쿵따쿵 쿵0덩 000\n```",
+    "ms": 4199,
+    "lines": [
+      "덩00 덩덩0 덩0덩 000",
+      "더궁0 쿵따쿵 쿵0덩 000"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-gajin-front",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```text\n덩00 더덩0 덩0덩 000\n더궁0 쿵따쿵 쿵0덩 000\n```",
+    "ms": 6346,
+    "lines": [
+      "덩00 덩덩0 덩0덩 000",
+      "더궁0 쿵따쿵 쿵0덩 000"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-gajin-front",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩00 더덩0 덩0덩 000\n더궁0 쿵따쿵 쿵0덩 000\n```",
+    "ms": 10820,
+    "lines": [
+      "덩00 덩덩0 덩0덩 000",
+      "더궁0 쿵따쿵 쿵0덩 000"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-gajin-front",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩00 더덩0 덩0덩 000\n더궁0 쿵따쿵 쿵0덩 000\n```",
+    "ms": 9204,
+    "lines": [
+      "덩00 덩덩0 덩0덩 000",
+      "더궁0 쿵따쿵 쿵0덩 000"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-a",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩00 덩00 덩0더 쿵따0\n```",
+    "ms": 5801,
+    "lines": [
+      "덩00 덩00 덩0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-a",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩00 덩00 덩0더 쿵따0\n```",
+    "ms": 5479,
+    "lines": [
+      "덩00 덩00 덩0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-a",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩00 덩00 덩0더 쿵따0\n```",
+    "ms": 10735,
+    "lines": [
+      "덩00 덩00 덩0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-a",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩00 덩00 덩0더 쿵따0\n```",
+    "ms": 10200,
+    "lines": [
+      "덩00 덩00 덩0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-b",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0더 궁따궁 덩0더 궁따0\n```",
+    "ms": 4253,
+    "lines": [
+      "덩0덩 쿵따쿵 덩0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-b",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```text\n덩0더 쿵따쿵 덩0더 쿵따0\n```",
+    "ms": 3545,
+    "lines": [
+      "덩0덩 쿵따쿵 덩0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-b",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따쿵 덩0더 쿵따0\n```",
+    "ms": 8916,
+    "lines": [
+      "덩0덩 쿵따쿵 덩0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-b",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따쿵 덩0더 쿵따0\n```",
+    "ms": 9826,
+    "lines": [
+      "덩0덩 쿵따쿵 덩0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-c",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n더궁0 쿵따쿵 쿵0더 쿵따0\n```",
+    "ms": 4335,
+    "lines": [
+      "더궁0 쿵따쿵 쿵0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-c",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n더궁0 쿵따쿵 쿵0덩 쿵따0\n```",
+    "ms": 4691,
+    "lines": [
+      "더궁0 쿵따쿵 쿵0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-c",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n더궁0 쿵따쿵 쿵0더 쿵따0\n```",
+    "ms": 10097,
+    "lines": [
+      "더궁0 쿵따쿵 쿵0덩 쿵따0"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-c",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n더궁0 쿵따쿵 쿵00 더쿵따\n```",
+    "ms": 9084,
+    "lines": [
+      "더궁0 쿵따쿵 쿵00 더궁따"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-gajin-back",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따0 덩0더 쿵따0\n덩0더 쿵따쿵 덩0더 쿵따0\n더궁0 덩0따 쿵따0 따00\n```",
+    "ms": 3576,
+    "lines": [
+      "덩0덩 쿵따0 덩0덩 쿵따0",
+      "덩0덩 쿵따쿵 덩0덩 쿵따0",
+      "더궁0 덩0따 쿵따0 따00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-gajin-back",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따0 덩0더 쿵따0\n덩0더 쿵따쿵 덩0더 쿵따0\n더궁0 덩0따 쿵따0 따00\n```",
+    "ms": 5079,
+    "lines": [
+      "덩0덩 쿵따0 덩0덩 쿵따0",
+      "덩0덩 쿵따쿵 덩0덩 쿵따0",
+      "더궁0 덩0따 쿵따0 따00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-gajin-back",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0더 구따0 덩0더 구따0\n덩0더 구따구 덩0더 구따0\n더궁0 덩0따 구따0 따00\n```",
+    "ms": 7913,
+    "lines": [
+      "덩0덩 쿵따0 덩0덩 쿵따0",
+      "덩0덩 쿵따쿵 덩0덩 쿵따0",
+      "더궁0 덩0따 쿵따0 따00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-gajin-back",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따0 덩0더 쿵따0\n덩0더 쿵따쿵 덩0더 쿵따0\n더궁0 덩0따 쿵따0 따00\n```",
+    "ms": 7818,
+    "lines": [
+      "덩0덩 쿵따0 덩0덩 쿵따0",
+      "덩0덩 쿵따쿵 덩0덩 쿵따0",
+      "더궁0 덩0따 쿵따0 따00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-dadeuraegi",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따0 덩0더 쿵따0\n덩0더 쿵따쿵 덩0더 쿵따0\n더궁0 덩0따 쿵따0 따00\n```",
+    "ms": 2760,
+    "lines": [
+      "덩0덩 쿵따0 덩0덩 쿵따0",
+      "덩0덩 쿵따쿵 덩0덩 쿵따0",
+      "더궁0 덩0따 쿵따0 따00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-dadeuraegi",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따0 덩0더 쿵따0\n덩0더 쿵따쿵 덩0더 쿵따0\n더궁0 덩0따 쿵따0 따00\n```",
+    "ms": 3281,
+    "lines": [
+      "덩0덩 쿵따0 덩0덩 쿵따0",
+      "덩0덩 쿵따쿵 덩0덩 쿵따0",
+      "더궁0 덩0따 쿵따0 따00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-dadeuraegi",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따0 덩0더 쿵따0\n덩0더 쿵따쿵 덩0더 쿵따0\n더궁0 덩0따 쿵따0 따00\n```",
+    "ms": 9816,
+    "lines": [
+      "덩0덩 쿵따0 덩0덩 쿵따0",
+      "덩0덩 쿵따쿵 덩0덩 쿵따0",
+      "더궁0 덩0따 쿵따0 따00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-dadeuraegi",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0더 쿵따0 덩0더 쿵따0\n덩0더 쿵따쿵 덩0더 쿵따0\n더궁0 덩0따 쿵따0 따00\n```",
+    "ms": 9269,
+    "lines": [
+      "덩0덩 쿵따0 덩0덩 쿵따0",
+      "덩0덩 쿵따쿵 덩0덩 쿵따0",
+      "더궁0 덩0따 쿵따0 따00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-basic",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩00 덩00 (쿵)0따 (쿵)00\n```",
+    "ms": 2471,
+    "lines": [
+      "덩00 덩00 (쿵)0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-basic",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩00 덩00 (쿵)0따 (쿵)00\n```",
+    "ms": 2549,
+    "lines": [
+      "덩00 덩00 (쿵)0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-basic",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩00 덩00 (쿵)0따 (쿵)00\n```",
+    "ms": 5282,
+    "lines": [
+      "덩00 덩00 (쿵)0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-basic",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩00 덩00 (쿵)0따 (쿵)00\n```",
+    "ms": 4821,
+    "lines": [
+      "덩00 덩00 (쿵)0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-var1",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0따 (쿵)00 (쿵)0따 (쿵)00\n```",
+    "ms": 2785,
+    "lines": [
+      "덩0따 (쿵)00 (쿵)0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-var1",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0따 (쿵)00 (쿵)0따 (쿵)00\n```",
+    "ms": 2252,
+    "lines": [
+      "덩0따 (쿵)00 (쿵)0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-var1",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0따 (쿵)00 쿵0따 (쿵)00\n```",
+    "ms": 6216,
+    "lines": [
+      "덩0따 (쿵)00 쿵0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-var1",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0따 (쿵)00 쿵0따 (쿵)00\n```",
+    "ms": 7292,
+    "lines": [
+      "덩0따 (쿵)00 쿵0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-var2",
+    "model": "gpt-6.2-sol",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0따 (쿵)00 궁0따 (쿵)00\n```",
+    "ms": 4602,
+    "lines": [
+      "덩0따 (쿵)00 쿵0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-var2",
+    "model": "gpt-6.2-sol",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0따 (쿵)00 쿵0따 (쿵)00\n```",
+    "ms": 5039,
+    "lines": [
+      "덩0따 (쿵)00 쿵0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-var2",
+    "model": "claude-sonnet-5-5",
+    "run": 1,
+    "part": "janggu",
+    "text": "```\n덩0따 (쿵)00 쿵0따 (쿵)00\n```",
+    "ms": 7268,
+    "lines": [
+      "덩0따 (쿵)00 쿵0따 (쿵)00"
+    ],
+    "errors": []
+  },
+  {
+    "id": "yeongsan-hwimori-var2",
+    "model": "claude-sonnet-5-5",
+    "run": 2,
+    "part": "janggu",
+    "text": "```\n덩0따 (쿵)00 쿵0따 (쿵)00\n```",
+    "ms": 8214,
+    "lines": [
+      "덩0따 (쿵)00 쿵0따 (쿵)00"
+    ],
+    "errors": []
   }
 ]

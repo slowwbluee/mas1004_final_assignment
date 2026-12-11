@@ -37,6 +37,25 @@ const SECTIONS = [
     hint: '빠른갠지갱 아래 "(이음새)" 옆의 한 줄 (휘모리 바로 위)' },
   { id: 'pungryu-hwimori', photo: 'pungryu.jpg', gut: '풍류굿', title: '휘모리', section: '휘모리', lines: 1,
     hint: '맨 아래 왼쪽에 "휘모리"라고 적힌 한 줄' },
+  // 영산굿 (쇠 가락 없음 → noSoe)
+  { id: 'yeongsan-gajin-front', photo: 'yeongsan.jpg', gut: '영산굿', title: '가진 영산 앞', section: '가진 영산 앞', lines: 2, noSoe: true,
+    hint: '오른쪽에 "앞"이라고 적힌 맨 위 두 줄짜리 블록' },
+  { id: 'yeongsan-a', photo: 'yeongsan.jpg', gut: '영산굿', title: '가진 영산 A', section: '가진 영산 중간 A줄', lines: 1, noSoe: true,
+    hint: '오른쪽에 "중간"이라고 적힌 블록에서, 왼쪽에 파란 글씨 "A -"가 붙은 첫째 줄만' },
+  { id: 'yeongsan-b', photo: 'yeongsan.jpg', gut: '영산굿', title: '가진 영산 B', section: '가진 영산 중간 B줄', lines: 1, noSoe: true,
+    hint: '오른쪽에 "중간"이라고 적힌 블록에서, 왼쪽에 파란 글씨 "B -"가 붙은 둘째 줄만' },
+  { id: 'yeongsan-c', photo: 'yeongsan.jpg', gut: '영산굿', title: '가진 영산 C', section: '가진 영산 중간 C줄', lines: 1, noSoe: true,
+    hint: '오른쪽에 "중간"이라고 적힌 블록에서, 왼쪽에 파란 글씨 "C -"가 붙은 셋째 줄만' },
+  { id: 'yeongsan-gajin-back', photo: 'yeongsan.jpg', gut: '영산굿', title: '가진 영산 뒤', section: '가진 영산 뒤', lines: 3, noSoe: true,
+    hint: '오른쪽에 "뒤"라고 적힌 세 줄짜리 블록 (중간 블록 바로 아래)' },
+  { id: 'yeongsan-dadeuraegi', photo: 'yeongsan.jpg', gut: '영산굿', title: '다드래기 영산', section: '다드래기 영산 (뒤만 반복)', lines: 3, noSoe: true,
+    hint: '왼쪽에 "다드래기 영산", 오른쪽에 "뒤만 반복"이라고 적힌 세 줄짜리 블록' },
+  { id: 'yeongsan-hwimori-basic', photo: 'yeongsan.jpg', gut: '영산굿', title: '휘모리 영산 기본', section: '휘모리 영산 기본', lines: 1, noSoe: true,
+    hint: '왼쪽 "휘모리 영산" 옆, 오른쪽에 "기본"이라고 적힌 한 줄' },
+  { id: 'yeongsan-hwimori-var1', photo: 'yeongsan.jpg', gut: '영산굿', title: '휘모리 영산 변주1', section: '휘모리 영산 변주1', lines: 1, noSoe: true,
+    hint: '오른쪽에 "변주1"이라고 적힌 한 줄' },
+  { id: 'yeongsan-hwimori-var2', photo: 'yeongsan.jpg', gut: '영산굿', title: '휘모리 영산 변주2', section: '휘모리 영산 변주2', lines: 1, noSoe: true,
+    hint: '오른쪽에 "변주2"라고 적힌 맨 아래 한 줄' },
 ];
 const structure = { beats: 4, sub: 3 };
 
@@ -55,7 +74,7 @@ const jobs = [];
 for (const s of todo) {
   for (const model of MODELS) {
     for (let run = 1; run <= JANGGU_RUNS; run++) jobs.push({ s, model, run, part: 'janggu' });
-    jobs.push({ s, model, run: 1, part: 'soe' });
+    if (!s.noSoe) jobs.push({ s, model, run: 1, part: 'soe' });
   }
 }
 console.log(`${todo.length}개 가락, 호출 ${jobs.length}번`);
@@ -113,6 +132,7 @@ for (const s of todo) {
   const sp = pick(ss);
   md += `\n## ${s.gut} ${s.title} (\`${s.id}\`)\n\n### 장구 — ${jp ? `${jp.total}번 중 ${jp.agree}번 같은 답` : '읽기 실패'}\n\n`;
   for (const [title, list] of [['장구', jj], ['쇠', ss]]) {
+    if (title === '쇠' && s.noSoe) { md += '\n### 쇠 — 가락보에 없음\n'; continue; }
     if (title === '쇠') md += `\n### 쇠 — ${sp ? (sp.agree === sp.total ? '두 모델 같음' : '두 모델 다름 (gpt-6.2-sol 답을 후보로)') : '읽기 실패'}\n\n`;
     const okList = list.filter((j) => j.lines.length);
     const table = okList.length ? diffByBeat(okList.map((j) => ({ label: j.model, lines: j.lines }))) : [];
@@ -126,7 +146,7 @@ for (const s of todo) {
   if (!jp) continue;
   const txt = [
     `# 후보 (사람 확인 전): ${s.gut} "${s.title}"`,
-    `# 장구: 모델 ${jp.total}번 중 ${jp.agree}번 같은 답. 쇠: ${sp ? (sp.agree === sp.total ? '두 모델 같음' : '두 모델 다름') : '못 읽음'}`,
+    `# 장구: 모델 ${jp.total}번 중 ${jp.agree}번 같은 답. 쇠: ${s.noSoe ? '가락보에 없음' : sp ? (sp.agree === sp.total ? '두 모델 같음' : '두 모델 다름') : '못 읽음'}`,
     `# 자세히: docs/model-comparison/candidates.md. 확인되면 "상태: 후보" 줄과 이 주석을 지울 것`,
     `상태: 후보`,
     `가락: ${s.title}`,

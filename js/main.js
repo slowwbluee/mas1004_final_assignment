@@ -128,10 +128,10 @@ for (const d of document.querySelectorAll('[data-close]')) d.addEventListener('c
 
 // 레슨 카드 속도 버튼에 보일 비율: 가락 하나짜리 레슨만 (휘모리 108 BPM 등)
 function tempoFactorOf(lesson) {
-  const ids = new Set(lesson.parts.map((p) => p.garak));
-  if (ids.size !== 1) return 1;
-  const f = course.tempo?.garak?.[[...ids][0]];
-  return typeof f === 'number' ? f : 1;
+  // 가락이 여럿이어도 빠르기 비율이 모두 같으면 그 비율 (휘모리 영산 기본·변주1·변주2)
+  const fs = new Set(lesson.parts.map((p) => course.tempo?.garak?.[p.garak] ?? 1));
+  const [f] = fs;
+  return fs.size === 1 && typeof f === 'number' ? f : 1;
 }
 
 function openLessonSheet(lesson) {
