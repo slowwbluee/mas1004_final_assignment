@@ -53,25 +53,31 @@ function checkGarak(data, name = '', pull = null) {
 }
 
 // 빠르기 지도: 박(전체 차트 기준) → 빠르기 비율. 구간마다 비율이 f0 → f1 로 고르게 바뀜
-// blocks: [{ start, len, spec }] (spec = 숫자 비율 | 'ramp')
+// blocks: [{ start, len, spec }] (spec = 숫자 비율 | 'ramp' | [처음, 끝])
 // - 숫자: 그 비율 그대로. 다음 블록 비율이 다르면 이 블록 끝 rampBeats 박 동안 다음 비율로 바뀜
 // - 'ramp' (이음새): 앞 블록 비율 → 다음 블록 비율로 블록 전체에 걸쳐 바뀜 (없으면 1)
+// - [처음, 끝] (몰아치기): 블록 전체에 걸쳐 처음 비율 → 끝 비율 (예: 내는굿 마지막 휘모리)
 function buildTempo(blocks, rampBeats) {
   const segs = [];
+  const startOf = (spec) => (typeof spec === 'number' ? spec : Array.isArray(spec) ? spec[0] : null);
   const nextFixed = (i) => {
-    for (let j = i + 1; j < blocks.length; j++) if (typeof blocks[j].spec === 'number') return blocks[j].spec;
+    for (let j = i + 1; j < blocks.length; j++) if (startOf(blocks[j].spec) !== null) return startOf(blocks[j].spec);
     return null;
   };
   blocks.forEach((b, i) => {
     const end = b.start + b.len;
     const prev = segs.length ? segs[segs.length - 1].f1 : 1;
+    if (Array.isArray(b.spec)) {
+      segs.push({ b0: b.start, b1: end, f0: b.spec[0], f1: b.spec[1] });
+      return;
+    }
     if (typeof b.spec !== 'number') {
       const to = nextFixed(i) ?? prev;
       segs.push({ b0: b.start, b1: end, f0: prev, f1: to });
       return;
     }
     const f = b.spec;
-    const next = i + 1 < blocks.length && typeof blocks[i + 1].spec === 'number' ? blocks[i + 1].spec : null;
+    const next = i + 1 < blocks.length ? startOf(blocks[i + 1].spec) : null;
     if (next !== null && next !== f && rampBeats > 0) {
       const r = Math.min(rampBeats, b.len);
       if (b.len > r) segs.push({ b0: b.start, b1: end - r, f0: f, f1: f });
@@ -206,7 +212,7 @@ export function chartFromStage(stage, unknownRepeat, opts = {}) {
         repeat: p.repeat ?? unknownRepeat,
         repeatUnknown: p.repeat == null,
         label: p.label || garak.title,
-        tempo: tempoOf[p.garak] ?? 1,
+        tempo: p.tempo ?? tempoOf[p.garak] ?? 1, // 레슨 part 의 tempo 가 가락 비율보다 먼저
       };
     });
   if (!once.length) throw new Error(`${stage.title}: 칠 수 있는 가락이 아직 없어요`);

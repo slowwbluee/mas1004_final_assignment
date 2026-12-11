@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" font-family="sans-serif" font-size="12"><rect width="100%" height="100%" fill="#f4ecda"/>
+<text x="10" y="18" font-size="14" fill="#3b2a1a">내는굿 전체 녹음: 장단마다 빠르기 (BPM). 굵은 선 = 녹음, 점선 = 게임</text>
+<line x1="50" y1="230.0" x2="620" y2="230.0" stroke="#e0cba6"/><text x="44" y="234.0" text-anchor="end" fill="#8a6a4a">90</text>
+<line x1="50" y1="190.0" x2="620" y2="190.0" stroke="#e0cba6"/><text x="44" y="194.0" text-anchor="end" fill="#8a6a4a">100</text>
+<line x1="50" y1="150.0" x2="620" y2="150.0" stroke="#e0cba6"/><text x="44" y="154.0" text-anchor="end" fill="#8a6a4a">110</text>
+<line x1="50" y1="110.0" x2="620" y2="110.0" stroke="#e0cba6"/><text x="44" y="114.0" text-anchor="end" fill="#8a6a4a">120</text>
+<line x1="50" y1="70.0" x2="620" y2="70.0" stroke="#e0cba6"/><text x="44" y="74.0" text-anchor="end" fill="#8a6a4a">130</text>
+<line x1="50" y1="30.0" x2="620" y2="30.0" stroke="#e0cba6"/><text x="44" y="34.0" text-anchor="end" fill="#8a6a4a">140</text>
+<line x1="57.63166666666667" y1="181.60000000000002" x2="94.85583333333334" y2="181.60000000000002" stroke="#6e3b63" stroke-width="5"/>
+<line x1="94.85583333333334" y1="162.39999999999998" x2="130.4175" y2="162.39999999999998" stroke="#6e3b63" stroke-width="5"/>
+<line x1="130.4175" y1="170.39999999999998" x2="166.64416666666665" y2="170.39999999999998" stroke="#6e3b63" stroke-width="5"/>
+<line x1="166.64416666666665" y1="153.60000000000002" x2="201.47750000000002" y2="153.60000000000002" stroke="#6e3b63" stroke-width="5"/>
+<text x="129.5545833333333" y="143.60000000000002" text-anchor="middle" fill="#6e3b63">휘모리 106</text>
+<line x1="201.47750000000002" y1="166.39999999999998" x2="273.25" y2="166.39999999999998" stroke="#2f5b8c" stroke-width="5"/>
+<line x1="273.25" y1="158.39999999999998" x2="343.66083333333336" y2="158.39999999999998" stroke="#2f5b8c" stroke-width="5"/>
+<text x="272.56916666666666" y="148.39999999999998" text-anchor="middle" fill="#2f5b8c">된삼채 107</text>
+<line x1="343.66083333333336" y1="180.8" x2="380.79" y2="180.8" stroke="#c08a2e" stroke-width="5"/>
+<text x="362.22541666666666" y="170.8" text-anchor="middle" fill="#c08a2e">이음새1 102</text>
+<line x1="380.79" y1="220.8" x2="421.97249999999997" y2="220.8" stroke="#b3412f" stroke-width="5"/>
+<line x1="421.97249999999997" y1="214.0" x2="462.41083333333336" y2="214.0" stroke="#b3412f" stroke-width="5"/>
+<text x="421.60041666666666" y="204.0" text-anchor="middle" fill="#b3412f">느린 갠지갱 93</text>
+<line x1="462.41083333333336" y1="110.80000000000001" x2="494.125" y2="110.80000000000001" stroke="#c08a2e" stroke-width="5"/>
+<text x="478.2679166666667" y="130.8" text-anchor="middle" fill="#c08a2e">이음새2 120</text>
+<line x1="494.125" y1="102.0" x2="525.2850000000001" y2="102.0" stroke="#6e3b63" stroke-width="5"/>
+<line x1="525.2850000000001" y1="100.80000000000001" x2="556.3499999999999" y2="100.80000000000001" stroke="#6e3b63" stroke-width="5"/>
+<line x1="556.3499999999999" y1="100.80000000000001" x2="587.415" y2="100.80000000000001" stroke="#6e3b63" stroke-width="5"/>
+<line x1="587.415" y1="99.60000000000002" x2="610.6583333333333" y2="99.60000000000002" stroke="#6e3b63" stroke-width="5"/>
+<text x="552.3916666666667" y="119.60000000000002" text-anchor="middle" fill="#6e3b63">휘모리 122</text>
+<line x1="494.125" y1="102.0" x2="618.4166666666666" y2="50.0" stroke="#6e3b63" stroke-width="2" stroke-dasharray="5 4"/><text x="618.4166666666666" y="44.0" text-anchor="end" fill="#6e3b63">게임: 135까지</text>
+<text x="620" y="288" text-anchor="end" fill="#8a6a4a">시간 (초) 0 → 36</text></svg>
