@@ -107,18 +107,31 @@ function showMap() {
   const total = allLessons().reduce((s, l) => s + starsOf(progress, l.id), 0);
   el.starTotal.textContent = `★ ${total}`;
   const node = renderMap(el.map, course.units, progress, states, pickLesson, unlockAll);
-  // 풍이: 지금 할 레슨이 바뀌었으면 (방금 깬 레슨에서) 날아옴
-  const curId = node?.dataset.lesson || null;
-  const fromId = pungiAt && pungiAt !== curId && states[pungiAt] === 'done' ? pungiAt : null;
-  pungiAt = curId;
   // 스크롤: 마지막으로 친 레슨 자리 (없으면 지금 할 레슨). 모든 레슨 열기에서는 지금 할 레슨이 맨 위 기초라 자꾸 맨 위로 갔음
   const lastId = localStorage.getItem(LAST_KEY);
   const lastNode = lastId ? el.map.querySelector(`[data-lesson="${lastId}"]`) : null;
+  // 풍이: 보고 있는 자리 근처의 "다음에 할 레슨" 옆 (pungiSpot). 자리가 바뀌었으면 방금 깬 레슨에서 날아옴
+  const spotId = pungiSpot(lastId, node?.dataset.lesson || null);
+  const fromId = pungiAt && pungiAt !== spotId && states[pungiAt] === 'done' ? pungiAt : null;
+  pungiAt = spotId;
+  const spot = spotId ? el.map.querySelector(`[data-lesson="${spotId}"]`) : null;
   requestAnimationFrame(() => {
     scrollToNode(el.map, lastNode || node);
     const from = fromId ? el.map.querySelector(`[data-lesson="${fromId}"]`) : null;
-    placePungi(el.map, node, from);
+    placePungi(el.map, spot, from);
   });
+}
+
+// 풍이 자리: 마지막으로 친 레슨이 아직 안 깼으면 그 레슨, 깼으면 그 뒤 처음 열린 안 깬 레슨, 없으면 지금 할 레슨.
+// 예전엔 늘 "지금 할 레슨"이었는데, 모든 레슨 열기에서는 그게 맨 위 기초라 스크롤한 자리에서 풍이가 안 보였음 (폰)
+function pungiSpot(lastId, curId) {
+  const list = allLessons();
+  const i = lastId ? list.findIndex((l) => l.id === lastId) : -1;
+  if (i < 0) return curId;
+  const playable = (id) => states[id] === 'current' || states[id] === 'open';
+  if (playable(lastId)) return lastId;
+  const next = list.slice(i + 1).find((l) => playable(l.id));
+  return next ? next.id : curId;
 }
 
 function pickLesson(lesson, state) {
