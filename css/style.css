@@ -54,7 +54,10 @@ body[data-screen="play"] .play-screen { display: flex; touch-action: none; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px 14px 10px 18px;
 }
-.topbar .app { font-family: var(--title); font-size: 24px; }
+.topbar .brand { display: flex; flex-direction: column; line-height: 1.1; }
+.topbar .app { font-family: var(--title); font-size: 28px; letter-spacing: .04em; }
+.topbar .tagline { font-size: 12px; color: var(--muted); margin-top: 3px; letter-spacing: .02em; }
+.result-brand { font-family: var(--title); font-size: 15px; color: var(--muted); letter-spacing: .08em; margin-bottom: -4px; }
 .top-right { display: flex; align-items: center; gap: 6px; }
 .star-total { color: var(--gold); font-weight: 700; font-size: 16px; }
 /* 창살 격자 띠 (옅게) */

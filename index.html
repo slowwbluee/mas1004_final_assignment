@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#f4ecda">
-  <title>풍물 리듬 게임</title>
+  <title>풍덩</title>
+  <meta name="application-name" content="풍덩">
+  <meta name="apple-mobile-web-app-title" content="풍덩">
+  <meta name="description" content="풍덩 (Pungdeong): 풍물에 빠져보자. 장단을 익히는 장구 리듬 게임">
   <!-- 제목: 송명(붓 느낌 명조), 본문: 고운돋움. 둘 다 무료(OFL). 인터넷이 안 되면 기본 글꼴로 보임 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +19,10 @@
   <!-- ===== 지도 ===== -->
   <section class="screen map-screen" id="map-screen">
     <header class="topbar">
-      <span class="app" id="app-title">풍물 리듬 게임</span>
+      <span class="brand">
+        <span class="app" id="app-title">풍덩</span>
+        <span class="tagline">풍물에 빠져보자</span>
+      </span>
       <span class="top-right">
         <span class="star-total" id="star-total">★ 0</span>
         <button type="button" class="icon-btn" id="settings-btn" aria-label="설정">⚙</button>
@@ -95,6 +101,7 @@
   <!-- 레슨 결과 -->
   <div class="overlay hidden" id="result-overlay">
     <div class="panel">
+      <div class="result-brand">풍덩</div>
       <h1 id="result-title">결과</h1>
       <div class="result-stars" id="result-stars"></div>
       <div class="result-acc" id="result-acc"></div>

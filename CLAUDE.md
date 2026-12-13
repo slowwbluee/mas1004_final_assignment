@@ -1,4 +1,5 @@
-# 풍물 리듬 게임
+# 풍덩 (Pungdeong)
+앱 이름 "풍덩": 풍물의 "풍" + 첫 소리 "덩", 풍덩 뛰어든다는 뜻 (사용자가 정함). 부제 "풍물에 빠져보자"
 기말 프로젝트. 풍물 동아리 새내기가 장단을 익히는 리듬 게임.
 폰 브라우저에서 돌아가는 웹앱 (HTML/CSS/JavaScript, 프레임워크 없음).
 서강풍연(필봉 방식) 가락 기준.
@@ -28,7 +29,7 @@
 - 진행 상황: localStorage pungmul.progress = { 레슨id: { stars, best: { 단계: 정확도 } } }. 설정에서 "처음부터"
 - 플레이 화면: 위에 지금 가락 이름 크게 + "2 / 4". ★★ 에서는 가락 이름을 조금 작게. 진행 막대, 콤보
 - 결과: 통과/별, 정확도, Perfect·Good·Miss, 타이밍 통계. 다음 = 다음 별 단계, 없으면 다음 레슨
-- 북 모드는 일단 뺌. 어르기(시작 전 장단)는 안 넣음. 앱 이름은 나중에 정함 (지금 "풍물 리듬 게임")
+- 북 모드는 일단 뺌. 어르기(시작 전 장단)는 안 넣음. 앱 이름 "풍덩": 지도 맨 위 제목(송명 28px) + 작은 부제 "풍물에 빠져보자", 탭 제목, 결과 화면 위 작게. 소개는 README.md
 
 ## 디자인 (한국 전통 느낌)
 - 바탕 한지 아이보리(#f4ecda), 버튼·길·노트 테두리는 갈색 계열. 검은 바탕 쓰지 않음
@@ -249,7 +250,7 @@
     gemini-3.8-flash 칸 위치 틀림, gemini-4-hydrogen 빈 답
 
 ## 파일 구조
-- index.html, css/style.css
+- README.md (앱 소개: 풍덩), index.html, css/style.css
 - js/main.js (화면 흐름·플레이·반주 예약·결과·설정·타이밍 보정 반영), map.js (지도·레슨 카드), pungi.js (지도 캐릭터 풍이), course.js (코스·진행 상황·별), calibrate.js (타이밍 맞추기), stats.js (평균·표준편차), audio.js (시계·소리), chart.js (JSON → 초, 레슨 가락 이어 붙이기), input.js (터치·키),
   judge.js (판정·점수·콤보), render.js (canvas 그리기), debug.js (디버그 표시)
 - data/course.json (지도: 단원·레슨·순서·반복), data/gakbo/ (칸 표기), data/garak/ (게임 JSON), data/test-garak.json (예전 테스트 가락), sounds/ (소리 파일)
