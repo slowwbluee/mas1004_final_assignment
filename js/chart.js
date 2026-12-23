@@ -218,7 +218,8 @@ function hintForRep(mode, rep) {
   return mode && typeof mode === 'object' && 'once' in mode ? (rep === 1 ? mode.once : mode.then ?? 'bar') : mode;
 }
 
-// - { base: 방식, hideDeongRun: N }: base 대로 보이되, 덩이 한 박씩 N번 넘게 이어지는 곳(덩00 덩00 …)은 숨김 (예: 7채 2·3줄 덩 7번)
+// - { base: 방식, hideDeongRun: N, lines: { 줄: 'all' | [박] } }: base 대로 보이되, 덩이 한 박씩 N번 넘게 이어지는 곳(덩00 덩00 …)은 숨김 (예: 7채 2·3줄 덩 7번),
+//   lines 의 줄은 노트 전부, 또는 그 박만 노트 전부 (예: 가진 영산 2줄 'all')
 function deongRuns(g, min) {
   const hide = new Set(); let run = [];
   const flush = () => { if (run.length >= min) run.forEach((n) => hide.add(n)); run = []; };
@@ -235,7 +236,14 @@ function deongRuns(g, min) {
 function hintNotes(g, mode = 'bar') {
   if (mode && typeof mode === 'object' && 'base' in mode) {
     const show = hintNotes(g, mode.base);
-    for (const n of deongRuns(g, mode.hideDeongRun ?? 3)) show.delete(n);
+    if (mode.hideDeongRun) for (const n of deongRuns(g, mode.hideDeongRun)) show.delete(n);
+    // lines: { 줄 번호(1부터): 'all' | [박 번호] } = 그 줄은 노트 전부, 또는 그 박만 노트 전부
+    //   (예: 가진 영산 2줄 'all', 처음 바퀴의 5줄 [2, 4] = 쿵따쿵·쿵따)
+    for (const n of g.janggu) {
+      const beatIn = Math.floor(g.musicBeat(n.beat) + 1e-6);
+      const spec = mode.lines?.[Math.floor(beatIn / g.beatsPerBar) + 1];
+      if (spec === 'all' || (Array.isArray(spec) && spec.includes((beatIn % g.beatsPerBar) + 1))) show.add(n);
+    }
     return show;
   }
   const show = new Set();
@@ -266,7 +274,7 @@ export async function loadChart(url, repeat = 1) {
 }
 
 // 레슨 하나 → 차트 (칸 표기 없는 가락은 건너뜀). stage: { title, parts: [{ garak, garakData, repeat, label }], repeatAll }
-// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } }, hint3: { id: 'bar' | 'beats' | 'firstCross' | [박 번호] | { first, all } | { once, then } | { base, hideDeongRun } } } (data/course.json)
+// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } }, hint3: { id: 'bar' | 'beats' | 'firstCross' | [박 번호] | { first, all } | { once, then } | { base, hideDeongRun, lines } } } (data/course.json)
 export function chartFromStage(stage, unknownRepeat, opts = {}) {
   const tempoOf = opts.tempo?.garak || {};
   const once = stage.parts

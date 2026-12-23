@@ -48,7 +48,7 @@
     "pungryu-ppareun-gaenjigaeng": { "3": 0, "4": 0 }
   },
   "hint3": {
-    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none' | [박 번호](장단마다 그 박 첫 칸만, 이음새2 [1, 2] = 더궁 더궁) | { first: [박], all: [박] }(first 박은 첫 칸만, all 박은 노트 전부, 빠른 갠지갱) | { once: 방식, then: 방식 }(처음 한 바퀴만 once, 나머지 반복은 then, 풍류굿 휘모리). { base: 방식, hideDeongRun: N }(base 대로 보이되 한 박씩 덩이 N번 넘게 이어지는 곳은 숨김, 4채·7채). 레슨 part 에 hint3 를 적으면 그 part 만 (채굿의 느린 갠지갱·휘모리는 내는굿 파일을 같이 써서 part 에 적음). 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정, 이어서 풍류굿 가락 모두 대박 (2026-12-23)",
+    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none' | [박 번호](장단마다 그 박 첫 칸만, 이음새2 [1, 2] = 더궁 더궁) | { first: [박], all: [박] }(first 박은 첫 칸만, all 박은 노트 전부, 빠른 갠지갱) | { once: 방식, then: 방식 }(처음 한 바퀴만 once, 나머지 반복은 then, 풍류굿 휘모리). { base: 방식, hideDeongRun: N, lines: { 줄: 'all' | [박] } }(base 대로 보이되 한 박씩 덩이 N번 넘게 이어지는 곳은 숨김, 4채·7채 / lines 의 줄은 노트 전부 또는 그 박만 노트 전부: 가진 영산 2줄 전부, 처음 바퀴만 B줄(5줄)·C줄(7줄) 쿵따쿵·쿵따). 레슨 part 에 hint3 를 적으면 그 part 만 (채굿의 느린 갠지갱·휘모리는 내는굿 파일을 같이 써서 part 에 적음). 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정, 이어서 풍류굿 가락 모두 대박 (2026-12-23)",
     "naeneun-ieumsae-1": "beats",
     "naeneun-ieumsae-2": [1, 2],
     "pungryu-neurin": "beats",
@@ -62,7 +62,10 @@
     "chae-7chae": { "base": "beats", "hideDeongRun": 3 },
     "chae-dumachi": "beats",
     "chae-ieumsae": "beats",
-    "yeongsan-gajin": "beats",
+    "yeongsan-gajin": {
+      "once": { "base": "beats", "lines": { "2": "all", "5": [2, 4], "7": [2, 4] } },
+      "then": { "base": "beats", "lines": { "2": "all" } }
+    },
     "yeongsan-dadeuraegi": "beats",
     "yeongsan-hwimori": "beats",
     "yeongsan-hwimori-basic": "beats",
