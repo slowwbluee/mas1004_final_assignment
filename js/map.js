@@ -22,6 +22,10 @@ const HINT3_DESC = {
 
 function hint3Desc(h) {
   if (Array.isArray(h)) return `${h.join('·')}박 첫 칸 노트만 보임`;
+  if (h && typeof h === 'object' && 'once' in h) {
+    const short = (x) => ({ bar: '장단 첫 박', beats: '대박', firstCross: '첫 (쿵)' })[x] || hint3Desc(x).replace(/ (노트만 )?보임$/, '');
+    return `처음 한 번은 ${short(h.once)}, 그다음은 ${short(h.then ?? 'bar')}만 보임`;
+  }
   if (h && typeof h === 'object') {
     const parts = [];
     if (h.first?.length) parts.push(`${h.first.join('·')}박 첫 칸`);
