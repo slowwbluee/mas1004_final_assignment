@@ -19,7 +19,7 @@
       "rampBeats: 비율이 다른 두 가락이 바로 붙을 때, 앞 가락 끝 몇 박 동안 다음 빠르기로 바뀌는지",
       "{ \"points\": [[박, 비율], ...] } = 빠르기 곡선: 가락(반복 포함) 시작부터 센 박마다 비율, 사이는 고르게, 마지막 점 뒤는 그대로 (가진 영산·휘모리 영산)",
       "레슨 part 에 \"tempo\" 를 적으면 그 part 만 그 비율 (숫자, 또는 [처음, 끝] = 그 part 동안 처음 → 끝으로 몰아침)",
-      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM), 풍류굿 전체(전체 안의 느린 풍류 0.57, 빠른 갠지갱은 녹음 1.15 였으나 반풍류를 75로 낮춘 뒤 너무 갑자기 빨라져 1.0), 내는굿(휘모리 1.17, 된삼채 1.19, 느린 갠지갱 1.03, 이음새2 1.33, 마지막 휘모리 1.36→1.5) 은 구음 녹음에서 잰 값. 영산굿(가진 영산 68→75 곡선, 휘모리 영산 103→115 곡선)도 구음 녹음에서 잼 (docs/model-comparison/rhythm-measure.md). 반풍류·풍류 이음새2 0.83 (75 BPM) 은 사용자가 실제로 쳐 본 느낌 (녹음 칸 간격으로는 98, 4칸 맥박으로 세면 74)"
+      "느린 풍류 0.65 (58.5 BPM), 풍류 이음새1 0.58 (52 BPM), 빠른 갠지갱 1.0 (88 BPM), 풍류굿 전체(전체 안의 느린 풍류 0.57, 빠른 갠지갱은 녹음 1.15 였으나 반풍류를 75로 낮춘 뒤 너무 갑자기 빨라져 1.0), 내는굿(휘모리 1.17, 된삼채 1.19, 느린 갠지갱 1.03, 이음새2 1.33, 마지막 휘모리 1.36→1.5) 은 구음 녹음에서 잰 값. 영산굿(가진 영산 68→75 곡선, 휘모리 영산 103→115 곡선)도 구음 녹음에서 잼 (docs/model-comparison/rhythm-measure.md). 채굿 전체 (4채) 안의 4채 1.08 (97), 두마치 [1.11, 1.18] (100 → 106, 1각 ×4), 느린 갠지갱 1.09 (98), 채굿 전체 (7채) 안의 7채 [1.02, 1.07] (92 → 96), 두마치 [1.07, 1.13] (96 → 102, 1각 ×2), 느린 갠지갱 1.03 (93) 도 구음 녹음에서 잼 (2026-12-23). 반풍류·풍류 이음새2 0.83 (75 BPM) 은 사용자가 실제로 쳐 본 느낌 (녹음 칸 간격으로는 98, 4칸 맥박으로 세면 74)"
     ],
     "rampBeats": 4,
     "garak": {
@@ -47,7 +47,7 @@
     "pungryu-ppareun-gaenjigaeng": { "3": 0, "4": 0 }
   },
   "hint3": {
-    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none' | [박 번호](장단마다 그 박 첫 칸만, 이음새2 [1, 2] = 더궁 더궁) | { first: [박], all: [박] }(first 박은 첫 칸만, all 박은 노트 전부, 빠른 갠지갱) | { once: 방식, then: 방식 }(처음 한 바퀴만 once, 나머지 반복은 then, 풍류굿 휘모리). 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정, 이어서 풍류굿 가락 모두 대박 (2026-12-23)",
+    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none' | [박 번호](장단마다 그 박 첫 칸만, 이음새2 [1, 2] = 더궁 더궁) | { first: [박], all: [박] }(first 박은 첫 칸만, all 박은 노트 전부, 빠른 갠지갱) | { once: 방식, then: 방식 }(처음 한 바퀴만 once, 나머지 반복은 then, 풍류굿 휘모리). 레슨 part 에 hint3 를 적으면 그 part 만 (채굿의 느린 갠지갱·휘모리는 내는굿 파일을 같이 써서 part 에 적음). 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정, 이어서 풍류굿 가락 모두 대박 (2026-12-23)",
     "naeneun-ieumsae-1": "beats",
     "naeneun-ieumsae-2": [1, 2],
     "pungryu-neurin": "beats",
@@ -56,7 +56,11 @@
     "pungryu-ieumsae-2": "beats",
     "pungryu-ppareun-gaenjigaeng": { "first": [1, 2], "all": [3, 4] },
     "pungryu-ieumsae-3": { "first": [1, 2, 4], "all": [3] },
-    "pungryu-hwimori": { "once": "beats", "then": "bar" }
+    "pungryu-hwimori": { "once": "beats", "then": "bar" },
+    "chae-4chae": "beats",
+    "chae-7chae": "beats",
+    "chae-dumachi": "beats",
+    "chae-ieumsae": "beats"
   },
   "units": [
     {
@@ -130,27 +134,27 @@
         { "id": "chae-4chae", "title": "4채", "parts": [ { "garak": "chae-4chae", "repeat": 2 } ] },
         { "id": "chae-dumachi", "title": "두마치", "parts": [ { "garak": "chae-dumachi", "repeat": 2 } ] },
         { "id": "chae-neurin-gaenjigaeng", "title": "느린 갠지갱", "sub": "내는굿 느린 갠지갱과 같은 가락",
-          "parts": [ { "garak": "naeneun-neurin-gaenjigaeng", "repeat": 4 } ] },
+          "parts": [ { "garak": "naeneun-neurin-gaenjigaeng", "repeat": 4, "hint3": "beats" } ] },
         { "id": "chae-hwimori", "title": "휘모리", "sub": "내는굿 휘모리와 같은 가락",
-          "parts": [ { "garak": "naeneun-hwimori", "repeat": 4 } ] },
+          "parts": [ { "garak": "naeneun-hwimori", "repeat": 4, "hint3": { "once": "beats", "then": "bar" } } ] },
         { "id": "chae-all-4", "title": "채굿 전체 (4채)", "short": "전체 4채", "big": true, "sub": "4채부터 휘모리까지 한 번에",
           "parts": [
-            { "garak": "chae-4chae", "label": "4채", "repeat": null },
-            { "garak": "chae-dumachi", "label": "두마치", "repeat": 1 },
+            { "garak": "chae-4chae", "label": "4채", "repeat": null, "tempo": 1.08 },
+            { "garak": "chae-dumachi", "label": "두마치", "repeat": 4, "tempo": [1.11, 1.18] },
             { "garak": "chae-ieumsae", "label": "이음새", "repeat": 1 },
-            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": 4 },
+            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": 4, "tempo": 1.09, "hint3": "beats" },
             { "garak": "naeneun-ieumsae-2", "label": "맺이", "repeat": 1, "tempo": "ramp" },
-            { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8 }
+            { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8, "hint3": { "once": "beats", "then": "bar" } }
           ] },
         { "id": "chae-7chae", "title": "7채", "parts": [ { "garak": "chae-7chae", "repeat": 2 } ] },
         { "id": "chae-all-7", "title": "채굿 전체 (7채)", "short": "전체 7채", "big": true, "sub": "7채부터 휘모리까지 한 번에",
           "parts": [
-            { "garak": "chae-7chae", "label": "7채", "repeat": null },
-            { "garak": "chae-dumachi", "label": "두마치", "repeat": 1 },
+            { "garak": "chae-7chae", "label": "7채", "repeat": null, "tempo": [1.02, 1.07] },
+            { "garak": "chae-dumachi", "label": "두마치", "repeat": 2, "tempo": [1.07, 1.13] },
             { "garak": "chae-ieumsae", "label": "이음새", "repeat": 1 },
-            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": 4 },
+            { "garak": "naeneun-neurin-gaenjigaeng", "label": "느린 갠지갱", "repeat": 4, "hint3": "beats" },
             { "garak": "naeneun-ieumsae-2", "label": "맺이", "repeat": 1, "tempo": "ramp" },
-            { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8 }
+            { "garak": "naeneun-hwimori", "label": "휘모리", "repeat": 8, "hint3": { "once": "beats", "then": "bar" } }
           ] }
       ]
     },

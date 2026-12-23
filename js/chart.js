@@ -260,7 +260,7 @@ export function chartFromStage(stage, unknownRepeat, opts = {}) {
         repeatUnknown: p.repeat == null,
         label: p.label || garak.title,
         tempo: p.tempo ?? tempoOf[p.garak] ?? 1, // 레슨 part 의 tempo 가 가락 비율보다 먼저
-        hint3: opts.hint3?.[p.garak] || 'bar', // ★★★ 에서 보여 줄 노트
+        hint3: p.hint3 ?? opts.hint3?.[p.garak] ?? 'bar', // ★★★ 에서 보여 줄 노트 (레슨 part 의 hint3 가 가락 설정보다 먼저)
       };
     });
   if (!once.length) throw new Error(`${stage.title}: 칠 수 있는 가락이 아직 없어요`);

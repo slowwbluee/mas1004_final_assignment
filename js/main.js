@@ -175,7 +175,7 @@ function tempoFactorOf(lesson) {
 
 // ★★★ 힌트 방식 (course.json hint3). 레슨 가락들이 모두 같으면 그 값, 섞여 있으면 'mixed'
 function hint3Of(lesson) {
-  const modes = new Set((lesson.parts || []).map((p) => JSON.stringify(course.hint3?.[p.garak] || 'bar')));
+  const modes = new Set((lesson.parts || []).map((p) => JSON.stringify(p.hint3 ?? course.hint3?.[p.garak] ?? 'bar')));
   return modes.size === 1 ? JSON.parse([...modes][0]) : 'mixed';
 }
 
