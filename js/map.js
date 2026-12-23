@@ -180,7 +180,7 @@ export function renderLessonSheet(body, lesson, ctx) {
   const steps = [1, 2, 3].map((lv) => {
     const st = levelState(ctx.progress, lesson, lv, ctx.unlockAll);
     const L = LEVELS[lv];
-    const desc = lv === 3 ? HINT3_DESC[ctx.hint3] || L.desc : L.desc;
+    const desc = lv !== 3 ? L.desc : Array.isArray(ctx.hint3) ? `${ctx.hint3.join('·')}박 첫 칸 노트만 보임` : HINT3_DESC[ctx.hint3] || L.desc;
     const note = st === 'no-soe' ? '쇠 가락 준비 중' : st === 'locked' ? `★${lv - 1 > 1 ? '★' : ''} 먼저` : `${desc} · ${Math.round(passOf(lv) * 100)}%`;
     const b = best[lv] ? `${Math.round(best[lv] * 100)}%` : '';
     return `<button type="button" class="step ${st}" data-level="${lv}" ${st === 'open' ? '' : 'aria-disabled="true"'}>

@@ -211,6 +211,7 @@ function compose(title, parts, rampBeats = 0) {
 // - 'beats': 박마다 첫 칸 (대박)
 // - 'firstCross': 줄(장단)마다 첫 넘겨치기 (쿵) 하나
 // - 'none': 하나도 안 보임
+// - [박 번호, ...] (1부터): 장단마다 그 박의 첫 칸만 (예: 내는굿 이음새2 [1, 2] = 더궁 더궁)
 function hintNotes(g, mode = 'bar') {
   const show = new Set();
   const seenCross = new Set();
@@ -219,7 +220,8 @@ function hintNotes(g, mode = 'bar') {
     const beatIn = Math.floor(slots / g.subdivision + 1e-6);
     const slot = slots - beatIn * g.subdivision;
     const bar = Math.floor(beatIn / g.beatsPerBar);
-    if (mode === 'beats' ? slot === 0
+    if (Array.isArray(mode) ? slot === 0 && mode.includes((beatIn % g.beatsPerBar) + 1)
+      : mode === 'beats' ? slot === 0
       : mode === 'firstCross' ? n.lane === 'cross' && !seenCross.has(bar) && seenCross.add(bar)
         : mode === 'bar' ? slot === 0 && beatIn % g.beatsPerBar === 0 : false) show.add(n);
   }
@@ -237,7 +239,7 @@ export async function loadChart(url, repeat = 1) {
 }
 
 // 레슨 하나 → 차트 (칸 표기 없는 가락은 건너뜀). stage: { title, parts: [{ garak, garakData, repeat, label }], repeatAll }
-// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } }, hint3: { id: 'bar' | 'beats' | 'firstCross' } } (data/course.json)
+// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } }, hint3: { id: 'bar' | 'beats' | 'firstCross' | [박 번호] } } (data/course.json)
 export function chartFromStage(stage, unknownRepeat, opts = {}) {
   const tempoOf = opts.tempo?.garak || {};
   const once = stage.parts
