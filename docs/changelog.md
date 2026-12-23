@@ -1125,3 +1125,27 @@
 
   > (C줄 "더궁0 쿵따쿵 쿵0덩 쿵따0" 인용) 얘도 처음 칠 때만 쿵따쿵이랑 쿵따 노트 주고 나머지 칠 땐 원래처럼
 - **커밋**: 6fc28ff
+
+---
+
+## 2026-12-23 — 기말 긴 리포트
+
+### 53. 기말 긴 리포트 (docs/report/)
+- **무엇을**: 과제 2 긴 리포트와 같은 형식으로 기말 긴 리포트를 XeLaTeX로 썼다 (docs/report/long_report.tex → long_report.pdf, 25쪽).
+  - 공식 템플릿(jdasam/mas1004-assignment2 long_report)의 long_report.tex 틀과 mas1004.sty 를 그대로 썼다 (sty 는 고치지 않음).
+  - 내용: 앱 소개(이름 뜻, 누가·언제), 기존 앱과 차이, 모델(가락보 사진 → 칸 표기 → 코드 검사 → 사람 확인 → 스테이지), 모델 비교 표, 가락별 정답/고침 표, 모델이 틀린 곳과 이유, 써 보고 바꾼 것 26개(바꾼 것 / 왜 / 결과 / 내가 생각한 의미 + 요청 원문 상자), 빠르기 측정 표, 남은 한계, 모든 커밋.
+  - 그림은 docs/report/figures/ (화면 캡처, 변환 도구 화면, 빠르기 그래프 tempo-measure.png 새로 그림, 예전 박자 그래프 SVG → PNG).
+  - 개인적인 것(작업 시간대, 기분, 동아리 사람 이름, 폰 기종)은 뺐다. 요청 원문 중 폰 기종 부분은 (…)로 줄였다.
+- **왜**: 기말 긴 리포트 제출 (Overleaf 에 올려 XeLaTeX 로 컴파일).
+- **요청 원문**:
+  > 기말 긴 리포트를 써야 해. (…)
+  > Overleaf LaTeX(XeLaTeX)로 넣을 거라 long_report.tex 본문을 써 줘. 한국어로.
+  > \reporttitle은 "Final project"로.
+  >
+  > 지금까지 한 작업을 최대한 빠짐없이 다 넣어 줘.
+  > 처음 뼈대부터 오늘 바꾼 것까지, docs/changelog.md, docs/model-comparison, rhythm-measure.md,
+  > CLAUDE.md, 커밋 기록을 다 참고해서 시간 순서대로 정리해 줘.
+  > 다만 너무 사적인 건 빼 줘 (작업한 시간대, 내 기분, 동아리 사람 이름, 내 폰 기종 같은 것).
+  > (…)
+  > XeLaTeX로 컴파일해서 docs/report/long_report.pdf로 저장하고 보여 줘
+- **커밋**: (이 커밋)

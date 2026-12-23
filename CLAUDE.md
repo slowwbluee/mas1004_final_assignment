@@ -283,4 +283,5 @@
   judge.js (판정·점수·콤보), render.js (canvas 그리기), debug.js (디버그 표시)
 - data/course.json (지도: 단원·레슨·순서·반복), data/gakbo/ (칸 표기), data/garak/ (게임 JSON), data/test-garak.json (예전 테스트 가락), sounds/ (소리 파일)
 - tools/serve.mjs + tools/converter/ (변환 도구), tools/build-garak.mjs, tools/read-candidates.mjs (후보 읽기), tools/compare-models.mjs, tools/check-api.mjs, tools/lib/
+- docs/report/ (기말 긴 리포트: long_report.tex·pdf, mas1004.sty 그대로, figures/, outputs/commits.txt)
 - docs/changelog.md (바뀐 것 기록: 기말 리포트용), docs/model-comparison/ (모델 비교 결과, 후보 결과, 발표 자료), docs/design/ (지도·디자인 시안, 풍이 시안 mascot*.html)
