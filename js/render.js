@@ -1,5 +1,5 @@
 // 화면 그리기: 오른쪽에서 왼쪽 판정선으로 흘러오는 노트 한 줄
-// guide: "full" 노트 + 구음 글자 (★) / "notes" 노트만 (★★) / "none" 장단 첫 박 노트만, 구음 없음 (★★★)
+// guide: "full" 노트 + 구음 글자 (★) / "notes" 노트만 (★★) / "none" 힌트 노트만 (기본 장단 첫 박, 가락별 course.json hint3), 구음 없음 (★★★)
 
 export const JUDGE_X_RATIO = 0.15; // 판정선 위치 (화면 너비 비율). CSS .judgement 의 left 와 맞출 것
 const APPROACH_SEC = 1.6;          // 노트가 화면 오른쪽 끝에서 판정선까지 오는 시간
@@ -105,8 +105,9 @@ export function createRenderer(canvas) {
     g.textAlign = 'center';
     g.textBaseline = 'top';
     g.font = `${Math.round(r * 1.25)}px ${TITLE_FONT}`;
-    // ★★★ (guide 'none'): 장단 첫 박(마디-1-0) 노트만 보여 줌. 쇠 소리만으로는 너무 어려워서 첫 박을 짚어 줌 (사용자 요청)
-    const firstBeat = (n) => /^\d+-1-0$/.test(n.pos || '');
+    // ★★★ (guide 'none'): 힌트 노트만 보여 줌 (n.hint: js/chart.js hintNotes, 가락별 course.json hint3. 기본 = 장단 첫 박)
+    // 쇠 소리만으로는 너무 어려워서 짚어 줌 (사용자 요청). hint 가 없는 차트는 장단 첫 박(마디-1-0)
+    const firstBeat = (n) => n.hint ?? /^\d+-1-0$/.test(n.pos || '');
     for (let i = notes.length - 1; i >= 0; i--) {
       const n = notes[i];
       if (guide === 'none' && !firstBeat(n)) continue;

@@ -46,6 +46,12 @@
     "_설명": "당김: 가락 id → { 박 번호(1부터, 쉼 뺀 한 바퀴 기준): 비율 }. 그 박 안의 칸 간격을 비율만큼 줄여 뒤 칸들을 앞으로 당김 (0.3 = 30% 짧게). 녹음으로 재 보니 칸 위치가 악보와 같아 지금은 모두 0",
     "pungryu-ppareun-gaenjigaeng": { "3": 0, "4": 0 }
   },
+  "hint3": {
+    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none'. 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정 (2026-12-23)",
+    "naeneun-ieumsae-1": "beats",
+    "naeneun-ieumsae-2": "beats",
+    "pungryu-neurin": "firstCross"
+  },
   "units": [
     {
       "id": "basics",

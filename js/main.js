@@ -173,12 +173,19 @@ function tempoFactorOf(lesson) {
   return curve && nums.size <= 1 ? [lo, hi] : 1;
 }
 
+// ★★★ 힌트 방식 (course.json hint3). 레슨 가락들이 모두 같으면 그 값, 섞여 있으면 'mixed'
+function hint3Of(lesson) {
+  const modes = new Set((lesson.parts || []).map((p) => course.hint3?.[p.garak] || 'bar'));
+  return modes.size === 1 ? [...modes][0] : 'mixed';
+}
+
 function openLessonSheet(lesson) {
   renderLessonSheet(el.sheetBody, lesson, {
     progress,
     unlockAll,
     speedKey,
     tempoFactor: tempoFactorOf(lesson),
+    hint3: hint3Of(lesson),
     onSpeed: (k) => { speedKey = k; localStorage.setItem(SPEED_KEY, k); },
     onStart: (level) => startLesson(lesson, level),
     onListen: () => listenBasic(lesson),
@@ -232,7 +239,7 @@ async function startLesson(lesson, level) {
     repeatAll: lesson.repeatAll,
     parts: lesson.parts.map((p) => ({ ...p, label: single ? lesson.title : (p.label || p.garakData?.title) })),
   };
-  const base = chartFromStage(stage, course.unknownRepeat, { tempo: course.tempo, pull: course.pull });
+  const base = chartFromStage(stage, course.unknownRepeat, { tempo: course.tempo, pull: course.pull, hint3: course.hint3 });
   begin({ lesson, level, guide: LEVELS[level].guide }, atSpeed(base, lesson.basic ? 'normal' : speedKey));
 }
 

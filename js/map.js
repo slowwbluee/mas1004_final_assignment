@@ -12,6 +12,14 @@ const ZIG_X = 72;      // 좌우로 벗어나는 거리 (px)
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+// ★★★ 카드 설명: 가락별 힌트 (course.json hint3, js/chart.js hintNotes)
+const HINT3_DESC = {
+  bar: '장단 첫 박 노트만 보임',
+  beats: '박마다 첫 칸(대박) 노트만 보임',
+  firstCross: '줄마다 첫 넘겨치기 (쿵)만 보임',
+  mixed: '가락마다 힌트 노트 몇 개만 보임',
+};
+
 export function starText(n, max = 3) {
   return '★'.repeat(n) + `<span class="off">${'★'.repeat(Math.max(0, max - n))}</span>`;
 }
@@ -172,7 +180,8 @@ export function renderLessonSheet(body, lesson, ctx) {
   const steps = [1, 2, 3].map((lv) => {
     const st = levelState(ctx.progress, lesson, lv, ctx.unlockAll);
     const L = LEVELS[lv];
-    const note = st === 'no-soe' ? '쇠 가락 준비 중' : st === 'locked' ? `★${lv - 1 > 1 ? '★' : ''} 먼저` : `${L.desc} · ${Math.round(passOf(lv) * 100)}%`;
+    const desc = lv === 3 ? HINT3_DESC[ctx.hint3] || L.desc : L.desc;
+    const note = st === 'no-soe' ? '쇠 가락 준비 중' : st === 'locked' ? `★${lv - 1 > 1 ? '★' : ''} 먼저` : `${desc} · ${Math.round(passOf(lv) * 100)}%`;
     const b = best[lv] ? `${Math.round(best[lv] * 100)}%` : '';
     return `<button type="button" class="step ${st}" data-level="${lv}" ${st === 'open' ? '' : 'aria-disabled="true"'}>
       <span class="st">${starText(lv)}</span>

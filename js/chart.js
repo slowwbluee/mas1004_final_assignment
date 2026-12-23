@@ -155,6 +155,7 @@ function compose(title, parts, rampBeats = 0) {
   let barOffset = 0;
   for (const part of parts) {
     const g = part.garak;
+    const hints = hintNotes(g, part.hint3);
     for (let rep = 1; rep <= part.repeat; rep++) {
       const at = (b) => tempo.timeAt(beatOffset + b);
       for (const n of g.janggu) {
@@ -163,7 +164,7 @@ function compose(title, parts, rampBeats = 0) {
         const beatIn = Math.floor(slots / g.subdivision + 1e-6);
         const slot = slots - beatIn * g.subdivision;
         const pos = `${barOffset + Math.floor(beatIn / g.beatsPerBar) + 1}-${(beatIn % g.beatsPerBar) + 1}-${slot}`;
-        notes.push({ ...n, beat: beatOffset + n.beat, baseTime: at(n.playBeat), pos });
+        notes.push({ ...n, beat: beatOffset + n.beat, baseTime: at(n.playBeat), pos, hint: hints.has(n) });
       }
       for (const a of g.accomp) accomp.push({ ...a, baseTime: at(a.playBeat) });
       // 박 선: 쉼을 뺀 음악 박마다 (쉼이 1칸처럼 박보다 짧아도 박 선이 노트 칸에 맞게). 쉼 안에는 쉼 박 선
@@ -205,6 +206,26 @@ function compose(title, parts, rampBeats = 0) {
   };
 }
 
+// ★★★ (쇠 소리 듣고 치기)에서 보여 줄 노트 (course.json hint3 에서 가락별로 고름, 없으면 'bar')
+// - 'bar': 장단 첫 박 첫 칸 (덩 같은 대박)
+// - 'beats': 박마다 첫 칸 (대박)
+// - 'firstCross': 줄(장단)마다 첫 넘겨치기 (쿵) 하나
+// - 'none': 하나도 안 보임
+function hintNotes(g, mode = 'bar') {
+  const show = new Set();
+  const seenCross = new Set();
+  for (const n of [...g.janggu].sort((a, b) => a.beat - b.beat)) {
+    const slots = Math.round(g.musicBeat(n.beat) * g.subdivision * 2) / 2;
+    const beatIn = Math.floor(slots / g.subdivision + 1e-6);
+    const slot = slots - beatIn * g.subdivision;
+    const bar = Math.floor(beatIn / g.beatsPerBar);
+    if (mode === 'beats' ? slot === 0
+      : mode === 'firstCross' ? n.lane === 'cross' && !seenCross.has(bar) && seenCross.add(bar)
+        : mode === 'bar' ? slot === 0 && beatIn % g.beatsPerBar === 0 : false) show.add(n);
+  }
+  return show;
+}
+
 // 가락 JSON 하나 (테스트용·변환 도구 미리보기용)
 export function chartFromGarak(data, repeat = 1) {
   const g = checkGarak(data, data.title);
@@ -216,7 +237,7 @@ export async function loadChart(url, repeat = 1) {
 }
 
 // 레슨 하나 → 차트 (칸 표기 없는 가락은 건너뜀). stage: { title, parts: [{ garak, garakData, repeat, label }], repeatAll }
-// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } } } (data/course.json)
+// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } }, hint3: { id: 'bar' | 'beats' | 'firstCross' } } (data/course.json)
 export function chartFromStage(stage, unknownRepeat, opts = {}) {
   const tempoOf = opts.tempo?.garak || {};
   const once = stage.parts
@@ -229,6 +250,7 @@ export function chartFromStage(stage, unknownRepeat, opts = {}) {
         repeatUnknown: p.repeat == null,
         label: p.label || garak.title,
         tempo: p.tempo ?? tempoOf[p.garak] ?? 1, // 레슨 part 의 tempo 가 가락 비율보다 먼저
+        hint3: opts.hint3?.[p.garak] || 'bar', // ★★★ 에서 보여 줄 노트
       };
     });
   if (!once.length) throw new Error(`${stage.title}: 칠 수 있는 가락이 아직 없어요`);
