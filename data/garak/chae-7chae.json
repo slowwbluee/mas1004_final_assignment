@@ -4,7 +4,13 @@
   "bpm": 90,
   "beatsPerBar": 4,
   "subdivision": 3,
-  "length": 16,
+  "length": 16.167,
+  "rests": [
+    {
+      "beat": 12,
+      "beats": 0.167
+    }
+  ],
   "source": "data/gakbo/chae-7chae.txt",
   "tracks": {
     "janggu": [
@@ -26,12 +32,12 @@
       {"beat": 10.667, "lane": "right", "gueum": "따"},
       {"beat": 11, "lane": "cross", "gueum": "쿵"},
       {"beat": 11.333, "lane": "right", "gueum": "따"},
-      {"beat": 12, "lane": "both", "gueum": "더궁", "grace": {"lane": "left"}},
-      {"beat": 13, "lane": "both", "gueum": "덩"},
-      {"beat": 13.667, "lane": "right", "gueum": "따"},
-      {"beat": 14, "lane": "cross", "gueum": "쿵"},
-      {"beat": 14.667, "lane": "right", "gueum": "따"},
-      {"beat": 15, "lane": "cross", "gueum": "쿵"}
+      {"beat": 12.167, "lane": "both", "gueum": "더궁", "grace": {"lane": "left"}},
+      {"beat": 13.167, "lane": "both", "gueum": "덩"},
+      {"beat": 13.833, "lane": "right", "gueum": "따"},
+      {"beat": 14.167, "lane": "cross", "gueum": "쿵"},
+      {"beat": 14.833, "lane": "right", "gueum": "따"},
+      {"beat": 15.167, "lane": "cross", "gueum": "쿵"}
     ],
     "buk": [],
     "kkwaenggwari": [
@@ -56,12 +62,12 @@
       {"beat": 10, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 10.667, "sound": "kkwaeng", "gueum": "갠"},
       {"beat": 11.333, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 12, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 12.333, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 13, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 13.667, "sound": "kkwaeng", "gueum": "갠"},
-      {"beat": 14.667, "sound": "ji", "gueum": "지"},
-      {"beat": 15, "sound": "kkwaeng", "gueum": "갠"}
+      {"beat": 12.167, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 12.5, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 13.167, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 13.833, "sound": "kkwaeng", "gueum": "갠"},
+      {"beat": 14.833, "sound": "ji", "gueum": "지"},
+      {"beat": 15.167, "sound": "kkwaeng", "gueum": "갠"}
     ],
     "jing": []
   }

@@ -87,6 +87,8 @@ export function createRenderer(canvas) {
       g.fillStyle = 'rgba(122,78,45,0.55)';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
+      // 아주 짧은 쉼(반 칸, 예: 7채 4줄 앞 약 0.1초)은 글자가 노트에 가려서 띠만
+      if (x1 - x0 < r * 2.5) continue;
       // 짧은 쉼(1칸)은 띠가 좁아 다음 노트에 가리므로 띠 위쪽에 작게
       const narrow = x1 - x0 < r * 5;
       g.font = `${Math.round(r * (narrow ? 0.85 : 1.5))}px ${TITLE_FONT}`;
