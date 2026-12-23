@@ -218,7 +218,26 @@ function hintForRep(mode, rep) {
   return mode && typeof mode === 'object' && 'once' in mode ? (rep === 1 ? mode.once : mode.then ?? 'bar') : mode;
 }
 
+// - { base: 방식, hideDeongRun: N }: base 대로 보이되, 덩이 한 박씩 N번 넘게 이어지는 곳(덩00 덩00 …)은 숨김 (예: 7채 2·3줄 덩 7번)
+function deongRuns(g, min) {
+  const hide = new Set(); let run = [];
+  const flush = () => { if (run.length >= min) run.forEach((n) => hide.add(n)); run = []; };
+  for (const n of [...g.janggu].sort((a, b) => a.beat - b.beat)) {
+    const isDeong = n.lane === 'both' && !n.grace && n.gueum === '덩';
+    const prev = run[run.length - 1];
+    if (isDeong && prev && Math.abs(g.musicBeat(n.beat) - g.musicBeat(prev.beat) - 1) < 1e-3) run.push(n);
+    else { flush(); if (isDeong) run.push(n); }
+  }
+  flush();
+  return hide;
+}
+
 function hintNotes(g, mode = 'bar') {
+  if (mode && typeof mode === 'object' && 'base' in mode) {
+    const show = hintNotes(g, mode.base);
+    for (const n of deongRuns(g, mode.hideDeongRun ?? 3)) show.delete(n);
+    return show;
+  }
   const show = new Set();
   const seenCross = new Set();
   for (const n of [...g.janggu].sort((a, b) => a.beat - b.beat)) {
@@ -247,7 +266,7 @@ export async function loadChart(url, repeat = 1) {
 }
 
 // 레슨 하나 → 차트 (칸 표기 없는 가락은 건너뜀). stage: { title, parts: [{ garak, garakData, repeat, label }], repeatAll }
-// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } }, hint3: { id: 'bar' | 'beats' | 'firstCross' | [박 번호] | { first, all } | { once, then } } } (data/course.json)
+// opts: { tempo: { garak: { id: 비율 | 'ramp' }, rampBeats }, pull: { id: { 박번호: 비율 } }, hint3: { id: 'bar' | 'beats' | 'firstCross' | [박 번호] | { first, all } | { once, then } | { base, hideDeongRun } } } (data/course.json)
 export function chartFromStage(stage, unknownRepeat, opts = {}) {
   const tempoOf = opts.tempo?.garak || {};
   const once = stage.parts
