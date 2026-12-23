@@ -20,6 +20,17 @@ const HINT3_DESC = {
   mixed: '가락마다 힌트 노트 몇 개만 보임',
 };
 
+function hint3Desc(h) {
+  if (Array.isArray(h)) return `${h.join('·')}박 첫 칸 노트만 보임`;
+  if (h && typeof h === 'object') {
+    const parts = [];
+    if (h.first?.length) parts.push(`${h.first.join('·')}박 첫 칸`);
+    if (h.all?.length) parts.push(`${h.all.join('·')}박 노트 전부`);
+    return `${parts.join(' + ')} 보임`;
+  }
+  return HINT3_DESC[h];
+}
+
 export function starText(n, max = 3) {
   return '★'.repeat(n) + `<span class="off">${'★'.repeat(Math.max(0, max - n))}</span>`;
 }
@@ -180,7 +191,7 @@ export function renderLessonSheet(body, lesson, ctx) {
   const steps = [1, 2, 3].map((lv) => {
     const st = levelState(ctx.progress, lesson, lv, ctx.unlockAll);
     const L = LEVELS[lv];
-    const desc = lv !== 3 ? L.desc : Array.isArray(ctx.hint3) ? `${ctx.hint3.join('·')}박 첫 칸 노트만 보임` : HINT3_DESC[ctx.hint3] || L.desc;
+    const desc = lv !== 3 ? L.desc : hint3Desc(ctx.hint3) || L.desc;
     const note = st === 'no-soe' ? '쇠 가락 준비 중' : st === 'locked' ? `★${lv - 1 > 1 ? '★' : ''} 먼저` : `${desc} · ${Math.round(passOf(lv) * 100)}%`;
     const b = best[lv] ? `${Math.round(best[lv] * 100)}%` : '';
     return `<button type="button" class="step ${st}" data-level="${lv}" ${st === 'open' ? '' : 'aria-disabled="true"'}>

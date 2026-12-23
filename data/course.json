@@ -47,15 +47,15 @@
     "pungryu-ppareun-gaenjigaeng": { "3": 0, "4": 0 }
   },
   "hint3": {
-    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none' | [박 번호](장단마다 그 박 첫 칸만, 이음새2 [1, 2] = 더궁 더궁). 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정, 이어서 풍류굿 가락 모두 대박 (2026-12-23)",
+    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none' | [박 번호](장단마다 그 박 첫 칸만, 이음새2 [1, 2] = 더궁 더궁) | { first: [박], all: [박] }(first 박은 첫 칸만, all 박은 노트 전부, 빠른 갠지갱). 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정, 이어서 풍류굿 가락 모두 대박 (2026-12-23)",
     "naeneun-ieumsae-1": "beats",
     "naeneun-ieumsae-2": [1, 2],
     "pungryu-neurin": "beats",
     "pungryu-ieumsae-1": "beats",
     "pungryu-banpungryu": "beats",
     "pungryu-ieumsae-2": "beats",
-    "pungryu-ppareun-gaenjigaeng": "beats",
-    "pungryu-ieumsae-3": "beats",
+    "pungryu-ppareun-gaenjigaeng": { "first": [1, 2], "all": [3, 4] },
+    "pungryu-ieumsae-3": { "first": [1, 2, 4], "all": [3] },
     "pungryu-hwimori": "beats"
   },
   "units": [
