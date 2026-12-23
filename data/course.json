@@ -47,10 +47,10 @@
     "pungryu-ppareun-gaenjigaeng": { "3": 0, "4": 0 }
   },
   "hint3": {
-    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none'. 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정, 풍류굿 다른 가락도 대박 (2026-12-23)",
+    "_설명": "★★★(쇠 소리 듣고 치기)에서 보여 줄 노트: 가락 id → 'bar'(장단 첫 박, 기본) | 'beats'(박마다 첫 칸 = 대박) | 'firstCross'(줄마다 첫 넘겨치기 (쿵) 하나) | 'none'. 써 보니 이음새와 느린 풍류가 ★★★에서 특히 어려워서 조정, 이어서 풍류굿 가락 모두 대박 (2026-12-23)",
     "naeneun-ieumsae-1": "beats",
     "naeneun-ieumsae-2": "beats",
-    "pungryu-neurin": "firstCross",
+    "pungryu-neurin": "beats",
     "pungryu-ieumsae-1": "beats",
     "pungryu-banpungryu": "beats",
     "pungryu-ieumsae-2": "beats",
